@@ -210,3 +210,11 @@ These replace the "Replays and difficulty" checks above about the path and the n
 - [ ] Our kick-in: try two different set-ups that both have someone close (short pass), someone further away (longer pass), someone back and the keeper. Both count as right.
 - [ ] Our kick-in: with nobody close to the kicker, the help says a friend comes close for a short pass.
 - [ ] Their kick-in: standing between each of their nearby players and our goal counts, in a few different places. Standing beside one of them but nearer their goal does not.
+
+## Back to the cup run (7th December 2026)
+
+- [ ] Open the game from the Home Screen and tap Play. The cup path opens straight away, with no Match day or Training night doors.
+- [ ] The path has no back button at the top left. The team, book and grown-ups buttons still work.
+- [ ] Open the sticker album and turn the pages: team, club colours, world colours, kit bag, shinies. No Training ground page.
+- [ ] Play one moment, answer the bonus question and get back to the path. Nothing looks out of place.
+- [ ] If the game looks unchanged, close it fully and open it again, so the new version loads.
