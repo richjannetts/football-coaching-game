@@ -89,6 +89,7 @@ Added at Rich's request, 26th November 2026, so others can play on their own pho
 
 - Every setup step (story pages, her player, team name, team-mates, the other team) has a back button (Rich, 27th November 2026).
 - The first time she meets each kind of button, a yellow "Tap here!" pointer shows it (`src/lib/firstTap.js`): Play, the story arrow, the setup tick, the team ticks, the first moment on the path, the cup screen's tick and the Ready tick. Once tapped, that pointer never comes back.
+- Before each level's puzzle comes a lead-in (Rich, 8th December 2026; words and pictures in `src/data/leadins.json`, pictures drawn by `src/lib/leadin.js`): three short picture pages (four for level 1), each spoken. What the restart is and when it happens, then "The rule says", then "In our team" as a job and a reason, never the exact spot, so the puzzle is still hers to solve. The pictures are like Coach's whiteboard: a small pitch from above. The first time she plays a level she hears it all; after that only the rule page shows, with a white button to hear it all again (store key `leadIns`). The level's own opening lines no longer repeat the rule.
 - Passing moves name the real players: script lines use `{mate|a friend}` style words, filled by `stage.callNames`.
 - The last story page before the path shows her sticker book and explains that each right bonus answer wins a sticker. A right bonus answer gets a full-screen "New sticker!" moment, then her album page appears and the sticker flies into its numbered space, before it settles beside the medal. The first time she has a sticker, a pointer shows the book on the path screen (Rich, 27th November 2026).
 - Every instruction is spoken and shown in pictures. Words on screen are off by default (Rich's choice, 26th November 2026), switch on in the grown-ups area, and come on by themselves if the phone has no voice. Many 6 year olds cannot read fluently. The one exception is the bonus question: its question and answer labels are always shown, big and bold, as well as spoken (Rich's choice, 26th November 2026).
@@ -123,6 +124,7 @@ Keep content out of the code so it can be swapped later.
 - `src/data/stickers.json`: the album pages and every sticker, in the order they are won. Nothing extra is saved for stickers: they follow from her progress.
 - `src/data/difficulty.json`: Easy, Medium and Difficult. How soon each kind of help comes, whether the dots show, and the Difficult consequences. In the cup the rounds go Easy, Medium, Difficult. `flash` turns on the Easy yellow flash.
 - `src/data/replays.json`: the cup's later rounds. The made-up teams she plays (names and kits only, same privacy rules as the album), the levels that can switch sides, and how many full-time endings there are.
+- `src/data/leadins.json`: the lead-in pages before each level: each page's spoken line and its picture, and which page is the short one.
 - `src/data/script.json`: every spoken line as `{ id, text, cue }`.
 - `src/data/quiz.json`: the bonus question for each level: words on screen, the three pictures, which one is right, and the script lines it speaks.
 - `public/voices/<pack>/<id>.mp3`: one file per line. `public/voices/packs.json` names the active pack.
@@ -137,7 +139,8 @@ Keep content out of the code so it can be swapped later.
 - The ball can go in any direction.
 - No goal straight from the kick.
 - There is no centre circle in 5v5. Draw a dashed five-yard ring as a helper and say it is a helper.
-- Not confirmed for 5v5, so do not test the child on them: which team kicks off after a goal, and whether the kicker can touch the ball twice. Level 2's story has them restart after our goal, at Rich's request. It is told, never tested.
+- Who kicks off (FA 5v5 Law 8 page, checked 8th December 2026): the team that loses the toss kicks off, the other team kicks off the second half, and after a goal the team that let it in kicks off. Rich's teams use rock, paper, scissors instead of a coin. Level 1's lead-in tells this, and level 2's story has them restart after our goal. It is told, never tested.
+- Not confirmed for 5v5, so do not test the child on it: whether the kicker can touch the ball twice.
 
 ## The rule: 5v5 goal kicks (FA retreat line, under-7 to under-11)
 

@@ -29,8 +29,12 @@ test('every rule has a value, source and last-checked date', () => {
 });
 
 test('unconfirmed rules are marked so the game never tests them', () => {
-  assert.equal(fa.rules['kickoff.afterGoalWhichTeam'].confidence, 'unconfirmed');
   assert.equal(fa.rules['kickoff.kickerTouchTwice'].confidence, 'unconfirmed');
+});
+
+test('who kicks off after a goal is now confirmed by the FA 5v5 Law 8 page (8th December 2026)', () => {
+  assert.equal(fa.rules['kickoff.afterGoalWhichTeam'].value, 'conceding');
+  assert.equal(fa.rules['kickoff.afterGoalWhichTeam'].confidence, 'confirmed');
 });
 
 test('missing rules and parents fail loudly', () => {

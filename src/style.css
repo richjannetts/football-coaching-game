@@ -3583,7 +3583,7 @@ button.chip:active {
   fill: var(--grass-b);
 }
 .lead-shade {
-  opacity: 0.45;
+  opacity: 0.35;
 }
 .lead-shade-box {
   fill: var(--accent);
@@ -3593,9 +3593,13 @@ button.chip:active {
   stroke-width: 0.35;
   fill: none;
 }
-.lead-mark,
+.lead-mark {
+  fill: #fff;
+}
 .lead-goal {
   fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 0.35;
 }
 .lead-glow {
   stroke: var(--accent);
@@ -3735,4 +3739,15 @@ button.chip:active {
   height: 9px;
   border-radius: 50%;
   background: var(--ink);
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .lead-board {
+    width: auto;
+    padding: 4px;
+  }
+  .lead-pitch {
+    width: auto;
+    height: calc(var(--app-h, 100vh) - 110px);
+    max-height: none;
+  }
 }

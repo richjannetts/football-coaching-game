@@ -85,7 +85,7 @@ function boardSvg(pic) {
   (pic.arrows || []).forEach((a) => svg.append(arrow(a)));
 
   // Players: round tokens in each team's shirt colours.
-  const token = (x, y, kit, cls) => s('circle', { cx: x, cy: Y(y), r: 1.5, class: `lead-player ${cls}`, fill: kit.shirt, stroke: kit.stripe || '#fff' });
+  const token = (x, y, kit, cls) => s('circle', { cx: x, cy: Y(y), r: 1.7, class: `lead-player ${cls}`, fill: kit.shirt, stroke: kit.stripe || '#fff' });
   (pic.them || []).forEach(([x, y]) => svg.append(token(x, y, { shirt: them.shirt, stripe: '#fff' }, 'is-them')));
   if (pic.gk) svg.append(token(pic.gk[0], pic.gk[1], { shirt: keeper.shirt, stripe: '#fff' }, 'is-keeper'));
   (pic.us || []).forEach(([x, y]) => svg.append(token(x, y, us, 'is-us')));

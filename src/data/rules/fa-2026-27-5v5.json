@@ -46,10 +46,10 @@
       "lastChecked": "2026-11-25"
     },
     "kickoff.afterGoalWhichTeam": {
-      "value": null,
-      "source": "Not stated in the mini-soccer handbook. Do not test the child on this.",
-      "confidence": "unconfirmed",
-      "lastChecked": "2026-11-25"
+      "value": "conceding",
+      "source": "FA Small Sided Football 5v5, Law 8 (thefa.com): 'After a team scores a goal, the other team takes the kick-off.' Told in the level 1 lead-in, never tested.",
+      "confidence": "confirmed",
+      "lastChecked": "2026-12-08"
     },
     "kickoff.kickerTouchTwice": {
       "value": null,
