@@ -155,7 +155,7 @@ Keep content out of the code so it can be swapped later.
 
 - One of ours takes it from the penalty spot. Everyone else, apart from the keepers, stays outside the penalty area and at least five yards from the spot until it is kicked (level 10 tests this). The box line counts as inside the box.
 - The ball must be kicked forward.
-- The handbook gives no spot distance for 5v5. The game uses 6 yards, a guess Rich agreed (27th November 2026). It is drawn for her, never tested.
+- The handbook gives no spot distance for 5v5. FA guidance for officials (June 2025) gives 7 yards, so the game uses 7 (Rich, 8th December 2026; it was a 6 yard guess before). It is drawn for her, never tested.
 
 ## Match 1
 

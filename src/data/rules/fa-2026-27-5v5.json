@@ -141,11 +141,11 @@
       "lastChecked": "2026-11-27"
     },
     "penalty.markDistance": {
-      "value": 6,
+      "value": 7,
       "unit": "yards",
-      "source": "The handbook gives no penalty mark distance for 5v5. Rich asked for a sensible guess (27th November 2026). Not tested: the spot is drawn for her.",
-      "confidence": "unconfirmed",
-      "lastChecked": "2026-11-27"
+      "source": "FA guidance for officials, Officiating Youth Football (June 2025), Law 1 for mini-soccer: penalty mark 7 yards (6.40 m) from the middle of the goal line. Rich chose to move it from his earlier 6 yard guess (8th December 2026). Not tested: the spot is drawn for her.",
+      "confidence": "confirmed",
+      "lastChecked": "2026-12-08"
     },
     "penalty.othersOutsideArea": {
       "value": true,

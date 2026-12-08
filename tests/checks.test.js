@@ -438,7 +438,7 @@ test('the corner spot only appears when a level asks for it', () => {
 // FA Law 14: everyone except the kicker and the keepers stays outside the
 // penalty area and at least five yards from the penalty mark.
 
-const SPOT = { x: 15, y: 34 };
+const SPOT = { x: 15, y: 33 };
 const AREA = { x: [7, 23], y: [32.5, 40] };
 const rulePenalty = (players) => checkRule({ kind: 'ourPenalty', players, ruleSet, centre, halfway, ball: SPOT, area: AREA });
 
@@ -465,7 +465,7 @@ test('rule, our penalty: a friend on the box line is inside the box', () => {
 
 test('rule, our penalty: outside the box but inside five yards still breaks the rule', () => {
   const players = resolveShape('ourPenalty');
-  players[3] = { x: 15, y: 30 }; // four yards behind the spot
+  players[3] = { x: 15, y: 29 }; // four yards behind the spot
   assert.deepEqual(rulePenalty(players).problems[0].players, [3]);
 });
 
@@ -479,10 +479,10 @@ test('shape, our penalty: the coach shape passes, and the other team waits outsi
   });
 });
 
-test('the penalty spot is six yards out, and only appears in the penalty level', () => {
-  assert.equal(ruleSet.rules['penalty.markDistance'].value, 6);
+test('the penalty spot is seven yards out, and only appears in the penalty level', () => {
+  assert.equal(ruleSet.rules['penalty.markDistance'].value, 7);
   const extra = team.grid.extra.find((e) => e.id === 'penalty-spot');
-  assert.equal(extra.y, 40 - 6);
+  assert.equal(extra.y, 40 - 7);
   assert.equal(buildSpots(grid).some((s) => s.id === 'penalty-spot'), false);
 });
 

@@ -2,8 +2,8 @@
 // The rule (FA Law 14): the ball goes on the penalty spot and one of us
 // takes it. Everyone else, apart from the keepers, waits outside the
 // penalty box and at least five yards from the spot. The handbook gives no
-// spot distance for 5v5, so the spot is a guess Rich agreed (6 yards,
-// 27th November 2026). It is drawn for her, never tested. In our team:
+// spot distance for 5v5. The FA's guidance for officials gives 7 yards, so
+// the spot is 7 yards out (Rich, 8th December 2026). It is drawn for her, never tested. In our team:
 // two friends on the edge of the box, ready for a rebound, and one friend
 // back near halfway. She chooses which corner to shoot at, and we score: 2-1
 // (3-2 on Difficult if there was an extra goal each). Then
@@ -92,7 +92,7 @@ export async function chapter10(stage) {
         await Promise.all([
           pitch.moveTo(rebounds[0].el, { x: 13.4, y: 33 }, 900),
           pitch.moveTo(rebounds[1].el, { x: 16.6, y: 33 }, 900),
-          pitch.moveTo(taker.el, { x: 15, y: 34.6 }, 600),
+          pitch.moveTo(taker.el, { x: 15, y: 33.6 }, 600),
         ]);
         stage.jump(stage.players.map((p) => p.el));
         await wait(hold(1600));

@@ -14,7 +14,7 @@ Agreed with Rich on 27th November 2026. The visual version is a published page f
 | 7 | Second-half centre kick (who kicks off is told, never tested) | 1-1 | Built |
 | 8 | Our corner (FA 5v5: five yards). Hits the post | 1-1 | Built |
 | 9 | Their corner (FA 5v5: five yards). Our keeper catches it, dribbles out and passes up to start a break, and our front player is tripped: a penalty | 1-1 | Built |
-| 10 | Our penalty in the last minute (spot 6 yards out, a guess Rich agreed). She picks a corner and scores | 2-1 | Built |
+| 10 | Our penalty in the last minute (spot 7 yards out, from FA guidance for officials). She picks a corner and scores | 2-1 | Built |
 | - | Full time: handshakes and Coach praises the effort, told at the end of level 10. Match shiny | 2-1 | Built |
 
 Replays and difficulty levels were added on 27th November 2026: see "Replays and difficulty" in CLAUDE.md. They score before half-time in every mode. On Difficult, if a mistake gives them an extra goal, our corner at level 8 goes in off the post, so the match ends 3-2 to us.
