@@ -3559,3 +3559,195 @@ button.chip:active {
     height: 84px;
   }
 }
+
+/* ---------- Rule lead-ins ----------
+   A few picture pages before each level (Rich asked, 8th December 2026):
+   what the restart is, the rule, and how we play it. The pictures are like
+   Coach's whiteboard: a small pitch from above, our goal at the bottom. */
+.lead-board {
+  display: grid;
+  place-items: center;
+  background: #fff;
+  border: 6px solid #fff;
+  border-radius: 26px;
+  box-shadow: 0 8px 0 var(--lip);
+  padding: 8px;
+  max-width: 340px;
+}
+.lead-pitch {
+  width: 100%;
+  height: auto;
+  max-height: calc(var(--app-h, 100vh) - 300px);
+}
+.lead-grass {
+  fill: var(--grass-b);
+}
+.lead-shade {
+  opacity: 0.35;
+}
+.lead-shade-box {
+  fill: var(--accent);
+}
+.lead-line {
+  stroke: #fff;
+  stroke-width: 0.35;
+  fill: none;
+}
+.lead-mark {
+  fill: #fff;
+}
+.lead-goal {
+  fill: #fff;
+  stroke: var(--ink);
+  stroke-width: 0.35;
+}
+.lead-glow {
+  stroke: var(--accent);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  animation: lead-glow 1.2s ease-in-out infinite;
+}
+@keyframes lead-glow {
+  50% {
+    opacity: 0.45;
+  }
+}
+.lead-ring {
+  stroke: #fff;
+  stroke-width: 0.35;
+  stroke-dasharray: 1 0.8;
+  fill: rgba(255, 255, 255, 0.12);
+}
+.lead-guide {
+  stroke: #fff;
+  stroke-width: 0.35;
+  stroke-dasharray: 0.6 0.6;
+}
+.lead-player {
+  stroke-width: 0.5;
+}
+.lead-arrow-line {
+  stroke: var(--accent);
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+.lead-arrow-head {
+  fill: var(--accent);
+}
+.lead-arrow.is-run .lead-arrow-line {
+  stroke-dasharray: 1.2 1;
+}
+.lead-arrow.is-them .lead-arrow-line {
+  stroke: #fff;
+}
+.lead-arrow.is-them .lead-arrow-head {
+  fill: #fff;
+}
+.lead-arrow.is-no .lead-arrow-line {
+  stroke: rgba(255, 255, 255, 0.7);
+}
+.lead-arrow.is-no .lead-arrow-head {
+  fill: rgba(255, 255, 255, 0.7);
+}
+.lead-cross {
+  stroke: var(--wrong);
+  stroke-width: 1;
+  stroke-linecap: round;
+}
+.lead-when-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 12px 24px;
+  margin-top: -16px;
+}
+.lead-when-card {
+  flex: 1;
+  max-width: 120px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 5px 0 var(--lip);
+  padding: 8px;
+}
+.lead-when-card svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.lead-icon-metal {
+  fill: #cbd5e1;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.lead-icon-dark {
+  fill: var(--ink);
+}
+.lead-icon-lines,
+.lead-icon-frame {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+  fill: none;
+}
+.lead-icon-net {
+  stroke: #94a3b8;
+  stroke-width: 1.2;
+  fill: none;
+}
+.lead-icon-bottle {
+  fill: #7dd3fc;
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+.lead-icon-cap {
+  fill: var(--blue);
+}
+.lead-icon-label {
+  fill: var(--accent);
+}
+.lead-captains {
+  align-items: center;
+  gap: 10px;
+}
+.lead-hands {
+  display: flex;
+  flex-direction: column;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  align-self: center;
+}
+.story .setup-bottom {
+  gap: 18px;
+  align-items: center;
+}
+.lead-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 72px;
+}
+.lead-more .icon {
+  width: 36px;
+  height: 36px;
+}
+.lead-more-dots {
+  display: flex;
+  gap: 4px;
+}
+.lead-more-dots i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .lead-board {
+    width: auto;
+    padding: 4px;
+  }
+  .lead-pitch {
+    width: auto;
+    height: calc(var(--app-h, 100vh) - 110px);
+    max-height: none;
+  }
+}

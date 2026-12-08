@@ -1,0 +1,249 @@
+{
+  "note": "The lead-in before each level's puzzle (Rich asked, 8th December 2026): what the restart is and when it happens, then 'The rule says', then 'In our team' as a job and a reason, never the exact spot. Each page is a spoken line and a picture. The full lead-in plays the first time she plays a level. After that only the page marked 'short' shows, with a button to hear it all again. Pictures are drawn by src/lib/leadin.js. Positions are in yards, our goal at the bottom (y 0), their goal at the top (y 40), the left side line at x 0. 'us' and 'them' are players, 'gk' is our keeper, 'ring' draws the dotted five-yard ring round the ball, 'arrows' are passes (pass), runs (run) or kicks that are crossed out (no), 'guides' are dotted lines, 'glow' lights up a line ('halfway', 'ourEnd', 'theirEnd', 'left'), 'shade' colours a half or a penalty box ('ourHalf', 'theirBox') and 'spot' draws the penalty spot.",
+  "levels": {
+    "1": {
+      "short": 2,
+      "pages": [
+        { "line": "lead.c1.what", "pic": "when" },
+        { "line": "lead.c1.who", "pic": "captains" },
+        {
+          "line": "lead.c1.rule",
+          "pic": { "ball": [15, 20], "ring": true, "shade": "ourHalf", "glow": "halfway", "them": [[15, 38.5], [9, 27], [21, 27], [15, 31]] }
+        },
+        {
+          "line": "lead.c1.team",
+          "pic": {
+            "ball": [15, 20],
+            "us": [[15, 18.4]],
+            "them": [[9, 27], [21, 27], [15, 31]],
+            "arrows": [
+              { "from": [15, 20], "to": [9.5, 20.5], "kind": "pass" },
+              { "from": [15, 20], "to": [20.5, 20.5], "kind": "pass" },
+              { "from": [15, 20], "to": [15, 34], "kind": "no" }
+            ]
+          }
+        }
+      ]
+    },
+    "2": {
+      "short": 1,
+      "pages": [
+        { "line": "lead.c2.what", "pic": { "ball": [15, 20], "ring": true, "them": [[15, 21.6], [9, 21], [21, 21], [15, 30], [15, 38.5]] } },
+        { "line": "lead.c2.rule", "pic": { "ball": [15, 20], "ring": true, "shade": "ourHalf", "glow": "halfway", "them": [[15, 21.6], [9, 21], [21, 21]] } },
+        {
+          "line": "lead.c2.team",
+          "pic": {
+            "ball": [15, 20],
+            "them": [[15, 21.6], [9, 21], [21, 21]],
+            "us": [[15, 11]],
+            "arrows": [{ "from": [15, 11], "to": [15, 18], "kind": "run" }]
+          }
+        }
+      ]
+    },
+    "7": {
+      "short": 1,
+      "pages": [
+        { "line": "lead.c7.what", "pic": { "ball": [15, 20], "ring": true, "them": [[15, 21.6], [9, 21], [21, 21], [15, 30], [15, 38.5]] } },
+        { "line": "lead.c2.rule", "pic": { "ball": [15, 20], "ring": true, "shade": "ourHalf", "glow": "halfway", "them": [[15, 21.6], [9, 21], [21, 21]] } },
+        {
+          "line": "lead.c2.team",
+          "pic": {
+            "ball": [15, 20],
+            "them": [[15, 21.6], [9, 21], [21, 21]],
+            "us": [[15, 11]],
+            "arrows": [{ "from": [15, 11], "to": [15, 18], "kind": "run" }]
+          }
+        }
+      ]
+    },
+    "3": {
+      "short": 1,
+      "pages": [
+        {
+          "line": "lead.c3.what",
+          "pic": { "ball": [21, -0.8], "glow": "ourEnd", "them": [[19, 9]], "arrows": [{ "from": [19, 9], "to": [21, 0.2], "kind": "pass", "side": "them" }] }
+        },
+        {
+          "line": "lead.c3.rule",
+          "pic": {
+            "ball": [18, 1.5],
+            "gk": [16.5, 1.5],
+            "glow": "halfway",
+            "them": [[8, 16], [22, 16], [15, 12]],
+            "arrows": [
+              { "from": [8, 16], "to": [8, 24], "kind": "run", "side": "them" },
+              { "from": [22, 16], "to": [22, 24], "kind": "run", "side": "them" },
+              { "from": [15, 12], "to": [15, 22], "kind": "run", "side": "them" }
+            ]
+          }
+        },
+        {
+          "line": "lead.c3.team",
+          "pic": {
+            "ball": [15, 3],
+            "gk": [15, 1.5],
+            "glow": "halfway",
+            "arrows": [
+              { "from": [15, 3], "to": [5, 8], "kind": "pass" },
+              { "from": [15, 3], "to": [25, 8], "kind": "pass" },
+              { "from": [15, 3], "to": [15, 32], "kind": "no" }
+            ]
+          }
+        }
+      ]
+    },
+    "4": {
+      "short": 1,
+      "pages": [
+        {
+          "line": "lead.c4.what",
+          "pic": { "ball": [10, 40.8], "glow": "theirEnd", "us": [[12, 31]], "arrows": [{ "from": [12, 31], "to": [10, 39.8], "kind": "pass" }] }
+        },
+        {
+          "line": "lead.c4.rule",
+          "pic": {
+            "ball": [15, 37.5],
+            "them": [[15, 38.6]],
+            "shade": "ourHalf",
+            "glow": "halfway",
+            "us": [[8, 26], [22, 26], [15, 28]],
+            "arrows": [
+              { "from": [8, 26], "to": [8, 18], "kind": "run" },
+              { "from": [22, 26], "to": [22, 18], "kind": "run" },
+              { "from": [15, 28], "to": [15, 20.5], "kind": "run" }
+            ]
+          }
+        },
+        {
+          "line": "lead.c4.team",
+          "pic": {
+            "ball": [15, 37.5],
+            "them": [[15, 38.6], [7, 31], [23, 31]],
+            "glow": "halfway",
+            "arrows": [
+              { "from": [6, 16], "to": [7, 27], "kind": "run" },
+              { "from": [15, 16], "to": [15, 29], "kind": "run" },
+              { "from": [24, 16], "to": [23, 27], "kind": "run" }
+            ]
+          }
+        }
+      ]
+    },
+    "5": {
+      "short": 1,
+      "pages": [
+        {
+          "line": "lead.c5.what",
+          "pic": { "ball": [-0.8, 24.5], "glow": "left", "them": [[6, 22]], "arrows": [{ "from": [6, 22], "to": [0.2, 24.4], "kind": "pass", "side": "them" }] }
+        },
+        {
+          "line": "lead.c5.rule",
+          "pic": {
+            "ball": [0.4, 24.5],
+            "ring": true,
+            "us": [[-1.3, 24.5]],
+            "them": [[7, 27], [6, 19]],
+            "arrows": [
+              { "from": [0.4, 24.5], "to": [5, 31], "kind": "pass" },
+              { "from": [0.4, 24.5], "to": [4.5, 21], "kind": "run" }
+            ]
+          }
+        },
+        {
+          "line": "lead.c5.team",
+          "pic": {
+            "ball": [0.4, 24.5],
+            "us": [[-1.3, 24.5]],
+            "them": [[8, 27], [12, 22]],
+            "arrows": [
+              { "from": [0.4, 24.5], "to": [4, 28], "kind": "pass" },
+              { "from": [0.4, 24.5], "to": [12, 32], "kind": "pass" }
+            ]
+          }
+        }
+      ]
+    },
+    "6": {
+      "short": 1,
+      "pages": [
+        {
+          "line": "lead.c6.what",
+          "pic": { "ball": [-0.8, 14], "glow": "left", "us": [[6, 12]], "arrows": [{ "from": [6, 12], "to": [0.2, 13.8], "kind": "pass" }] }
+        },
+        { "line": "lead.c6.rule", "pic": { "ball": [0.4, 15.5], "ring": true, "them": [[-1.3, 15.5], [7, 20], [6, 10]] } },
+        {
+          "line": "lead.c6.team",
+          "pic": {
+            "ball": [0.4, 15.5],
+            "them": [[-1.3, 15.5], [9, 14]],
+            "gk": [15, 1.5],
+            "guides": [{ "from": [9, 14], "to": [15, 0.5] }],
+            "us": [[11, 9.5]]
+          }
+        }
+      ]
+    },
+    "8": {
+      "short": 1,
+      "pages": [
+        {
+          "line": "lead.c8.what",
+          "pic": { "ball": [25, 40.8], "glow": "theirEnd", "them": [[21, 35]], "arrows": [{ "from": [21, 35], "to": [25, 39.8], "kind": "pass", "side": "them" }] }
+        },
+        { "line": "lead.c8.rule", "pic": { "ball": [29.4, 39.4], "ring": true, "us": [[30.7, 40.7]], "them": [[15, 39.4], [22, 35], [15, 33]] } },
+        {
+          "line": "lead.c8.team",
+          "pic": {
+            "ball": [29.4, 39.4],
+            "us": [[30.7, 40.7], [15, 18]],
+            "them": [[15, 39.4]],
+            "arrows": [
+              { "from": [29.4, 39.4], "to": [23, 37], "kind": "pass" },
+              { "from": [18, 25], "to": [16, 31], "kind": "run" }
+            ]
+          }
+        }
+      ]
+    },
+    "9": {
+      "short": 1,
+      "pages": [
+        {
+          "line": "lead.c9.what",
+          "pic": { "ball": [5, -0.8], "glow": "ourEnd", "us": [[9, 5]], "arrows": [{ "from": [9, 5], "to": [5, 0.2], "kind": "pass" }] }
+        },
+        { "line": "lead.c9.rule", "pic": { "ball": [0.6, 0.6], "ring": true, "gk": [15, 1.5], "them": [[-0.7, -0.7], [9, 7], [20, 8]] } },
+        {
+          "line": "lead.c9.team",
+          "pic": {
+            "ball": [0.6, 0.6],
+            "gk": [15, 1.5],
+            "them": [[-0.7, -0.7], [9, 7], [20, 8]],
+            "guides": [{ "from": [9, 7], "to": [14, 0.5] }, { "from": [20, 8], "to": [16, 0.5] }],
+            "arrows": [{ "from": [15, 16], "to": [15, 30], "kind": "run" }]
+          }
+        }
+      ]
+    },
+    "10": {
+      "short": 1,
+      "pages": [
+        { "line": "lead.c10.what", "pic": { "shade": "theirBox", "spot": true, "them": [[15, 39.4], [18, 35.5]], "us": [[16.5, 34.5]], "ball": [17.3, 35.2] } },
+        { "line": "lead.c10.rule", "pic": { "shade": "theirBox", "spot": true, "ball": [15, 33], "ringAt": [15, 33], "ring": true, "us": [[15, 32]], "them": [[15, 39.4]] } },
+        {
+          "line": "lead.c10.team",
+          "pic": {
+            "spot": true,
+            "ball": [9, 29],
+            "them": [[15, 39.4]],
+            "arrows": [
+              { "from": [15, 33], "to": [14, 38.6], "kind": "pass" },
+              { "from": [14, 38.6], "to": [9.5, 29.5], "kind": "run" }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
