@@ -51,6 +51,8 @@ const saveReplays = (next) => {
   store.save('replays', replays);
 };
 let updateReady = false;
+// The level being played, so it can be stopped if she leaves the game.
+let liveStage = null;
 let onMenu = false;
 let skippedInstall = false;
 let applyUpdate = () => {};
@@ -143,7 +145,7 @@ function boot() {
       welcomeScreen({
         onAgree: () => {
           store.save('agreed', true);
-          goStory();
+          boot();
         },
       })
     );
@@ -200,7 +202,7 @@ function goStory(part = 'start', atEnd = false) {
 
 // Her own player, on the first run: back goes to the last story page.
 function firstSetup() {
-  goSetup(() => goTeam(true, 'us'), () => goStory('start', true));
+  goSetup(() => goTeam(true, 'name'), () => goStory('start', true));
 }
 
 function goSetup(then, back) {
@@ -220,7 +222,8 @@ function goSetup(then, back) {
 }
 
 // The team screen. Tapping a player opens the same setup screen as her own.
-// mode 'both' comes from the menu. 'us' then 'them' are the first-run steps.
+// mode 'both' comes from the menu. 'name', 'us' then 'them' are the
+// first-run steps: name the team, meet the team-mates, set up the other team.
 function goTeam(speak = true, mode = 'both') {
   const el = teamScreen({
     team: teams.myTeam(profile),
@@ -228,13 +231,15 @@ function goTeam(speak = true, mode = 'both') {
     mode,
     onBack: () => {
       tellNames();
-      if (mode === 'us') firstSetup();
+      if (mode === 'name') firstSetup();
+      else if (mode === 'us') goTeam(true, 'name');
       else if (mode === 'them') goTeam(true, 'us');
       else goMenu(false);
     },
     onNext: () => {
       tellNames();
-      if (mode === 'us') goTeam(true, 'them');
+      if (mode === 'name') goTeam(true, 'us');
+      else if (mode === 'us') goTeam(true, 'them');
       else goStory('end');
     },
     onPlayer: (i) => {
@@ -505,7 +510,9 @@ function goChapter(n) {
   const cur = replays.current;
   teams.setMatch(cur ? cur.opponent : null);
   if (cur) narrator.setVars({ them: cur.opponent.name });
+  liveStage?.leave();
   const stage = createStage({ profile, onHome: () => goMenu(true), showWords: !!store.load('showWords'), spots: chapters[n].spots || [], mode: modeFor(n) });
+  liveStage = stage;
   show(stage.el);
   stage.el.dataset.chapter = n;
   // The chapter's first line is spoken now, inside the tap that opened it.
@@ -597,5 +604,38 @@ async function finishChapter(n, stage) {
   await stage.play(['sfx.sticker', `c${n}.end`, ...(shiny ? ['end.shiny'] : [])]).catch(() => {});
   await end.startQuiz().catch(() => {});
 }
+
+// ---- Always open on the front page ----
+// A phone often keeps the game where she left it, so coming back days later
+// would drop her straight into a level or the path. Rich wants it to open
+// on the front page every time (8th December 2026). So if the game has been
+// out of sight for a minute or more, go back to the front page. A quick
+// look at another app and back leaves her where she was. The level she was
+// in is left; it is saved only when finished, so she just plays it again.
+const AWAY_MS = 60 * 1000;
+let hiddenAt = null;
+function backToFront() {
+  if (hiddenAt == null) return;
+  const away = Date.now() - hiddenAt;
+  hiddenAt = null;
+  if (away < AWAY_MS) return;
+  if (app.querySelector('.start, .install, .welcome')) return;
+  liveStage?.leave();
+  liveStage = null;
+  narrator.stop();
+  boot();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') hiddenAt = Date.now();
+  else backToFront();
+});
+// Safari can also bring a page back from its memory without a visibility
+// change.
+window.addEventListener('pagehide', () => {
+  hiddenAt ??= Date.now();
+});
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) backToFront();
+});
 
 boot();

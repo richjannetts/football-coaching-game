@@ -103,10 +103,12 @@ export function welcomeScreen({ onAgree }) {
 }
 
 // ---------- Start (one tap so sound can begin) ----------
+// The game always opens here (Rich, 8th December 2026). A player who has
+// already started sees CONTINUE, a new player sees PLAY.
 export function startScreen({ profile, onStart }) {
   const scene = h('div', { class: 'title-art' }, titleScene());
   if (profile) scene.append(h('div', { class: 'title-player' }, avatarSvg(profile, { size: 78, idSuffix: 'start' })));
-  const playBtn = h('button', { class: 'play-btn', type: 'button', 'aria-label': 'Play', onclick: onStart }, ballIcon(true), h('span', { class: 'play-label' }, 'PLAY'));
+  const playBtn = h('button', { class: `play-btn${profile ? ' is-continue' : ''}`, type: 'button', 'aria-label': profile ? 'Continue' : 'Play', onclick: onStart }, ballIcon(true), h('span', { class: 'play-label' }, profile ? 'CONTINUE' : 'PLAY'));
   pointOnce(playBtn, 'play', { above: true });
   return h(
     'section',
@@ -344,7 +346,7 @@ function avatarHead(look, size = 56, id = `h-${look.hair}`, kit = 'us') {
 // mode: 'both' from the menu. 'us' or 'them' when a new player sets up her
 // team before the first game, with a tick to go on. Every mode has a back
 // button.
-const TEAM_LINES = { both: 'team.hello', us: 'team.meet', them: 'team.them' };
+const TEAM_LINES = { both: 'team.hello', name: 'team.name', us: 'team.meet', them: 'team.them' };
 const PATTERN_WORDS = { stripes: 'Stripes', hoops: 'Hoops', halves: 'Halves', sash: 'Sash', plain: 'Trim' };
 export function teamScreen({ team, kits, mode = 'both', onBack, onNext, onPlayer, onTeamName, onTheirName, onOurKit, onTheirKit }) {
   const nameField = (id, label, value, placeholder, onChange) => {
@@ -435,13 +437,23 @@ export function teamScreen({ team, kits, mode = 'both', onBack, onNext, onPlayer
   }
   redraw();
 
+  // On the first run the team name is its own step, before she meets her
+  // team-mates (Rich, 8th December 2026). Then the name sits as the title.
   const ours = h(
     'div',
     { class: 'team-card' },
-    nameField('team-name', 'Our team’s name', team.name, 'Our team', onTeamName),
+    mode === 'us' ? null : nameField('team-name', 'Our team’s name', team.name, 'Our team', onTeamName),
     players,
     h('p', { class: 'kit-title' }, 'Our kit'),
     ourBuilder.rows
+  );
+  // The team name step: her own player in our kit, and the name box.
+  const you = team.squad.find((p) => p.you);
+  const naming = h(
+    'div',
+    { class: 'team-card team-naming' },
+    you ? h('div', { class: 'naming-player' }, avatarSvg(you, { size: 120, idSuffix: 'naming', kit: you.keeper ? 'keeper' : 'us' })) : null,
+    nameField('team-name', 'Our team’s name', team.name, 'Our team', onTeamName)
   );
   const theirs = h(
     'div',
@@ -454,16 +466,17 @@ export function teamScreen({ team, kits, mode = 'both', onBack, onNext, onPlayer
   const top =
     mode === 'both'
       ? h('header', { class: 'menu-top' }, backBtn, againButton())
-      : h('header', { class: 'menu-top team-step-top' }, backBtn, h('h1', { class: 'team-step-title' }, mode === 'us' ? 'Your team' : 'The other team'), againButton());
+      : h('header', { class: 'menu-top team-step-top' }, backBtn, h('h1', { class: 'team-step-title' }, mode === 'them' ? 'The other team' : mode === 'us' ? team.name || 'Your team' : 'Name your team'), againButton());
   const nextBtn = mode === 'both' ? null : h('button', { class: 'ready-btn is-glow', type: 'button', 'aria-label': 'Next', onclick: onNext }, tickIcon());
   if (nextBtn) pointOnce(nextBtn, `team-${mode}`);
   const el = h(
     'section',
     { class: `screen team team-${mode}` },
     top,
-    mode !== 'them' ? ours : null,
+    mode === 'name' ? naming : null,
+    mode === 'both' || mode === 'us' ? ours : null,
     mode === 'both' ? h('div', { class: 'team-vs' }, 'v') : null,
-    mode !== 'us' ? theirs : null,
+    mode === 'both' || mode === 'them' ? theirs : null,
     nextBtn ? h('div', { class: 'setup-bottom' }, nextBtn) : null
   );
   el.begin = () => narrator.say([TEAM_LINES[mode]]);

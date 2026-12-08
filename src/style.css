@@ -3524,3 +3524,38 @@ button.chip:active {
   row-gap: 2px;
   border-radius: 16px;
 }
+
+/* The front page says CONTINUE once she has started: a longer word, so a
+   smaller size keeps the button on a small phone. */
+.play-btn.is-continue .play-label {
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+
+/* First-run team name step: her player above the name box. */
+.team-naming {
+  justify-items: center;
+  width: min(100%, 360px);
+  margin: 0 auto;
+  padding: 16px 14px;
+}
+.naming-player {
+  line-height: 0;
+}
+.team-naming input {
+  font-size: 1.6rem;
+  padding: 10px 12px;
+}
+@media (orientation: landscape) and (max-height: 600px) {
+  .team-name .team-naming,
+  .team-name .setup-bottom {
+    grid-column: 1 / -1;
+  }
+  .team-naming {
+    padding: 8px 14px;
+  }
+  .naming-player svg {
+    width: auto;
+    height: 84px;
+  }
+}

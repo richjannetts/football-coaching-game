@@ -218,3 +218,12 @@ These replace the "Replays and difficulty" checks above about the path and the n
 - [ ] Open the sticker album and turn the pages: team, club colours, world colours, kit bag, shinies. No Training ground page.
 - [ ] Play one moment, answer the bonus question and get back to the path. Nothing looks out of place.
 - [ ] If the game looks unchanged, close it fully and open it again, so the new version loads.
+
+## Front page and team setup (8th December 2026)
+
+- [ ] Open the game from the Home Screen. It starts on the front page with the big yellow CONTINUE button. Tap it and the cup path opens.
+- [ ] Leave the game on the path or in a level, go to another app for over a minute, then come back. It is on the front page again. Come back within a few seconds instead, and it is where you left it.
+- [ ] CONTINUE fits on the button, in portrait and landscape.
+- [ ] New player: in the grown-ups area, delete everything, then open the game. After the grown-ups note, the front page shows PLAY.
+- [ ] Coach's story page says the team need one more player who understands the game, knows where to stand and is a brilliant team-mate.
+- [ ] After making her player, the next screen is "Name your team" with her player and the name box. Then she meets her team-mates, with the team name at the top. The back buttons go one step back each time.
