@@ -84,9 +84,10 @@ Added at Rich's request, 26th November 2026, so others can play on their own pho
 
 ## How it should feel
 
-- A new player's first run (Rich's choice, 27th November 2026): a short story (three picture pages), then she makes her player, meets her team-mates, sets up the other team, and one last story page takes her to the cup path. All of it can be changed later on the "My team" screen.
+- The game always opens on the front page (Spots, Football puzzles), with PLAY for a new player and CONTINUE once she has made her player (Rich, 8th December 2026). If the game has been out of sight for a minute or more, it goes back to the front page; a level left part way is simply played again.
+- A new player's first run (Rich's choice, 27th November 2026, order changed 8th December 2026): a short story (three picture pages, where Coach needs one more player who understands the game, knows where to stand and is a brilliant team-mate), then she makes her player, names her team, meets her team-mates, sets up the other team, and one last story page takes her to the cup path. All of it can be changed later on the "My team" screen.
 
-- Every setup step (story pages, her player, team-mates, the other team) has a back button (Rich, 27th November 2026).
+- Every setup step (story pages, her player, team name, team-mates, the other team) has a back button (Rich, 27th November 2026).
 - The first time she meets each kind of button, a yellow "Tap here!" pointer shows it (`src/lib/firstTap.js`): Play, the story arrow, the setup tick, the team ticks, the first moment on the path, the cup screen's tick and the Ready tick. Once tapped, that pointer never comes back.
 - Passing moves name the real players: script lines use `{mate|a friend}` style words, filled by `stage.callNames`.
 - The last story page before the path shows her sticker book and explains that each right bonus answer wins a sticker. A right bonus answer gets a full-screen "New sticker!" moment, then her album page appears and the sticker flies into its numbered space, before it settles beside the medal. The first time she has a sticker, a pointer shows the book on the path screen (Rich, 27th November 2026).

@@ -43,7 +43,7 @@
     },
     {
       "id": "story.coach",
-      "text": "The team have a big game today. Coach needs one more player, someone who knows where to stand.",
+      "text": "The team have a big cup game today, but they need one more player. Coach is looking for someone who understands the game, knows where to stand, and is a brilliant team-mate.",
       "cue": "Coach and four team-mates stand on the grass, next to an empty space with a question mark."
     },
     {
@@ -52,9 +52,14 @@
       "cue": "The empty space glows yellow."
     },
     {
+      "id": "team.name",
+      "text": "Every team needs a name. Make one up and type it in the white box, or keep this one. A grown-up can help. Tap the tick when you're ready.",
+      "cue": "Your player stands above a white box with the team's name in it."
+    },
+    {
       "id": "team.meet",
-      "text": "Meet your team-mates! Tap a player to change her name or her look. You can give your team a name too. Tap the tick when you're ready.",
-      "cue": "Our five players stand in a row with their names, under our team's name."
+      "text": "Now meet your team-mates in {team}! Tap a player to change her name or her look. You can choose your kit too. Tap the tick when you're ready.",
+      "cue": "Our five players stand in a row with their names, under our team's name, with our kit choices underneath."
     },
     {
       "id": "team.them",
