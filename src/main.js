@@ -29,6 +29,7 @@ import { readReplays, startReplay, finishReplayLevel, addGoal, pathProgress } fr
 import { buildClock, orderOf, levelAfter, minuteOf } from './lib/clock.js';
 import { readCup, winRound, ladder, scoreBefore, roundLevels, goalLevelsFor } from './lib/cup.js';
 import { burst, burstFrom } from './lib/confetti.js';
+import { hasLeadIn, leadInPages, leadInPicture } from './lib/leadin.js';
 
 
 const app = document.getElementById('app');
@@ -374,7 +375,7 @@ function goMenu(speak) {
           narrator.say([live ? 'menu.locked' : 'menu.lockedRound']);
           return;
         }
-        goChapter(n);
+        goLevel(n);
       },
       onGrownUps: () => show(gateScreen({ onPass: goGrownUps, onBack: () => goMenu(false) })),
       onUpdate: () => applyUpdate(true),
@@ -506,6 +507,35 @@ function modeFor(n) {
   };
 }
 
+// Before each level, a few picture pages: what the restart is, what the
+// rule says and how we play it in our team (Rich asked, 8th December 2026).
+// The first time she plays a level she hears it all. After that she sees
+// only the rule page, with a white button to hear it all again. Every
+// page turn is a tap, so the level's first line can start inside it.
+function goLevel(n, { full = null } = {}) {
+  if (!hasLeadIn(n)) return goChapter(n);
+  const seen = store.load('leadIns', {});
+  const all = full ?? !seen[n];
+  const team = teams.myTeam(profile);
+  const mates = team.squad.filter((p) => !p.you && !p.keeper);
+  const pages = leadInPages(n, { full: all }).map((p) => ({ line: p.line, draw: () => leadInPicture(p.pic, { profile, mates }) }));
+  const el = storyScreen({
+    pages,
+    team,
+    profile,
+    coach: COACH,
+    cls: 'lead-in',
+    onBack: () => goMenu(false),
+    more: all ? null : { line: 'lead.again', onTap: () => goLevel(n, { full: true }) },
+    onDone: () => {
+      if (all) store.save('leadIns', { ...store.load('leadIns', {}), [n]: true });
+      goChapter(n);
+    },
+  });
+  show(el);
+  el.begin(); // called from a tap, so sound can start
+}
+
 function goChapter(n) {
   const cur = replays.current;
   teams.setMatch(cur ? cur.opponent : null);
@@ -596,7 +626,7 @@ async function finishChapter(n, stage) {
     onNext: roundWon
       ? () => (cupWon ? goMenu(true) : goCup(true))
       : next != null
-        ? () => (movesUp ? goMenu(true) : goChapter(next))
+        ? () => (movesUp ? goMenu(true) : goLevel(next))
         : null,
   });
   stage.setBusy(false);

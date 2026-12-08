@@ -130,7 +130,11 @@ export function startScreen({ profile, onStart }) {
 // onBack: where the back button goes from the first page. Without it the
 // first page has no back button.
 // album: the sticker album as it stands, for the sticker book page.
-export function storyScreen({ pages, team, profile, coach, album = null, onDone, onBack, startAt = 0 }) {
+// page.draw: a function that draws the page's picture, instead of a scene
+// name (the rule lead-ins use this).
+// more: { line, onTap } adds a white "hear it all again" button beside the
+// arrow, and the voice says line after the page's own line.
+export function storyScreen({ pages, team, profile, coach, album = null, onDone, onBack, startAt = 0, more = null, cls = '' }) {
   let at = Math.min(Math.max(0, startAt), pages.length - 1);
   const art = h('div', { class: 'story-art' });
   const dots = h('div', { class: 'dots story-dots', 'aria-hidden': 'true' }, pages.length > 1 ? pages.map(() => h('i', {})) : []);
@@ -138,10 +142,10 @@ export function storyScreen({ pages, team, profile, coach, album = null, onDone,
   pointOnce(nextBtn, 'story');
   const backBtn = h('button', { class: 'icon-btn back-btn', type: 'button', 'aria-label': 'Back' }, backIcon());
   const show = () => {
-    art.replaceChildren(storyScene(pages[at].scene, { team, profile, coach, album }));
+    art.replaceChildren(pages[at].draw ? pages[at].draw() : storyScene(pages[at].scene, { team, profile, coach, album }));
     [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at));
     backBtn.classList.toggle('is-hidden', at === 0 && !onBack);
-    narrator.say([pages[at].line]);
+    narrator.say(more ? [pages[at].line, more.line] : [pages[at].line]);
   };
   backBtn.addEventListener('click', () => {
     if (at > 0) {
@@ -158,7 +162,8 @@ export function storyScreen({ pages, team, profile, coach, album = null, onDone,
     at += 1;
     show();
   });
-  const el = h('section', { class: 'screen story' }, h('header', { class: 'menu-top story-top' }, backBtn, againButton()), art, dots, h('div', { class: 'setup-bottom' }, nextBtn));
+  const moreBtn = more ? h('button', { class: 'big-btn secondary lead-more', type: 'button', 'aria-label': 'Hear it all again', onclick: () => more.onTap() }, speakerIcon(), h('span', { class: 'lead-more-dots', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))) : null;
+  const el = h('section', { class: `screen story ${cls}` }, h('header', { class: 'menu-top story-top' }, backBtn, againButton()), art, dots, h('div', { class: 'setup-bottom' }, moreBtn, nextBtn));
   el.begin = show;
   return el;
 }

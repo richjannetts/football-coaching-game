@@ -543,7 +543,7 @@
     },
     {
       "id": "c2.intro1",
-      "text": "We scored, so the other team restarts the game with a centre kick.",
+      "text": "Now {them} take the centre kick.",
       "cue": "Our goal from level one is remembered. The other team lines up."
     },
     {
@@ -718,7 +718,7 @@
     },
     {
       "id": "c3.intro2",
-      "text": "The rule says: at a goal kick, both teams go back into their own half until the ball is kicked. So {them} walk back.",
+      "text": "{them} walk back into their own half.",
       "cue": "Their players walk back over the halfway line, which glows."
     },
     {
@@ -788,7 +788,7 @@
     },
     {
       "id": "c4.intro2",
-      "text": "The rule says: at a goal kick, both teams go back into their own half until the ball is kicked.",
+      "text": "Remember: we wait behind the halfway line.",
       "cue": "The halfway line glows."
     },
     {
@@ -1013,7 +1013,7 @@
     },
     {
       "id": "c5.intro2",
-      "text": "The rule says: put the ball still on the side line where it went out. Then pass it in or dribble it in. No throwing!",
+      "text": "The ball goes still on the side line, where it went out.",
       "cue": "The ball does a little hop on the side line."
     },
     {
@@ -1093,7 +1093,7 @@
     },
     {
       "id": "c6.intro2",
-      "text": "The rule says: we stay five big steps away from the ball until it's kicked in. The dotted ring is only a helper, to show how far.",
+      "text": "The dotted ring is only a helper, to show five big steps.",
       "cue": "The dotted ring round the ball glows."
     },
     {
@@ -1258,7 +1258,7 @@
     },
     {
       "id": "c8.intro2",
-      "text": "The rule says: put the ball still in the corner. One of us kicks it from there.",
+      "text": "The ball goes still in the corner.",
       "cue": "The ball does a little hop in the corner."
     },
     {
@@ -1343,7 +1343,7 @@
     },
     {
       "id": "c9.intro2",
-      "text": "The rule says: we stay five big steps away from the ball until it's kicked. The dotted ring is only a helper, to show how far.",
+      "text": "The dotted ring is only a helper, to show five big steps.",
       "cue": "The dotted ring round the ball glows."
     },
     {
@@ -1418,7 +1418,7 @@
     },
     {
       "id": "c10.intro3",
-      "text": "The rule says: everyone else waits outside the penalty box, and five big steps from the ball.",
+      "text": "The dotted ring shows five big steps from the ball.",
       "cue": "A dotted ring glows round the ball."
     },
     {
@@ -1595,6 +1595,156 @@
       "id": "quiz.c10.reveal",
       "text": "Good try. The rule says: wait outside the box, and five big steps from the ball, like this one. Then be ready to run in if it bounces out. You can try for the sticker again next time you play level ten.",
       "cue": "The right picture glows. The other two pictures fade."
+    },
+    {
+      "id": "lead.c1.what",
+      "text": "This is a centre kick. It starts the match. It starts the second half. And it starts the game again after a goal.",
+      "cue": "Three little pictures: a whistle, a half-time drink and a goal."
+    },
+    {
+      "id": "lead.c1.who",
+      "text": "Who takes it? Before the match, the two captains play rock, paper, scissors. The winner picks which way to shoot. The other team takes the first centre kick. After half-time, it's the other team's turn. And after a goal, the team that let the goal in kicks off.",
+      "cue": "Two captains play rock, paper, scissors."
+    },
+    {
+      "id": "lead.c1.rule",
+      "text": "The rule says: everyone starts in their own half. The other team stays five big steps from the ball. You can pass it any way, but you can't score straight from a centre kick.",
+      "cue": "Both teams in their own half. The dotted ring round the ball."
+    },
+    {
+      "id": "lead.c1.team",
+      "text": "In our team, the first pass is short, to a friend. Never a big boot. So we need friends close by to pass to, and someone back to guard our goal.",
+      "cue": "Short pass arrows from the ball. A long kick is crossed out."
+    },
+    {
+      "id": "lead.c2.what",
+      "text": "We scored! So now it's their centre kick. The team that lets a goal in always kicks off.",
+      "cue": "Their kicker on the ball."
+    },
+    {
+      "id": "lead.c2.rule",
+      "text": "The rule says: we stay in our own half, five big steps from the ball, until it's kicked.",
+      "cue": "Our half glows. The dotted ring round the ball."
+    },
+    {
+      "id": "lead.c2.team",
+      "text": "In our team, we're ready to win the ball back. Our front player is ready to chase. Friends stand near their players, so they can't make an easy pass. And someone stays back to guard our goal.",
+      "cue": "One of ours runs at the ball."
+    },
+    {
+      "id": "lead.c7.what",
+      "text": "It's the second half. We took the first centre kick, so now it's their turn.",
+      "cue": "Their kicker on the ball."
+    },
+    {
+      "id": "lead.c3.what",
+      "text": "When the other team kicks the ball over our end line, and it isn't a goal, it's our goal kick. Our keeper takes it.",
+      "cue": "The ball rolls over our end line, beside our goal."
+    },
+    {
+      "id": "lead.c3.rule",
+      "text": "The rule says: the ball sits still, and the other team goes back into their own half until it's kicked. At our club, we stay in our half too.",
+      "cue": "Their players walk back over the halfway line."
+    },
+    {
+      "id": "lead.c3.team",
+      "text": "In our team, we say: spread wide, find a friend! We spread out, so our keeper always has a friend to pass to. A short pass, never a big boot.",
+      "cue": "Short pass arrows from our keeper, out wide. A long kick is crossed out."
+    },
+    {
+      "id": "lead.c4.what",
+      "text": "This time we kicked it over their end line, so it's their goal kick. Their keeper takes it.",
+      "cue": "The ball rolls over their end line."
+    },
+    {
+      "id": "lead.c4.rule",
+      "text": "The rule says: we go back into our own half and wait until their keeper kicks it.",
+      "cue": "Our players walk back into our half."
+    },
+    {
+      "id": "lead.c4.team",
+      "text": "In our team, we say: back, wait, GO! We wait in our half, spread out and ready. When the ball is kicked, we GO and win it back.",
+      "cue": "Arrows race forward from our half."
+    },
+    {
+      "id": "lead.c5.what",
+      "text": "When the ball goes off the side of the pitch, it's a kick-in. The team that didn't touch it last takes it. Grown-ups throw it in. At our age, we kick it!",
+      "cue": "The ball rolls over the side line."
+    },
+    {
+      "id": "lead.c5.rule",
+      "text": "The rule says: put the ball still on the side line, where it went out. Pass it in or dribble it in. The other team stays five big steps away.",
+      "cue": "The ball on the side line, the dotted ring, a pass arrow and a dribble arrow."
+    },
+    {
+      "id": "lead.c5.team",
+      "text": "In our team, we give the kicker choices. One friend comes close for a short pass. One goes further away for a longer pass. And one friend stays back, just in case.",
+      "cue": "A short arrow and a long arrow from the kicker, and a friend further back."
+    },
+    {
+      "id": "lead.c6.what",
+      "text": "We touched it last before it went off the side, so it's their kick-in.",
+      "cue": "The ball rolls off the side line, off one of ours."
+    },
+    {
+      "id": "lead.c6.rule",
+      "text": "The rule says: we stay five big steps from the ball until it's kicked in.",
+      "cue": "The dotted ring round the ball."
+    },
+    {
+      "id": "lead.c6.team",
+      "text": "In our team, we stand between their player and our goal. Then they can't run straight at our goal, and we're first to their pass.",
+      "cue": "One of ours stands on the line between their player and our goal."
+    },
+    {
+      "id": "lead.c8.what",
+      "text": "When the other team kicks the ball over their own end line, it's a corner to us. The ball goes in the corner of the pitch.",
+      "cue": "Their player's kick rolls over their own end line."
+    },
+    {
+      "id": "lead.c8.rule",
+      "text": "The rule says: put the ball still in the corner. One of us kicks it. The other team stays five big steps away until it's kicked.",
+      "cue": "The ball in the corner, the dotted ring."
+    },
+    {
+      "id": "lead.c8.team",
+      "text": "In our team, friends come in to help. One close for a short pass, one ready for a shot. And one friend stays back, in case they break away.",
+      "cue": "Arrows from the corner, and one friend waiting back."
+    },
+    {
+      "id": "lead.c9.what",
+      "text": "We kicked it over our own end line, so it's a corner to them, right by our goal.",
+      "cue": "Our player's kick rolls over our own end line."
+    },
+    {
+      "id": "lead.c9.rule",
+      "text": "The rule says: we stay five big steps from the ball until it's kicked.",
+      "cue": "The ball in our corner, the dotted ring."
+    },
+    {
+      "id": "lead.c9.team",
+      "text": "In our team, we protect our goal. A friend helps our keeper. Friends stand between their players and our goal. And one waits up the pitch, ready to race away if we win it.",
+      "cue": "Lines from their players to our goal, and an arrow racing up the pitch."
+    },
+    {
+      "id": "lead.c10.what",
+      "text": "If a player is tripped or pushed in the penalty box, it's a penalty. One player shoots from the penalty spot, with just the keeper to beat.",
+      "cue": "Their penalty box glows, with the spot in it."
+    },
+    {
+      "id": "lead.c10.rule",
+      "text": "The rule says: everyone else waits outside the penalty box, five big steps from the ball, until it's kicked. The ball must go forward.",
+      "cue": "The ball on the spot, the dotted ring, the box glows."
+    },
+    {
+      "id": "lead.c10.team",
+      "text": "In our team, friends wait on the edge of the box, ready in case the ball bounces back out.",
+      "cue": "The ball bounces off the keeper, back out of the box."
+    },
+    {
+      "id": "lead.again",
+      "text": "To hear it all again, tap the white button.",
+      "cue": "The white button glows."
     }
   ]
 }
