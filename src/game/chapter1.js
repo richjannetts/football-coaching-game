@@ -133,7 +133,7 @@ export async function chapter1(stage) {
   // The friend takes it forward, passes across, and her friend scores.
   async function passingMove(friend, other) {
     const flip = friend.x > 15 ? (x) => 30 - x : (x) => x; // mirror when passing right
-    const [gk, back, wideA, wideB] = them;
+    const [gk, back, wideA, wideB, front] = them;
     const nearWide = friend.x > 15 ? wideB : wideA;
     stage.callNames({ runner: friend.el, mate: other.el });
     // The shot, a kick sound, then the goal fanfare and confetti before the
@@ -144,9 +144,10 @@ export async function chapter1(stage) {
           pitch.moveTo(friend.el, { x: flip(9), y: 28.5 }, 1800),
           pitch.moveBall({ x: flip(9.4), y: 29.4 }, 1800),
           pitch.moveTo(other.el, { x: flip(19), y: 32.5 }, 2000),
-          pitch.moveTo(kicker.el, { x: 15, y: 27 }, 1800),
+          pitch.moveTo(kicker.el, { x: flip(17), y: 25.5 }, 1800),
           pitch.moveTo(back, { x: flip(11), y: 30.5 }, 1700),
           pitch.moveTo(nearWide, { x: flip(6), y: 27 }, 1500),
+          pitch.moveTo(front, { x: flip(12), y: 25 }, 1500),
         ]),
       'c1.move2': () =>
         Promise.all([pitch.moveBall({ x: flip(19), y: 33.2 }, 700), pitch.moveTo(gk, { x: flip(16.5), y: 38.6 }, 800)]),

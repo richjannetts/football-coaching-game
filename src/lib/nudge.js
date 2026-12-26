@@ -13,6 +13,7 @@ const RULE = {
 
 // Shape problems, by the role of the spot that is still empty.
 const ROLE = {
+  spread: 'nudge.spread', // not a role: every spot is filled, but players are bunched
   keeper: 'nudge.keeper',
   back: 'nudge.back',
   stay: 'nudge.stay',

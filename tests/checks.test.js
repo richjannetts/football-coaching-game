@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkRule, checkShape, inZone } from '../src/lib/checks.js';
+import { checkRule, checkShape, inZone, spreadMove } from '../src/lib/checks.js';
 import { resolveRuleSet } from '../src/lib/rules.js';
 import { resolveAt, buildSpots } from '../src/lib/geometry.js';
 import { readJson } from './helpers.js';
@@ -495,11 +495,84 @@ test('zones: a friend one dot wider still counts at our centre kick', () => {
   assert.equal(checkShape({ players, shape: team.shapes.ourCentreKick, grid }).ok, true);
 });
 
-test('zones: a back player off to one side of the box line still counts', () => {
+test('zones: at centre kicks the back player stays in the middle', () => {
+  // Rich took the side dots off, 26th December 2026.
   const players = ourShape.map((p) => ({ ...p }));
   const backIndex = team.shapes.ourCentreKick.spots.findIndex((s) => s.role === 'back');
   players[backIndex] = { x: grid.cols[1], y: grid.rows[2] };
-  assert.equal(checkShape({ players, shape: team.shapes.ourCentreKick, grid }).ok, true);
+  assert.equal(checkShape({ players, shape: team.shapes.ourCentreKick, grid }).ok, false);
+});
+
+// The dots Rich chose on the positions board, 26th December 2026: a list of
+// columns for each row. (The kicker and the corner taker are on the ball.)
+const CHOSEN = {
+  ourCentreKick: { 0: [2], 2: [2], 3: [2], 5: [0, 1, 3, 4] },
+  theirCentreKick: { 0: [2], 2: [2], 3: [2], 4: [1, 2, 3], 5: [0, 1, 3, 4] },
+  ourGoalKick: { 0: [2], 2: [0, 1, 2, 3, 4], 3: [0, 1, 2, 3, 4], 4: [1, 2, 3], 5: [1, 2, 3] },
+  theirGoalKick: { 0: [2], 2: [1, 2, 3], 3: [0, 1, 2, 3, 4], 4: [0, 1, 2, 3, 4], 5: [0, 1, 2, 3, 4] },
+  ourCorner: { 0: [2], 4: [1, 2, 3], 5: [1, 2, 3], 6: [1, 2, 3], 8: [1, 2, 3, 4], 9: [1, 2, 3, 4], 10: [3] },
+};
+test('zones: the dots that count are the ones Rich chose', () => {
+  for (const [key, rows] of Object.entries(CHOSEN)) {
+    const chosen = Object.entries(rows).flatMap(([row, cols]) => cols.map((col) => `c${col}r${row}`));
+    const zones = team.shapes[key].spots.map((s) => s.zone).filter(Boolean);
+    const counts = buildSpots(grid).filter((p) => p.id !== 'centre-mark' && zones.some((z) => inZone(p, z))).map((p) => p.id);
+    assert.deepEqual(counts.sort(), chosen.sort(), key);
+  }
+});
+
+// ---------- No bunching at goal kicks (Rich, 26th December 2026) ----------
+
+const dot = (col, row) => ({ x: grid.cols[col], y: grid.rows[row] });
+
+test('spread, our goal kick: one friend right in front of another is bunched', () => {
+  const shape = team.shapes.ourGoalKick;
+  const fit = checkShape({ players: [dot(2, 0), dot(0, 2), dot(4, 2), dot(2, 4), dot(2, 5)], shape, grid, keepers: [0] });
+  assert.equal(fit.ok, false);
+  assert.deepEqual(fit.emptySpots, []);
+  assert.deepEqual(fit.problems.map((p) => [p.type, p.line]), [['spread', 'shape.spread.ours']]);
+  assert.deepEqual(fit.bunched, [3, 4]);
+});
+
+test('spread, our goal kick: side by side is fine, and so is a friend near the keeper', () => {
+  const shape = team.shapes.ourGoalKick;
+  assert.equal(checkShape({ players: [dot(2, 0), dot(0, 2), dot(4, 2), dot(1, 5), dot(2, 5)], shape, grid, keepers: [0] }).ok, true);
+  assert.equal(checkShape({ players: [{ x: 15, y: 2 }, dot(0, 2), dot(4, 2), { x: 15, y: 6.5 }, dot(2, 5)], shape, grid, keepers: [0] }).ok, true);
+});
+
+test('spread: only goal kicks have it, because centre kicks are tight on purpose', () => {
+  assert.deepEqual(Object.keys(team.shapes).filter((k) => team.shapes[k].spread), ['ourGoalKick', 'theirGoalKick']);
+  assert.equal(checkShape({ players: [dot(2, 4), dot(1, 5), dot(3, 5), dot(2, 3), dot(2, 0)], shape: team.shapes.theirCentreKick, grid, keepers: [4] }).ok, true);
+});
+
+test('spread: every bunched line-up can be put right one move at a time', () => {
+  const spots = buildSpots(grid);
+  for (const key of ['ourGoalKick', 'theirGoalKick']) {
+    const shape = team.shapes[key];
+    const keeper = shape.spots.findIndex((s) => s.role === 'keeper');
+    const choices = shape.spots.map((s) => spots.filter((p) => inZone(p, s.zone)));
+    let bunched = 0;
+    const walk = (i, players) => {
+      if (i < choices.length) return choices[i].forEach((p) => players.includes(p) || walk(i + 1, [...players, p]));
+      const fit = checkShape({ players, shape, grid, keepers: [keeper] });
+      if (fit.ok) return;
+      bunched++;
+      const move = spreadMove({ players, bunched: fit.bunched, spots, shape, grid, keepers: [keeper] });
+      assert.ok(move, `${key} ${JSON.stringify(players.map((p) => p.id))}`);
+      assert.notEqual(move.player, keeper);
+      const after = checkShape({ players: players.map((p, k) => (k === move.player ? move.spot : p)), shape, grid, keepers: [keeper] });
+      assert.deepEqual(after.emptySpots, []);
+      assert.ok(after.bunched.length < fit.bunched.length, 'fewer are bunched after the move');
+    };
+    walk(0, []);
+    assert.ok(bunched > 0, key);
+  }
+});
+
+test('our centre kick: one of theirs stands straight in front of the ball, outside the ring', () => {
+  const front = team.opponents.ourCentreKick[4];
+  assert.equal(front[0], centre.x);
+  assert.ok(front[1] - centre.y >= 5);
 });
 
 test('zones: every shape spot sits inside its own zone, on a grid dot', () => {

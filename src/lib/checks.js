@@ -192,7 +192,10 @@ function resolveJob(job, grid) {
 // 26th November 2026). A marked keeper fills the keeper spot and only that
 // spot. Everyone else can still fill any other spot. With no marked
 // keeper, any player can go in goal.
-// Returns { ok, roles, emptySpots, strayPlayers, problems }.
+// A shape can also have a "spread": once every spot is filled, no two
+// outfield players may be closer than that many yards (Rich, 26th December
+// 2026: more freedom at goal kicks, but no bunching).
+// Returns { ok, roles, emptySpots, strayPlayers, problems, bunched }.
 // roles[i] is the role of shape spot i and which player filled it.
 export function checkShape({ players, shape, grid, keepers = [] }) {
   const targets = shape.spots.map((s) => ({ ...resolveAt(s.at, grid), also: (s.also || []).map((a) => resolveAt(a, grid)), role: s.role, hint: s.hint, zone: s.zone || null, job: s.job ? resolveJob(s.job, grid) : null }));
@@ -217,5 +220,35 @@ export function checkShape({ players, shape, grid, keepers = [] }) {
     seen.add(spot.hint);
     problems.push({ type: spot.role, line: spot.hint, players: strayPlayers });
   }
-  return { ok: emptySpots.length === 0, roles, emptySpots, strayPlayers, problems };
+  let bunched = [];
+  if (shape.spread && !emptySpots.length) {
+    bunched = tooClose(players, assign[targets.findIndex((t) => t.role === 'keeper')], shape.spread.yards);
+    if (bunched.length) problems.push({ type: 'spread', line: shape.spread.hint, players: bunched });
+  }
+  return { ok: emptySpots.length === 0 && !bunched.length, roles, emptySpots, strayPlayers, problems, bunched };
+}
+
+// Every outfield player with a team-mate closer than "yards".
+function tooClose(players, keeper, yards) {
+  const near = (i) => players.some((q, j) => j !== i && j !== keeper && distance(players[i], q) < yards - EDGE);
+  return players.map((_, i) => i).filter((i) => i !== keeper && near(i));
+}
+
+// When players are bunched no spot is empty, so there is nothing to make
+// glow. This finds the best single move to a dot, for the glowing spots and
+// "let's do one together": the one that leaves fewest players bunched, then
+// the shortest. Two bunched pairs take two moves.
+// Returns { player, spot } or null.
+export function spreadMove({ players, bunched, spots, ...rest }) {
+  let best = { left: bunched.length, d: 0 };
+  for (const player of bunched) {
+    for (const spot of spots) {
+      const fit = checkShape({ players: players.map((p, i) => (i === player ? spot : p)), ...rest });
+      if (fit.emptySpots.length) continue;
+      const left = fit.bunched.length;
+      const d = distance(players[player], spot);
+      if (left < best.left || (best.spot && left === best.left && d < best.d)) best = { player, spot, left, d };
+    }
+  }
+  return best.spot ? { player: best.player, spot: best.spot } : null;
 }
