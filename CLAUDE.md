@@ -74,6 +74,17 @@ Added at Rich's request, 26th November 2026, so others can play on their own pho
 - The manifest must keep a name, 192 and 512 px icons, `start_url`, `display: standalone` and the service worker, or Chrome stops offering "Install app".
 - Voice: only voices on the device. Google's female British voices on Android are named `en-gb-x-gba`, `gbc` and `gbg`.
 
+## iPad
+
+Added at Rich's request, 26th December 2026, for his daughter's new iPad.
+
+- One set of rules at the bottom of `src/style.css` ("iPad and other big screens") makes everything grow by one number, `--z`, from 1.1 to 1.8 depending on the screen. They need at least 700 px across and 601 px down, so phones and thin split-screen windows keep the phone layout.
+- CSS `zoom` is only used on blocks no code measures. The medal, new sticker and album get real sizes, because browsers disagree about measuring zoomed things.
+- On the team screens all twelve kit colours sit on one line. With an iPad on its side, "My team" shows both teams side by side.
+- The reach for tapping a player grows with the pitch (`PICK_YARDS` in `src/lib/placement.js`), so a tap on her head still picks her up.
+- After changing any screen, look at it at 744 x 1133, 820 x 1180 and 1032 x 1376, both ways round, as well as on a phone.
+- If the game runs in a small iPad window, the iPad's own window buttons may cover the top left corner. Play it full screen.
+
 ## Touch rules for small hands
 
 - Touch area for each player about 110 to 130 CSS pixels, bigger than the drawing.

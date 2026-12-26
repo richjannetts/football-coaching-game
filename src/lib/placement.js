@@ -14,6 +14,10 @@ const REPEAT_MS = 300;
 const REPEAT_PX = 40;
 const DRAG_START_PX = 10;
 const PICK_PX = 60; // finger distance that still picks a player: about a 120 px circle
+// On an iPad the players are drawn much bigger, so the circle grows with
+// them. Without this, a tap on a player's head would miss her: her place on
+// the pitch is at her feet, and her head is 5 yards further up.
+const PICK_YARDS = 6.3;
 const LIFT_PX = 26; // a dragged player floats this far above a finger, so the finger does not hide her
 const SNAP_MS = 280;
 const SNAP_EASE = 'cubic-bezier(.3,1.45,.55,1)'; // overshoots a touch, then settles: a little bounce
@@ -97,7 +101,7 @@ export function createPlacement({ pitch, players, spots, keeperAt, onChange, onE
         best = i;
       }
     });
-    return bestD * px <= PICK_PX ? best : -1;
+    return bestD * px <= Math.max(PICK_PX, PICK_YARDS * px) ? best : -1;
   }
 
   function isRepeat(e) {
