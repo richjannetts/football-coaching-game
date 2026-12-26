@@ -20,9 +20,18 @@ The workflow in `.github/workflows/deploy.yml` builds and publishes the game eac
 3. Merge the pull request into `main`. Watch the Actions tab until "Deploy to GitHub Pages" goes green.
 4. The game is at https://richjannetts.github.io/football-coaching-game/
 
-## Recording your own voice
+## The recorded voice
 
-Every spoken line is in `src/data/script.json`. Save a recording as `public/voices/rich/<id>.mp3` and add the id to the `recorded` list in `public/voices/packs.json`. Lines without a recording use the phone's own voice.
+Every spoken line is in `src/data/script.json`. `npm run voices` turns them into recordings with ElevenLabs, and only makes the ones that are missing or have changed.
+
+- `npm run voices` shows what is missing and roughly what it costs in credits. It spends nothing.
+- `npm run voices -- list` shows the voices saved in the account.
+- `npm run voices -- sample "Voice name"` makes a short test, to compare voices.
+- `npm run voices -- make "Voice name"` makes the missing clips and switches the game to them.
+
+It needs an ElevenLabs key. Never put the key in this repository. Save it as a network secret for `api.elevenlabs.io` in the Claude Code environment, or as `ELEVENLABS_API_KEY` on your own computer.
+
+The voice can say the names in `src/data/voice-names.json`, which come from a public list. Any other name still shows on screen, and the voice says "a friend". Lines without a recording use the phone's own voice.
 
 ## Phone testing
 

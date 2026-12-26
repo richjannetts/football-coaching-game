@@ -831,7 +831,7 @@ export function grownUpsScreen({ version, onBack, onDelete, onEditPlayer, showWo
       h('li', {}, 'The game keeps a first name or nickname and a look for each player, the two team names, the other team’s kit, which levels are finished, how far she is in the cup and the settings below. That is all.'),
       h('li', {}, 'It is stored on this device only. Nothing is sent anywhere. There are no accounts, adverts or tracking.'),
       h('li', {}, 'The game does not use the camera, microphone, location or notifications.'),
-      h('li', {}, 'Spoken lines use the phone’s own voice, which runs on the device.')
+      h('li', {}, 'Spoken lines are recordings kept inside the app, or the phone’s own voice. Nothing is sent anywhere.')
     ),
     h('h2', {}, 'Words on screen'),
     h(

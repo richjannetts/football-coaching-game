@@ -1,5 +1,5 @@
 {
-  "note": "Every spoken line in the game. 'text' is spoken and shown as a caption. 'cue' says what the child sees at the same time. {name} is replaced with the player's first name or nickname, {team} with our team's name and {them} with the other team's name. To record a line, save it as public/voices/rich/<id>.mp3 and add the id to public/voices/packs.json.",
+  "note": "Every spoken line in the game. 'text' is spoken and shown as a caption. 'cue' says what the child sees at the same time. {name} is replaced with the player's first name or nickname, {team} with our team's name and {them} with the other team's name. 'plain' is what the recorded voice says when it has no recording of a team name or kit colours she chose. To make the recordings, see 'The recorded voice' in README.md.",
   "lines": [
     {
       "id": "setup.hello",
@@ -123,7 +123,7 @@
     },
     {
       "id": "menu.replay",
-      "text": "Hi {name}! It's {round|the semi-final}, against {them}. Tap the glowing number on the path to play.",
+      "text": "Hi {name}! It's {round|the semi-final}. We're playing {them}. Tap the glowing number on the path to play.",
       "cue": "The cup path, with the next moment glowing. The other team's shirt and name are under the top buttons."
     },
     {
@@ -159,6 +159,7 @@
     {
       "id": "cup.vs",
       "text": "We're playing {them}.",
+      "plain": "Here's who we play next.",
       "cue": "The other team's shirt and name."
     },
     {
@@ -234,6 +235,7 @@
     {
       "id": "c1.intro1",
       "text": "It's match day! We're {team}, in {colours|blue and yellow}.",
+      "plain": "It's match day! Here we come!",
       "cue": "Our five players stand at the side of the pitch."
     },
     {
