@@ -65,6 +65,13 @@ async function speak(voiceId, text, around = {}) {
   return Buffer.from(await res.arrayBuffer());
 }
 
+// A piece of a sentence sounds flat on its own, so we tell ElevenLabs what is
+// said on the other side of it. Those extra words are not spoken.
+const around = (words) => ({
+  ...(/^[a-z]/.test(words) && { previous_text: 'Olivia ' }),
+  ...(!/[.!?]$/.test(words) && { next_text: ' Olivia.' }),
+});
+
 async function each(jobs, work) {
   const queue = [...jobs];
   let done = 0;
@@ -116,7 +123,7 @@ async function make(voice, list, { linesOnly }) {
     used.add(clip.file);
   }
   await each(todo.clips, async ({ words, file }) => {
-    const raw = await speak(voice.voice_id, words);
+    const raw = await speak(voice.voice_id, words, around(words));
     writeFileSync(rawDir + file, raw);
     writeFileSync(dir + file, tidy(raw, pauseAfter(words)).bytes);
     list.clips[words] = file;
