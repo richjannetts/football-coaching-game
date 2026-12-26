@@ -227,3 +227,12 @@ These replace the "Replays and difficulty" checks above about the path and the n
 - [ ] New player: in the grown-ups area, delete everything, then open the game. After the grown-ups note, the front page shows PLAY.
 - [ ] Coach's story page says the team need one more player who understands the game, knows where to stand and is a brilliant team-mate.
 - [ ] After making her player, the next screen is "Name your team" with her player and the name box. Then she meets her team-mates, with the team name at the top. The back buttons go one step back each time.
+
+## iPad (26th December 2026)
+
+- [ ] In Safari, Share, then Add to Home Screen, with "Open as Web App" left on. It opens full screen from the icon.
+- [ ] Both ways round: every screen fills the iPad, and no button is cut off or under the clock.
+- [ ] Turn the iPad in the middle of a puzzle. The pitch turns and the players stay on their spots.
+- [ ] Tap a player on her head, her body and her name. Each one picks her up.
+- [ ] Airplane Mode: open it from the icon and play a level.
+- [ ] The voice is clear and starts on the first tap.

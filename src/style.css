@@ -1456,7 +1456,7 @@ h2 {
   width: 56px;
   height: 56px;
 }
-@media (orientation: landscape) {
+@media (orientation: landscape) and (max-height: 600px) {
   .end-card.has-quiz {
     gap: 10px;
   }
@@ -3036,6 +3036,8 @@ button.chip:active {
 }
 .cup-menu .path-top {
   position: relative;
+  /* The screen's own padding already keeps it off the edges. */
+  inset: auto;
   z-index: 2;
   flex: none;
 }
@@ -3749,5 +3751,515 @@ button.chip:active {
     width: auto;
     height: calc(var(--app-h, 100vh) - 110px);
     max-height: none;
+  }
+}
+
+/* ---------- iPad and other big screens ----------
+   The game was first drawn for a phone. On an iPad everything grows by one
+   number, --z, so it fills the screen and is easy for small hands (Rich,
+   26th December 2026). A phone, or a thin split-screen window on an iPad,
+   never matches these rules and keeps the phone layout.
+   "zoom" is only used on blocks that no code measures. Blocks that are
+   measured (the medal, the new sticker, the album) are given real sizes. */
+@media (min-width: 700px) and (min-height: 601px) {
+  :root {
+    --z: 1.1; /* an iPad on its side, with Safari's bars showing */
+    --zs: 0.85; /* a little smaller, for screens with a lot stacked up */
+    --edge: max(32px, env(safe-area-inset-left));
+    --edge-top: max(32px, env(safe-area-inset-top));
+    --edge-bottom: max(32px, env(safe-area-inset-bottom));
+    --edge-left: max(32px, env(safe-area-inset-left));
+    --edge-right: max(32px, env(safe-area-inset-right));
+  }
+}
+@media (min-width: 700px) and (min-height: 700px) {
+  :root {
+    --z: 1.25; /* iPad mini on its side */
+    --zs: 1.1;
+  }
+}
+@media (min-width: 700px) and (min-height: 800px) {
+  :root {
+    --z: 1.5; /* most iPads */
+    --zs: 1.3;
+  }
+}
+@media (min-width: 700px) and (min-height: 800px) and (orientation: portrait) {
+  :root {
+    --zs: 1.5;
+  }
+}
+@media (min-width: 1000px) and (min-height: 940px) {
+  :root {
+    --z: 1.8; /* the 13 inch iPad */
+    --zs: 1.6;
+  }
+}
+@media (min-width: 700px) and (min-height: 601px) {
+  /* Buttons */
+  .icon-btn {
+    width: 80px;
+    height: 80px;
+  }
+  .icon-btn.big {
+    width: 108px;
+    height: 108px;
+  }
+  .ready-btn {
+    width: 116px;
+    height: 116px;
+  }
+  .tap-here {
+    zoom: 1.3;
+  }
+  .dots i {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Grown-up screens: bigger words, in the middle of the screen */
+  .grown-up {
+    max-width: 780px;
+    gap: 20px;
+  }
+  .grown-up h1 {
+    font-size: 2.6rem;
+  }
+  .grown-up h2 {
+    font-size: 1.45rem;
+  }
+  .grown-up .lead {
+    font-size: 1.5rem;
+  }
+  .grown-up .small,
+  .grown-up .text-btn {
+    font-size: 1.15rem;
+  }
+  .grown-up .plain-list,
+  .grown-up .toggle,
+  .install-steps li {
+    font-size: 1.3rem;
+  }
+  .install-steps li {
+    padding: 18px;
+  }
+  .step-icon {
+    width: 64px;
+    height: 64px;
+  }
+  .install > :first-child,
+  .welcome > :first-child,
+  .gate > h1 {
+    margin-top: auto;
+  }
+  .install > :last-child,
+  .welcome > :last-child,
+  .gate > :last-child {
+    margin-bottom: auto;
+  }
+  .big-btn,
+  .danger-btn,
+  .install-btn {
+    min-height: 76px;
+    font-size: 1.5rem;
+  }
+  .keypad {
+    max-width: 420px;
+    gap: 14px;
+  }
+  .key {
+    min-height: 78px;
+    font-size: 2rem;
+  }
+
+  /* Front page */
+  .title-block,
+  .title-art,
+  .play-btn {
+    zoom: var(--z);
+  }
+  .title-logo {
+    width: 320px;
+  }
+  .start-note {
+    font-size: 1.2rem;
+  }
+
+  /* Story pages and rule lead-ins */
+  .story-pic {
+    zoom: var(--z);
+  }
+  .game-day-big {
+    font-size: 3.6rem;
+  }
+  .lead-board {
+    width: auto;
+    max-width: none;
+  }
+  .lead-pitch {
+    width: auto;
+    height: min(440px, calc((var(--app-h, 100vh) - 400px) / var(--z)));
+    max-height: none;
+  }
+  .lead-more {
+    min-height: 88px;
+    padding: 12px 28px;
+  }
+
+  /* Making a player */
+  .setup {
+    gap: 14px;
+  }
+  .setup-preview > svg,
+  .setup > .name-box,
+  .setup > .choice-row {
+    zoom: var(--zs);
+  }
+  .setup > .name-box {
+    width: 100%;
+    max-width: 420px;
+    align-self: center;
+    margin-top: auto;
+  }
+  .setup > .choice-row {
+    align-self: center;
+  }
+  .setup > .setup-bottom {
+    margin-bottom: auto;
+  }
+
+  /* The team screens. All twelve colours fit on one line. */
+  .team {
+    gap: 16px;
+  }
+  .team-card {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 18px 20px;
+    gap: 14px;
+  }
+  .team > .menu-top + .team-card {
+    margin-top: auto;
+  }
+  .team > :last-child {
+    margin-bottom: auto;
+  }
+  .team-card input {
+    font-size: 1.8rem;
+  }
+  .team-player .avatar,
+  .them-preview .avatar {
+    zoom: 1.4;
+  }
+  .team-players {
+    justify-content: space-around;
+  }
+  .team-player {
+    max-width: 130px;
+  }
+  .team-player-name {
+    font-size: 1.1rem;
+  }
+  .gk-badge {
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    font-size: 0.8rem;
+  }
+  .kit-title {
+    font-size: 1.3rem;
+    margin-top: 0;
+  }
+  .kit-rows {
+    gap: 10px;
+  }
+  .kit-row-label {
+    width: 60px;
+  }
+  .kit-label svg {
+    width: 40px;
+    height: 40px;
+  }
+  .kit-word {
+    font-size: 0.9rem;
+  }
+  .kit-row .choice-row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .kit-row .choice {
+    width: 100%;
+    max-width: 58px;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .kit-row-pattern .choice-row {
+    grid-template-columns: repeat(5, 64px);
+    gap: 12px;
+  }
+  .team-step-title {
+    font-size: 2.2rem;
+  }
+  .team-vs {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    font-size: 1.5rem;
+  }
+  .team-naming {
+    zoom: var(--zs);
+    width: 360px;
+  }
+
+  /* The cup path */
+  .path-map {
+    zoom: var(--z);
+  }
+  .chip,
+  .match-chip,
+  .cup-menu .grown-ups-btn,
+  .cup-menu .new-match-btn {
+    zoom: 1.3;
+  }
+
+  /* Playing a level: the pitch already fills the screen */
+  .screen.chapter {
+    padding-top: var(--edge-top);
+    gap: 14px;
+  }
+  .scoreboard {
+    font-size: 1.3rem;
+    padding: 9px 22px;
+    gap: 12px;
+  }
+  .scoreboard-side {
+    gap: 10px;
+  }
+  .scoreboard-v.is-score {
+    font-size: 1.5rem;
+  }
+  .kit-dot,
+  .mini-clock {
+    width: 20px;
+    height: 20px;
+  }
+  .caption {
+    font-size: 1.6rem;
+    min-height: 2.6em;
+  }
+  .goal-banner {
+    font-size: 9rem;
+    -webkit-text-stroke-width: 5px;
+  }
+
+  /* The end of a level and the bonus question */
+  .end-sticker {
+    width: calc(200px * var(--z));
+    height: calc(200px * var(--z));
+  }
+  .end-sticker .sticker {
+    width: calc(180px * var(--z));
+    height: calc(180px * var(--z));
+  }
+  .end-card.has-quiz .end-sticker {
+    width: calc(96px * var(--z));
+    height: calc(96px * var(--z));
+  }
+  .end-card.has-quiz .end-sticker > .sticker {
+    width: calc(88px * var(--z));
+    height: calc(88px * var(--z));
+  }
+  .end-card.has-quiz .end-prize {
+    width: calc(74px * var(--z));
+    margin-top: calc(-47px * var(--z));
+  }
+  .quiz {
+    gap: 22px;
+  }
+  .quiz-question {
+    max-width: calc(440px * var(--z));
+  }
+  .quiz-tag {
+    font-size: calc(20px * var(--z));
+  }
+  .quiz-words {
+    font-size: calc(30px * var(--z));
+  }
+  .quiz-options {
+    gap: 22px;
+  }
+  .quiz-option {
+    width: calc(118px * var(--z));
+    padding: 10px 10px 12px;
+  }
+  .quiz-pic {
+    max-height: calc(110px * var(--z));
+  }
+  .quiz-label {
+    font-size: calc(16px * var(--z));
+  }
+  .quiz-again {
+    width: 72px;
+    height: 72px;
+  }
+
+  /* The big new sticker moment */
+  .sticker-win {
+    gap: 30px;
+  }
+  .sticker-win-title {
+    font-size: calc(3.2rem * var(--z));
+  }
+  .sticker-win-card {
+    width: calc(210px * var(--z));
+  }
+  .sticker-win-album {
+    font-size: 1.6rem;
+    padding: 12px 24px 12px 16px;
+  }
+  .sticker-win-book {
+    width: 46px;
+    height: 46px;
+  }
+
+  /* The sticker album */
+  .paper,
+  .sticker-win-page {
+    width: calc(350px * var(--z));
+  }
+  .story-book .paper {
+    width: min(100%, 330px); /* the story picture has already grown */
+  }
+  .album .paper-grid,
+  .sticker-win-page .paper-grid {
+    grid-template-columns: repeat(3, minmax(0, calc(88px * var(--z))));
+    gap: calc(12px * var(--z)) calc(16px * var(--z));
+  }
+  .album .paper-band,
+  .sticker-win-page .paper-band {
+    min-height: calc(46px * var(--z));
+    font-size: calc(1.25rem * var(--z));
+  }
+  .album .paper-page,
+  .sticker-win-page .paper-page {
+    font-size: calc(0.85rem * var(--z));
+  }
+  .paper-bar {
+    font-size: 1.5rem;
+  }
+  .paper-bar .bar {
+    height: 20px;
+    border-radius: 10px;
+  }
+  .album-tag {
+    font-size: 1.6rem;
+    padding: 14px 24px;
+  }
+
+  /* The cup screens */
+  .cup-title {
+    font-size: 44px;
+  }
+  .cup-screen .cup-ladder,
+  .cup-next,
+  .cup-win-team {
+    zoom: var(--zs);
+  }
+  .cup-win-title {
+    margin-top: auto;
+  }
+  .cup-win > .setup-bottom {
+    margin-bottom: auto;
+  }
+  .cup-win-top {
+    font-size: calc(20px * var(--zs));
+  }
+  .cup-win-big {
+    font-size: calc(54px * var(--z));
+  }
+  .cup-win-trophy {
+    width: calc(180px * var(--zs));
+  }
+}
+/* An iPad on its side is wide but not tall, so save height. */
+@media (orientation: landscape) and (min-width: 700px) and (min-height: 601px) {
+  .screen.chapter {
+    --edge-top: max(24px, env(safe-area-inset-top));
+    --edge-bottom: max(24px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .chapter .ready-btn {
+    width: 104px;
+    height: 104px;
+  }
+  .team {
+    gap: 12px;
+  }
+  .team-card {
+    padding: 12px 20px;
+    gap: 8px;
+  }
+  .kit-rows {
+    gap: 5px;
+  }
+  .kit-row .choice {
+    max-width: 48px;
+  }
+  .team-us .team-player .avatar,
+  .them-preview .avatar {
+    zoom: 1.2;
+  }
+}
+@media (orientation: landscape) and (min-width: 700px) and (min-height: 601px) {
+  /* The medal and the question are on screen together for a moment. */
+  .end-card:not(.has-quiz) .end-sticker,
+  .end-card:not(.has-quiz) .end-sticker .sticker {
+    width: calc(120px * var(--z));
+    height: calc(120px * var(--z));
+  }
+}
+@media (orientation: landscape) and (min-width: 700px) and (min-height: 601px) and (max-height: 799px) {
+  .team {
+    gap: 8px;
+  }
+  .team-us .setup-bottom {
+    padding-bottom: 0;
+  }
+  .team .ready-btn {
+    width: 96px;
+    height: 96px;
+  }
+  .kit-rows {
+    gap: 3px;
+  }
+  .kit-row .choice {
+    max-width: 44px;
+  }
+}
+/* An iPad on its side: our team and the other team sit side by side. */
+@media (orientation: landscape) and (min-width: 1000px) and (min-height: 601px) {
+  .team-both {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
+  .team-both > .menu-top {
+    grid-column: 1 / -1;
+  }
+  .team-both > .menu-top + .team-card,
+  .team-both > :last-child {
+    margin: 0;
+  }
+  .team-both .team-vs {
+    align-self: start;
+    margin-top: 40px;
+  }
+  .team-both .kit-row .choice-row {
+    grid-template-columns: repeat(6, minmax(0, 52px));
+  }
+  .team-both .kit-row-pattern .choice-row {
+    grid-template-columns: repeat(5, 56px);
   }
 }
