@@ -54,8 +54,8 @@ export async function chapter3(stage) {
 
   const role = (name) => solved.roles.filter((r) => r.role === name);
   const [wideL, wideR] = role('wide').sort((a, b) => a.x - b.x);
-  const middle = role('middle')[0];
-  const up = role('up')[0];
+  // Two friends in the middle: whoever is further up is the one who shoots.
+  const [middle, up] = role('middle').sort((a, b) => a.y - b.y);
   const keeper = role('keeper')[0];
 
   // Choose the keeper's pass: a friend out wide, or a long kick.

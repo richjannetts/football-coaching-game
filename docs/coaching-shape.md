@@ -68,6 +68,16 @@ Changed by Rich, 27th November 2026: our shape matches the one shown for the oth
 - When she does, a defender stays close to our goal, just in case.
 - Level 9 shows this: the keeper catches their corner, dribbles out and passes up, and the friend from the near post drops into the middle of our goal.
 
+## Where players can stand (Rich's own choices, 26th December 2026)
+
+Rich marked the dots himself. Where this differs from the notes above, this wins.
+
+- Centre kicks are tight. The friends either side stand just behind halfway. Back stays in the middle, on the box line or one dot in front.
+- At our centre kick, one of their players stands straight in front of the ball, just over five yards away.
+- Goal kicks are loose. At ours, one friend is wide on each side and the other two can go anywhere in the middle. At theirs, a friend on each side, Back near the box and Front ahead of her.
+- No bunching at goal kicks: outfield players stand at least five big steps apart. Side by side is fine.
+- At our corner, the friend on the edge of the box can also be out to the right.
+
 ## Shooting (Rich, 28th November 2026)
 
 - Shoot at the best time: not too far out, but not too close either.

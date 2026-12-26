@@ -1,7 +1,7 @@
 {
   "teamName": "The Stripes",
   "opponentName": "The Rovers",
-  "note": "Positions are in yards. x is across the pitch from the left touchline (0 to 30). y is up the pitch from our goal line (0 to 40). Halfway is y = 20. Shape spots name a grid column and row. opponentKeeper says which opponent in the list is their keeper. A shape spot names its ideal grid spot (\"at\") and a \"zone\": a box in yards where anywhere counts (Rich asked for the right area to be enough, 27th November 2026). The back player's zone runs from the penalty box line to one dot in front, as Rich chose. A spot without a zone uses \"tolerance\" in yards. The grid dots are evenly spaced, 6 yards across and 3.5 yards up the pitch. A squad player with \"keeper\": true is our goalkeeper. She wears the keeper kit from the start and is the one who goes in goal. Squad names are made-up starting names; the child can change them on her phone. kitOptions, ourKit and theirKit hold the kit choices for both teams; kit is only used if those are missing. An extra grid spot marked optional (the kick-in spot on the side line) only shows in the levels that ask for it.",
+  "note": "Positions are in yards. x is across the pitch from the left touchline (0 to 30). y is up the pitch from our goal line (0 to 40). Halfway is y = 20. Shape spots name a grid column and row. opponentKeeper says which opponent in the list is their keeper. A shape spot names its ideal grid spot (\"at\") and a \"zone\": a box in yards where anywhere counts (Rich asked for the right area to be enough, 27th November 2026). The back player's zone runs from the penalty box line to one dot in front, as Rich chose. \"spread\" on a shape means no two outfield players may stand closer than that many yards, so more freedom does not mean bunching (Rich, 26th December 2026). A spot without a zone uses \"tolerance\" in yards. The grid dots are evenly spaced, 6 yards across and 3.5 yards up the pitch. A squad player with \"keeper\": true is our goalkeeper. She wears the keeper kit from the start and is the one who goes in goal. Squad names are made-up starting names; the child can change them on her phone. kitOptions, ourKit and theirKit hold the kit choices for both teams; kit is only used if those are missing. An extra grid spot marked optional (the kick-in spot on the side line) only shows in the levels that ask for it.",
   "kit": {
     "us": {
       "shirt": "#1d4ed8",
@@ -268,7 +268,7 @@
               11
             ],
             "y": [
-              14.5,
+              16.5,
               19.9
             ]
           },
@@ -286,7 +286,7 @@
               27
             ],
             "y": [
-              14.5,
+              16.5,
               19.9
             ]
           },
@@ -300,8 +300,8 @@
           ],
           "zone": {
             "x": [
-              9,
-              21
+              12,
+              18
             ],
             "y": [
               7.5,
@@ -364,7 +364,7 @@
               11
             ],
             "y": [
-              14.5,
+              16.5,
               19.9
             ]
           },
@@ -382,7 +382,7 @@
               27
             ],
             "y": [
-              14.5,
+              16.5,
               19.9
             ]
           },
@@ -396,8 +396,8 @@
           ],
           "zone": {
             "x": [
-              9,
-              21
+              12,
+              18
             ],
             "y": [
               7.5,
@@ -429,6 +429,10 @@
     "ourGoalKick": {
       "label": "Our goal kick",
       "tolerance": 2,
+      "spread": {
+        "yards": 5,
+        "hint": "shape.spread.ours"
+      },
       "spots": [
         {
           "role": "keeper",
@@ -460,7 +464,7 @@
               7
             ],
             "y": [
-              4,
+              6,
               11
             ]
           },
@@ -478,7 +482,7 @@
               30
             ],
             "y": [
-              4,
+              6,
               11
             ]
           },
@@ -492,39 +496,43 @@
           ],
           "zone": {
             "x": [
-              6,
-              24
+              7,
+              23
             ],
             "y": [
-              11,
-              15.5
+              6,
+              19.9
             ]
           },
           "hint": "shape.c3.middle"
         },
         {
-          "role": "up",
+          "role": "middle",
           "at": [
             3,
             5
           ],
           "zone": {
             "x": [
-              6,
-              24
+              7,
+              23
             ],
             "y": [
-              15.5,
+              6,
               19.9
             ]
           },
-          "hint": "shape.c3.up"
+          "hint": "shape.c3.middle"
         }
       ]
     },
     "theirGoalKick": {
       "label": "Their goal kick",
       "tolerance": 2,
+      "spread": {
+        "yards": 5,
+        "hint": "shape.spread.theirs"
+      },
       "spots": [
         {
           "role": "up",
@@ -538,7 +546,7 @@
               21
             ],
             "y": [
-              15.5,
+              13,
               19.9
             ]
           },
@@ -834,7 +842,7 @@
           "zone": {
             "x": [
               9,
-              21
+              28
             ],
             "y": [
               27,
@@ -1080,8 +1088,8 @@
         23.5
       ],
       [
-        18,
-        24.5
+        15,
+        25.5
       ]
     ],
     "theirCentreKick": [

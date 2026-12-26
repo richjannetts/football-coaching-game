@@ -384,6 +384,11 @@
       "cue": "The players to look at give a little hop. No spots glow yet."
     },
     {
+      "id": "nudge.spread",
+      "text": "Not quite. Some of our players are close together. Can you spread them out?",
+      "cue": "The players who are too close together give a little hop. No spots glow yet."
+    },
+    {
       "id": "nudge.wide",
       "text": "Not quite. Look at the sides of the pitch. Who can our keeper pass to?",
       "cue": "The players to look at give a little hop. No spots glow yet."
@@ -695,13 +700,18 @@
     },
     {
       "id": "shape.c3.middle",
-      "text": "In our team, one friend stands inside, a little to one side of the middle, ready for a pass.",
+      "text": "In our team, two friends stay in the middle, with a gap between them, ready for a pass.",
       "cue": "The players in the wrong place have a red ring."
     },
     {
-      "id": "shape.c3.up",
-      "text": "In our team, our front player waits on the other side, just behind the halfway line, ready to go.",
-      "cue": "The players in the wrong place have a red ring."
+      "id": "shape.spread.ours",
+      "text": "In our team, we stand at least five big steps apart. If we spread out, there's more room to pass.",
+      "cue": "The players who are too close together have a red ring."
+    },
+    {
+      "id": "shape.spread.theirs",
+      "text": "In our team, we stand at least five big steps apart. If we spread out, we can cover more of the pitch.",
+      "cue": "The players who are too close together have a red ring."
     },
     {
       "id": "shape.c4.up",

@@ -10,9 +10,9 @@
 // difficulty (src/data/difficulty.json). On Difficult, a first wrong try
 // can also cost the ball or a goal, told kindly (see consequence.js).
 
-import { checkRule, checkShape } from '../lib/checks.js';
+import { checkRule, checkShape, spreadMove } from '../lib/checks.js';
 import { nearestSpot } from '../lib/geometry.js';
-import { ruleSet, team } from './content.js';
+import { gridSpots, ruleSet, team } from './content.js';
 import { wait, motion } from '../lib/svg.js';
 import { helpFor, consequenceFor } from '../lib/difficulty.js';
 import { nudgeFor } from '../lib/nudge.js';
@@ -29,6 +29,13 @@ export function runLineup(stage, { kind, shapeKey, promptIds, ball, area, coachI
   let attempts = 0;
   // Our marked goalkeeper (from team.json), who must be the one in goal.
   const keepers = team.squad.map((p, i) => (p.keeper ? i : -1)).filter((i) => i >= 0);
+  // The shape check. When every spot is filled but players are bunched, the
+  // spot to help with is the nearest dot that would spread them out.
+  const checkFit = (players) => {
+    const fit = checkShape({ players, shape, grid: team.grid, keepers });
+    const move = fit.bunched.length ? spreadMove({ players, bunched: fit.bunched, spots: gridSpots, shape, grid: team.grid, keepers }) : null;
+    return move ? { ...fit, emptySpots: [move.spot], strayPlayers: [move.player] } : fit;
+  };
   let hintsOn = false;
   let changed = true; // has a player moved since the last check?
   let lastTick = -Infinity;
@@ -51,7 +58,7 @@ export function runLineup(stage, { kind, shapeKey, promptIds, ball, area, coachI
     };
     stage.afterChange = () => {
       changed = true;
-      if (hintsOn) pitch.showHints(checkShape({ players: placement.positions(), shape, grid: team.grid, keepers }).emptySpots);
+      if (hintsOn) pitch.showHints(checkFit(placement.positions()).emptySpots);
     };
     start();
     stage.play(promptIds, opening).catch(() => {});
@@ -74,7 +81,7 @@ export function runLineup(stage, { kind, shapeKey, promptIds, ball, area, coachI
       }
       const players = placement.positions();
       const rule = checkRule({ kind, players, ruleSet, centre: pitch.centre, halfway: pitch.halfway, ball, area });
-      const fit = checkShape({ players, shape, grid: team.grid, keepers });
+      const fit = checkFit(players);
       stage.clearWhy();
 
       if (rule.ok && fit.ok) {
@@ -185,7 +192,7 @@ export function runLineup(stage, { kind, shapeKey, promptIds, ball, area, coachI
       await wait(motion(400));
       if (!stage.alive) return;
       const rest = placement.positions();
-      const now = checkShape({ players: rest, shape, grid: team.grid, keepers });
+      const now = checkFit(rest);
       pitch.showHints(now.emptySpots);
       stage.setBusy(false);
       changed = true;

@@ -169,8 +169,6 @@
   "The rule says: at a goal kick, both teams go back into their own half until the ball is kicked.": "rule.retreat.mp3",
   "In our team, a friend goes out wide on each side, near the corners of our penalty box. Spread wide!": "shape.c3.wide.mp3",
   "In our team, our front player waits just behind the halfway line, in the middle, ready to go.": "shape.c4.up.mp3",
-  "In our team, one friend stands inside, a little to one side of the middle, ready for a pass.": "shape.c3.middle.mp3",
-  "In our team, our front player waits on the other side, just behind the halfway line, ready to go.": "shape.c3.up.mp3",
   "The Rovers walk back into their own half.": "c3.intro2.mp3",
   "Their shot went wide, so it's our goal kick. Our keeper will take it.": "c3.intro1.mp3",
   "In our team, a friend waits on each side, in our half, ready to help.": "shape.c4.middles.mp3",
@@ -508,7 +506,11 @@
   "is ready.": "c10.shootAsk-4.mp3",
   "scores on the break!": "c9.goal-3.mp3",
   "races away towards their goal, and our keeper runs back to hers!": "c9.race-2.mp3",
-  "scores!": "c10.goal-2.mp3"
+  "scores!": "c10.goal-2.mp3",
+  "In our team, we stand at least five big steps apart. If we spread out, there's more room to pass.": "shape.spread.ours.mp3",
+  "In our team, two friends stay in the middle, with a gap between them, ready for a pass.": "shape.c3.middle.mp3",
+  "Not quite. Some of our players are close together. Can you spread them out?": "nudge.spread.mp3",
+  "In our team, we stand at least five big steps apart. If we spread out, we can cover more of the pitch.": "shape.spread.theirs.mp3"
  },
  "names": {
   "ace": {
