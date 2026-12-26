@@ -1,0 +1,3594 @@
+{
+ "voice": {
+  "id": "KXlCX4WPwUZLtxuuZWcu",
+  "name": "Chloe - Friendly, Chatty & Calm"
+ },
+ "settings": {
+  "model": "eleven_multilingual_v2",
+  "format": "mp3_44100_128",
+  "voice_settings": {
+   "stability": 0.5,
+   "similarity_boost": 0.75,
+   "style": 0,
+   "speed": 0.95
+  }
+ },
+ "clips": {
+  "Hello! Let's get you ready for match day.": "setup.hello.mp3",
+  "First, type your name in the white box. A grown-up can help.": "setup.name.mp3",
+  "Now tap a colour for your player's skin.": "setup.skin.mp3",
+  "Now tap a hair colour.": "setup.hairColour.mp3",
+  "And tap a hair style.": "setup.hair.mp3",
+  "Looking great!": "setup.done.mp3",
+  "Tap the tick when you're ready.": "setup.done-2.mp3",
+  "It's Saturday morning. Hooray, it's game day!": "story.morning.mp3",
+  "This is your team! Tap a player to change her name or her look. You can name both teams, and choose the other team's kit.": "team.hello.mp3",
+  "That's you! First, let's make your player.": "story.you.mp3",
+  "Every team needs a name. Make one up and type it in the white box, or keep this one. A grown-up can help. Tap the tick when you're ready.": "team.name.mp3",
+  "The team have a big cup game today, but they need one more player. Coach is looking for someone who understands the game, knows where to stand, and is a brilliant team-mate.": "story.coach.mp3",
+  "Now meet your team-mates in The Stripes!": "team.meet.mp3",
+  "You can choose your kit too.": "team.meet-3.mp3",
+  "Tap a player to change her name or her look.": "team.meet-2.mp3",
+  "Now, who are you playing today? Give the other team a name, then choose their shirt, their colours, their shorts and their socks. Tap the tick when you're ready.": "team.them.mp3",
+  "Brilliant!": "story.ready.mp3",
+  "Everyone is ready.": "story.ready-2.mp3",
+  "Let's go to the pitch!": "story.ready-3.mp3",
+  "Let's get your team-mate ready.": "setup.friendHello.mp3",
+  "One more thing! After every level there's a bonus question. Get it right, and you win a sticker for your sticker book. Your first sticker will be you!": "story.stickers.mp3",
+  "She looks great! Tap the tick when you're ready.": "setup.friendDone.mp3",
+  "Hi!": "menu.welcome.mp3",
+  "It's round one of the cup.": "menu.welcome-2.mp3",
+  "Type her name in the white box, then choose her look. A grown-up can help.": "setup.friendName.mp3",
+  "You've moved up the path!": "menu.moved.mp3",
+  "Tap the glowing number on the path to play.": "menu.welcome-3.mp3",
+  "Tap the glowing number to play the next bit of the match.": "menu.moved-2.mp3",
+  "Tap the yellow button first, to start the next match.": "menu.lockedRound.mp3",
+  "Play the glowing number first. Then the next one opens.": "menu.locked.mp3",
+  "You won the match!": "menu.nextRound.mp3",
+  "Tap the yellow button to play it.": "menu.nextRound-3.mp3",
+  "You're through to round one.": "menu.nextRound-2.mp3",
+  "It's round one.": "menu.replay.mp3",
+  "We're playing The Rovers.": "menu.replay-2.mp3",
+  "You won the cup! Tap the yellow button to play a new cup, against new teams.": "menu.newCup.mp3",
+  "Well done!": "cup.through.mp3",
+  "You won the match, so you're through to round one!": "cup.through-2.mp3",
+  "Your stickers go in your sticker book. Tap the book to see them!": "menu.album.mp3",
+  "It's the semi-final: kick-ins and corners. A bit less help this time. Keep trying, and you'll get there.": "cup.semi.mp3",
+  "It's round one of the cup: kick-offs and goal kicks. Lots of help in this one.": "cup.round1.mp3",
+  "It's the final! A bit of everything, and the hardest match. No dots this time: you choose exactly where everyone stands. Win it, and we win the cup!": "cup.final.mp3",
+  "We won the final!": "cup.won.mp3",
+  "Let's go! Tap the glowing number on the path.": "cup.letsGo.mp3",
+  "Watch out: in the final, a mistake can give the other team the ball. You can still win!": "cup.difficultLose.mp3",
+  "The Stripes have won the cup!": "cup.won-2.mp3",
+  "Tap the tick to go back to the path. You can play the cup again, against new teams.": "cup.again.mp3",
+  "Coach says: you kept trying in every match, and you got better and better. You're cup winners!": "cup.coach.mp3",
+  "It's nil-nil.": "ht.whistle-2.mp3",
+  "That's the final whistle.": "ft.whistle.mp3",
+  "It's a draw, nil each.": "ft.whistle-3.mp3",
+  "Full time!": "ft.whistle-2.mp3",
+  "That's the whistle for half-time.": "ht.whistle.mp3",
+  "Both teams shake hands. Well played, everyone!": "ft.handshake.mp3",
+  "We're The Stripes, in blue and yellow.": "c1.intro1-2.mp3",
+  "It's match day!": "c1.intro1.mp3",
+  "We're shooting this way, up the pitch.": "c1.intro2.mp3",
+  "We have the centre kick. The ball sits on the middle spot.": "c1.intro3.mp3",
+  "The dotted ring is only a helper. You won't see it on a real pitch. It shows five big steps from the ball. That's about five metres.": "ring.helper.mp3",
+  "Tap a player, then tap where she should stand.": "place.how.mp3",
+  "When everyone is on her spot, tap the tick.": "place.ready.mp3",
+  "Spots! Put our five players where our team stands for our centre kick.": "c1.place.mp3",
+  "Put all five players on the pitch first.": "place.notAll.mp3",
+  "The rule says: everyone starts in our own half.": "rule.ownHalf.mp3",
+  "The rule says: one of us starts on the ball, on the middle spot.": "rule.onBall.mp3",
+  "In our team, one player stands on the ball to take the kick.": "shape.c1.kicker.mp3",
+  "In our team, a friend stands either side of the ball, close to the halfway line. Then there are two easy passes.": "shape.c1.friends.mp3",
+  "The rule says: stay five big steps away from the ball until it's kicked. The dotted ring shows how far.": "rule.ring.mp3",
+  "In our team, our keeper in the orange top goes in our goal.": "shape.keeper.mp3",
+  "In our team, our front player waits five big steps from the ball, in the middle, ready to chase.": "shape.c2.up.mp3",
+  "In our team, our back player stands in the middle, on the line of our penalty box or just in front of it.": "shape.back.mp3",
+  "Have another go.": "hint.tryAgain.mp3",
+  "Look for the glowing spots. That's where our team stands.": "hint.show.mp3",
+  "In our team, a friend stands either side, further forward than our front player, opposite their players.": "shape.c2.middles.mp3",
+  "Let's do one together. Watch.": "hint.together.mp3",
+  "Now you try the rest.": "hint.yourTurn.mp3",
+  "Not quite. Have another look, then tap the tick.": "hint.lookAgain.mp3",
+  "Not quite. Look at the ball. Who is going to kick it?": "nudge.ball.mp3",
+  "Not quite. Look at the halfway line. Is everyone on the right side?": "nudge.halfway.mp3",
+  "Not quite. Look at the ball, and think about five big steps. Is anyone too close?": "nudge.steps.mp3",
+  "Not quite. Look at our goal. Who looks after it?": "nudge.keeper.mp3",
+  "Not quite. If they win the ball and run, who is ready at the back?": "nudge.stay.mp3",
+  "Not quite. Think about our back player. Where can she help our keeper?": "nudge.back.mp3",
+  "Not quite. Think about the middle of our half. Who can help there?": "nudge.middle.mp3",
+  "Not quite. Think about our front player. Where does she wait?": "nudge.up.mp3",
+  "Not quite. Look at the sides of the pitch. Who can our keeper pass to?": "nudge.wide.mp3",
+  "Not quite. Think about our kicker. Who can she pass to?": "nudge.side.mp3",
+  "Not quite. Think about our kicker. Which friends are ready for a pass?": "nudge.friends.mp3",
+  "Not quite. Think about our friends. What if the ball bounces back out?": "nudge.rebound.mp3",
+  "Not quite. Look at their players. Who is between them and our goal?": "nudge.defend.mp3",
+  "Oh! They got through and had a shot. Phew, it went just wide!": "lose.wide.mp3",
+  "Oh! They nipped in and won the ball. Never mind, that's how we learn.": "lose.possession.mp3",
+  "Everyone is on her spot. Great work!": "good.lineup.mp3",
+  "Oh no, they scored. That's OK. Everyone makes mistakes, and we can still win.": "lose.goal.mp3",
+  "Heads up, team! Let's get our spots right this time.": "lose.again.mp3",
+  "You kept trying, and now everyone is on her spot. Great work!": "good.lineupEffort.mp3",
+  "When the ball moves, our front player chases. Everyone else, watch for a pass you can win.": "coach.c2.mp3",
+  "Friends either side, be ready. When the pass comes, step on to it and go.": "coach.c1.mp3",
+  "Friends out wide, call for the ball, so our keeper can find you.": "coach.c3.mp3",
+  "Kicker, look for a friend first. Friends, call her name and be ready.": "coach.c5.mp3",
+  "Remember: wait until the ball is kicked. Then GO, and close them down together.": "coach.c4.mp3",
+  "Watch their kicker. If they pass it to the side, be ready to nip in and win it.": "coach.c7.mp3",
+  "Look for a short pass. And our friend at the back, stay ready in case they break away.": "coach.c8.mp3",
+  "Now watch the ball. Try to get to their pass first. If they dribble it in, stay on your feet and tackle.": "coach.c6.mp3",
+  "Watch the ball. Stay between their player and our goal, and be first to the ball if it comes near you.": "coach.c9.mp3",
+  "The ref blows the whistle. Where should the first pass go? Tap where the ball should go.": "c1.passAsk.mp3",
+  "Friends on the edge of the box, be ready. Once it's kicked, run in if it bounces out.": "coach.c10.mp3",
+  "Good thinking!": "c1.passShort-2.mp3",
+  "A pass across to a friend.": "c1.passShort.mp3",
+  "In our team, we pass across to a friend. A long kick gives the ball away.": "c1.passLong.mp3",
+  "The rule says: you can't score straight from a centre kick. Try a pass across to a friend.": "c1.passShot.mp3",
+  "Look for the glowing friends beside you. Tap one of them.": "c1.passShow.mp3",
+  "In our team, we don't pass backwards at a centre kick. Pass across to a friend beside you.": "c1.passBack.mp3",
+  "She takes the ball forward.": "c1.move1.mp3",
+  "Pass across to a friend.": "c1.move2.mp3",
+  "Let's do it together.": "c1.passTogether.mp3",
+  "Level one done!": "c1.end.mp3",
+  "Well played!": "c1.end-2.mp3",
+  "Goal! We were ready, so we could pass and score.": "c1.goal.mp3",
+  "Here come The Rovers.": "c2.intro2.mp3",
+  "Their kicker is on the ball.": "c2.intro2-2.mp3",
+  "Now The Rovers take the centre kick.": "c2.intro1.mp3",
+  "Our front player closes down straight away.": "c2.close.mp3",
+  "They kick off.": "c2.kick.mp3",
+  "Spots! Where do we stand when they have the centre kick? Put our five players in our defending shape.": "c2.place.mp3",
+  "We stay together and defend as a team.": "c2.defend.mp3",
+  "Their shot goes wide, out over our goal line.": "c2.out.mp3",
+  "That means it's our goal kick! We'll find out about goal kicks in the next level.": "c2.goalKick.mp3",
+  "Level two done!": "c2.end.mp3",
+  "Brilliant defending!": "c2.end-2.mp3",
+  "Bonus question! Get it right to win a sticker for your sticker book.": "quiz.bonus.mp3",
+  "A long kick at their goal?": "quiz.c1.a.mp3",
+  "At our centre kick, where does our first pass go? Tap the right picture.": "quiz.c1.ask.mp3",
+  "A pass across to a friend?": "quiz.c1.b.mp3",
+  "A pass back towards our goal?": "quiz.c1.c.mp3",
+  "That's right!": "quiz.c1.right.mp3",
+  "In our team, the first pass goes across to a friend.": "quiz.c1.right-2.mp3",
+  "Good try. In our team, the first pass goes across to a friend beside you, like this one. Then she takes it forward. You can try for the sticker again next time you play level one.": "quiz.c1.reveal.mp3",
+  "When the other team takes the centre kick, where do we stand? Tap the right picture.": "quiz.c2.ask.mp3",
+  "Then she takes it forward.": "quiz.c1.right-3.mp3",
+  "One of us in their half?": "quiz.c2.b.mp3",
+  "One of us right next to the ball?": "quiz.c2.a.mp3",
+  "All of us in our own half, away from the ball?": "quiz.c2.c.mp3",
+  "The rule says we all stay in our own half, five big steps from the ball.": "quiz.c2.right.mp3",
+  "Then, when they kick it, we chase together to win it back.": "quiz.c2.right-2.mp3",
+  "Good try. The rule says we all stay in our own half, five big steps from the ball, like this one. Then, when they kick it, we chase together to win it back. You can try for the sticker again next time you play level two.": "quiz.c2.reveal.mp3",
+  "And you've now played every moment of the match! Here's a shiny sticker.": "end.shiny.mp3",
+  "Wow! You've won a new sticker! Look, it goes straight into your sticker book.": "end.sticker.mp3",
+  "Tap the house to go back to the path.": "end.tapHome.mp3",
+  "When you're ready, tap the arrow to go on.": "end.tapNext.mp3",
+  "This is your sticker album. Get a bonus question right to win a sticker. Tap the arrows to turn the pages.": "album.hello.mp3",
+  "In our team, our keeper in the orange top takes the goal kick from our goal.": "shape.c3.keeper.mp3",
+  "The rule says: at a goal kick, both teams go back into their own half until the ball is kicked.": "rule.retreat.mp3",
+  "In our team, a friend goes out wide on each side, near the corners of our penalty box. Spread wide!": "shape.c3.wide.mp3",
+  "In our team, our front player waits just behind the halfway line, in the middle, ready to go.": "shape.c4.up.mp3",
+  "In our team, one friend stands inside, a little to one side of the middle, ready for a pass.": "shape.c3.middle.mp3",
+  "In our team, our front player waits on the other side, just behind the halfway line, ready to go.": "shape.c3.up.mp3",
+  "The Rovers walk back into their own half.": "c3.intro2.mp3",
+  "Their shot went wide, so it's our goal kick. Our keeper will take it.": "c3.intro1.mp3",
+  "In our team, a friend waits on each side, in our half, ready to help.": "shape.c4.middles.mp3",
+  "Where should our keeper pass it? Tap a place.": "c3.passAsk.mp3",
+  "A short pass out wide to a friend.": "c3.passWide.mp3",
+  "Spots! Spread wide, find a friend. Put our five players where they go for our goal kick.": "c3.place.mp3",
+  "Lovely!": "c3.passWide-2.mp3",
+  "Look. Our friends out wide are glowing. Tap one.": "c3.passShow.mp3",
+  "A long kick often goes straight to them. In our team, we pass to a friend out wide.": "c3.passLong.mp3",
+  "Pass and move!": "c3.move2-2.mp3",
+  "Our friend takes it up the side of the pitch.": "c3.move1.mp3",
+  "She passes inside to a friend.": "c3.move2.mp3",
+  "Just wide! So close.": "c3.wide.mp3",
+  "Our front player shoots...": "c3.shot.mp3",
+  "It went out over their goal line, so now it's their goal kick. That's the next level.": "c3.theirKick.mp3",
+  "Level three done!": "c3.end.mp3",
+  "Next time we have a goal kick in a real match, remember: spread wide, find a friend.": "c3.end-2.mp3",
+  "Now it's their goal kick. Their keeper has the ball.": "c4.intro1.mp3",
+  "Remember: we wait behind the halfway line.": "c4.intro2.mp3",
+  "Coach always says: back, wait, GO!": "c4.intro3.mp3",
+  "Wait...": "c4.wait.mp3",
+  "GO! The ball has been kicked, so now we can chase it.": "c4.go.mp3",
+  "Spots! Back! Put our five players where they wait for their goal kick.": "c4.place.mp3",
+  "Our friend wins the ball. Great teamwork!": "c4.win.mp3",
+  "That's a kick-in for us. That's the next level.": "c4.kickIn.mp3",
+  "Their player knocks it off the side of the pitch.": "c4.out.mp3",
+  "Level four done!": "c4.end.mp3",
+  "When they have a goal kick on Saturday, remember: back, wait, GO!": "c4.end-2.mp3",
+  "At our goal kick, where do our players go? Tap the right picture.": "quiz.c3.ask.mp3",
+  "All close to our keeper?": "quiz.c3.a.mp3",
+  "Spread out wide, with friends to pass to?": "quiz.c3.c.mp3",
+  "All far up in their half?": "quiz.c3.b.mp3",
+  "In our team, we spread wide and find a friend.": "quiz.c3.right.mp3",
+  "Call for the ball, so our keeper can find you.": "quiz.c3.right-2.mp3",
+  "When they have a goal kick, where do we wait? Tap the right picture.": "quiz.c4.ask.mp3",
+  "Good try. In our team, we spread out wide so our keeper has friends to pass to, like this one. Call for the ball, so she can find you. You can try for the sticker again next time you play level three.": "quiz.c3.reveal.mp3",
+  "All of us in our own half?": "quiz.c4.a.mp3",
+  "One of us right next to their keeper?": "quiz.c4.b.mp3",
+  "Some of us in their half?": "quiz.c4.c.mp3",
+  "Then GO, and win it back together.": "quiz.c4.right-2.mp3",
+  "The rule says we all go back into our own half until their goal kick is taken.": "quiz.c4.right.mp3",
+  "The rule says: at a goal kick, both teams start in their own half. That means us too.": "rule.goalKickOurs.mp3",
+  "The rule says: one of us takes the kick-in, with the ball still on the side line where it went out.": "rule.kickInOnBall.mp3",
+  "Good try. The rule says we all go back into our own half until their goal kick is taken, like this one. Then GO, and win it back together. You can try for the sticker again next time you play level four.": "quiz.c4.reveal.mp3",
+  "The rule says: one of us takes the corner, with the ball still in the corner of the pitch.": "rule.cornerOnBall.mp3",
+  "The rule says: stay five big steps away from the ball until it's kicked in. The dotted ring shows how far.": "rule.kickInRing.mp3",
+  "The rule says: stay five big steps away from the ball until the corner is kicked. The dotted ring shows how far.": "rule.cornerRing.mp3",
+  "The rule says: one of us takes the penalty, with the ball on the penalty spot.": "rule.penaltyOnBall.mp3",
+  "In our team, one player stands on the ball, on the side line, to take the kick-in.": "shape.c5.taker.mp3",
+  "The rule says: everyone else waits outside the penalty box, and five big steps from the ball, until it's kicked.": "rule.penaltyOutside.mp3",
+  "In our team, a friend comes close to the kicker, for an easy short pass.": "shape.c5.close.mp3",
+  "In our team, one friend stays back, between the ball and our goal, in case they win it.": "shape.c5.back.mp3",
+  "In our team, another friend stands further away, up the pitch or in the middle, for a longer pass.": "shape.c5.inside.mp3",
+  "In our team, a friend stands inside, between their middle player and our goal.": "shape.c6.inside.mp3",
+  "In our team, our front player stands between their player up the line and our goal.": "shape.c6.up.mp3",
+  "In our team, a friend stands between their player down the line and our goal.": "shape.c6.line.mp3",
+  "In our team, one player stands on the ball, in the corner, to take it.": "shape.c8.taker.mp3",
+  "In our team, a friend comes in close to the near post, for a short pass.": "shape.c8.near.mp3",
+  "In our team, a friend waits on the edge of their penalty box, ready for a shot.": "shape.c8.edge.mp3",
+  "In our team, a friend stands by our near post, to help our keeper.": "shape.c9.post.mp3",
+  "In our team, one friend stays back near halfway, in case they break away.": "shape.c8.stay.mp3",
+  "In our team, two friends stand in our penalty box, one on each side, between their players and our goal.": "shape.c9.guards.mp3",
+  "In our team, our front player waits up near halfway, ready to race away.": "shape.c9.up.mp3",
+  "In our team, one player stands on the ball, on the penalty spot, to take it.": "shape.c10.taker.mp3",
+  "In our team, two friends wait on the edge of the box, one on each side, ready in case it bounces out.": "shape.c10.rebound.mp3",
+  "The ball went off the side, so it's our kick-in.": "c5.intro1.mp3",
+  "The ball goes still on the side line, where it went out.": "c5.intro2.mp3",
+  "The Rovers have to stand five big steps away from the ball.": "c5.intro3.mp3",
+  "A pass to a friend.": "c5.passGood.mp3",
+  "Where should our kick-in go? Tap a place.": "c5.passAsk.mp3",
+  "Spots! Put our five players where they go for our kick-in.": "c5.place.mp3",
+  "A short pass to a friend.": "c5.passTogether.mp3",
+  "Look. Our friends are glowing. Tap one.": "c5.passShow.mp3",
+  "Oh! That went straight to them. Look for a friend first.": "c5.passThem.mp3",
+  "Shot!": "c5.shot.mp3",
+  "Their keeper saves it!": "c5.save.mp3",
+  "Our friend takes it towards their goal.": "c5.move1.mp3",
+  "Our back player gets across and makes a great tackle!": "c5.tackle.mp3",
+  "Their keeper kicks it long, and they race down the other side.": "c5.break.mp3",
+  "It went off the side off us, so now it's their kick-in. That's the next level.": "c5.theirKick.mp3",
+  "Now it's their kick-in, in our half.": "c6.intro1.mp3",
+  "On Saturday, when the ball goes off the side, look for a friend first.": "c5.end.mp3",
+  "The dotted ring is only a helper, to show five big steps.": "c6.intro2.mp3",
+  "They pass it in.": "c6.kick.mp3",
+  "Spots! Where do we stand when they have a kick-in? Stand between their players and our goal.": "c6.place.mp3",
+  "We clear it up the pitch, but they win it back.": "c6.clear.mp3",
+  "Our friend was ready, so she gets to their pass first and wins it!": "c6.defend.mp3",
+  "They pass it forward into our half. Their player runs on to it and shoots...": "c6.shot.mp3",
+  "Heads up, team! We're still a team. Back to our spots.": "c6.headsUp.mp3",
+  "What a shot! Right into the top corner. Nobody could have stopped that one.": "c6.theirGoal.mp3",
+  "You defended really well.": "c6.end.mp3",
+  "All right next to the kicker?": "quiz.c5.a.mp3",
+  "At our kick-in, where do our friends stand? Tap the right picture.": "quiz.c5.ask.mp3",
+  "On Saturday, if a goal goes in against us, heads up and back to our spots.": "c6.end-2.mp3",
+  "Spread out, with friends to pass to?": "quiz.c5.b.mp3",
+  "All far away up the pitch?": "quiz.c5.c.mp3",
+  "In our team, a friend comes close and a friend goes inside, so there are easy passes.": "quiz.c5.right.mp3",
+  "Pass, then move, ready for the next one.": "quiz.c5.right-2.mp3",
+  "Right next to the ball?": "quiz.c6.a.mp3",
+  "When they have a kick-in, how close can we stand to the ball? Tap the right picture.": "quiz.c6.ask.mp3",
+  "Two of us too close?": "quiz.c6.b.mp3",
+  "Good try. In our team, a friend comes close and a friend goes inside, like this one, so there are easy passes. Pass, then move, ready for the next one. You can try for the sticker again next time you play level five.": "quiz.c5.reveal.mp3",
+  "Then be quick!": "quiz.c6.right-2.mp3",
+  "Everyone five big steps away?": "quiz.c6.c.mp3",
+  "The rule says we stay five big steps away until it's kicked in.": "quiz.c6.right.mp3",
+  "Half-time! Time for a drink and a quick team talk.": "c7.intro1.mp3",
+  "Try to get to their pass first, or tackle if they dribble it in.": "quiz.c6.right-3.mp3",
+  "Good try. The rule says we stay five big steps from the ball until it's kicked in, like this one. Then be quick! Try to get to their pass first, or tackle if they dribble it in. You can try for the sticker again next time you play level six.": "quiz.c6.reveal.mp3",
+  "It's the second half.": "c7.intro3.mp3",
+  "Coach says: well done for working so hard. Now say one kind thing to a team-mate.": "c7.intro2.mp3",
+  "The Rovers kick off.": "c7.intro3-2.mp3",
+  "They kick off and pass it to the side.": "c7.kick.mp3",
+  "Spots! Where do we stand for their centre kick? You've done this one before.": "c7.place.mp3",
+  "We pass it forward together.": "c7.attack.mp3",
+  "Our friend was ready on that side, so she nips in and wins it!": "c7.win.mp3",
+  "Their defender blocks our shot, and it goes out over their goal line.": "c7.block.mp3",
+  "It's our corner!": "c8.intro1.mp3",
+  "On Saturday, listen to Coach at half-time, then go again.": "c7.end.mp3",
+  "Their player touched it last, so it's a corner for us! That's the next level.": "c7.corner.mp3",
+  "The ball goes still in the corner.": "c8.intro2.mp3",
+  "Where should our corner go? Tap a place.": "c8.passAsk.mp3",
+  "Spots! Put our five players where they go for our corner. Remember, one friend stays back.": "c8.place.mp3",
+  "She passes it to a friend, who has a clear shot...": "c8.move1.mp3",
+  "Oh! Their player got there first. Look for a friend.": "c8.passThem.mp3",
+  "A short pass to our friend by the post.": "c8.passTogether.mp3",
+  "It hits the post...": "c8.postIn.mp3",
+  "and goes in!": "c8.postIn-2.mp3",
+  "They kick off and race towards our goal.": "c8.kickOff.mp3",
+  "Their keeper grabs it and throws it out. They race towards our goal.": "c8.break.mp3",
+  "Ooh! It hits the post!": "c8.post.mp3",
+  "Our friend stayed back, so she was ready.": "c8.block.mp3",
+  "She blocks the shot!": "c8.block-2.mp3",
+  "It went out over our goal line off us, so it's a corner to them. That's the next level.": "c8.theirCorner.mp3",
+  "On Saturday, keep trying, and keep one friend back.": "c8.end.mp3",
+  "Now it's their corner, by our goal.": "c9.intro1.mp3",
+  "They kick it into our box...": "c9.cross.mp3",
+  "Our keeper catches it!": "c9.catch.mp3",
+  "Spots! Where do we stand for their corner? Help our keeper.": "c9.place.mp3",
+  "Safe hands.": "c9.catch-2.mp3",
+  "She puts the ball down and dribbles out into the space. Head up, looking for a friend!": "c9.roll.mp3",
+  "Coach says: when our keeper comes out with the ball, a defender stays close to our goal.": "c9.cover.mp3",
+  "So our friend drops back, just in case.": "c9.cover-2.mp3",
+  "Oh! She is tripped in their penalty box.": "c9.trip.mp3",
+  "Then she passes up to our front player, who was waiting near halfway.": "c9.up.mp3",
+  "Our front player races away towards their goal, and our keeper runs back to hers!": "c9.race.mp3",
+  "GOAL!": "c9.goal.mp3",
+  "The referee blows the whistle. It's a penalty to us! That's the next level.": "c9.penalty.mp3",
+  "She runs on and shoots...": "c9.shoot.mp3",
+  "She scores on the break!": "c9.goal-2.mp3",
+  "On Saturday, help our keeper at corners, and be ready to run.": "c9.end.mp3",
+  "It's the last minute.": "c10.intro1.mp3",
+  "She was tripped in their penalty box, so it's a penalty. The ball goes on the penalty spot.": "c10.intro2.mp3",
+  "The dotted ring shows five big steps from the ball.": "c10.intro3.mp3",
+  "Spots! Put our five players where they go for our penalty.": "c10.place.mp3",
+  "Our friend is ready.": "c10.shootAsk.mp3",
+  "Which corner should she shoot at?": "c10.shootAsk-2.mp3",
+  "Tap one.": "c10.shootAsk-3.mp3",
+  "She scores!": "c10.goal.mp3",
+  "Both teams line up and shake hands. Well played, everyone!": "c10.handshake.mp3",
+  "Coach says: I am so proud of you. You listened, you helped each other, and you never stopped trying.": "c10.coach.mp3",
+  "Both teams clap each other off the pitch. What a game!": "c10.handshake2.mp3",
+  "Coach says: you never gave up, and you kept talking to each other. Brilliant!": "c10.coach2.mp3",
+  "Coach says: I loved how you helped each other today. Give your team-mate a high five!": "c10.coach3.mp3",
+  "Everyone shakes hands, and the families on the side cheer for both teams.": "c10.handshake3.mp3",
+  "Level five done, and that's the whole match!": "c10.end.mp3",
+  "Five big steps away, in the middle?": "quiz.c7.a.mp3",
+  "On Saturday, shake hands at the end, whatever the score.": "c10.end-2.mp3",
+  "When they take the centre kick, where does our front player wait? Tap the right picture.": "quiz.c7.ask.mp3",
+  "Right back by our goal?": "quiz.c7.c.mp3",
+  "When the ball moves, she chases.": "quiz.c7.right-2.mp3",
+  "In our team, our front player waits five big steps from the ball, in the middle.": "quiz.c7.right.mp3",
+  "One friend back near halfway?": "quiz.c8.a.mp3",
+  "At our corner, who stays back? Tap the right picture.": "quiz.c8.ask.mp3",
+  "Good try. In our team, our front player waits five big steps from the ball, in the middle, like this one. When the ball moves, she chases. You can try for the sticker again next time you play level seven.": "quiz.c7.reveal.mp3",
+  "Everyone up by their goal?": "quiz.c8.b.mp3",
+  "Lots of friends back home?": "quiz.c8.c.mp3",
+  "Everyone else looks for a short pass.": "quiz.c8.right.mp3",
+  "At their corner, how close can we stand to the ball? Tap the right picture.": "quiz.c9.ask.mp3",
+  "Good try. In our team, one friend stays back near halfway, like this one, in case they break away. Everyone else looks for a short pass. You can try for the sticker again next time you play level eight.": "quiz.c8.reveal.mp3",
+  "One of us too close?": "quiz.c9.b.mp3",
+  "The rule says: stay five big steps away until the corner is kicked.": "quiz.c9.right.mp3",
+  "Then watch the ball, and try to get to it first.": "quiz.c9.right-2.mp3",
+  "At our penalty, where do our friends wait? Tap the right picture.": "quiz.c10.ask.mp3",
+  "Good try. The rule says: stay five big steps away until the corner is kicked, like this one. Then watch the ball, and try to get to it first. You can try for the sticker again next time you play level nine.": "quiz.c9.reveal.mp3",
+  "Inside the box, next to the ball?": "quiz.c10.a.mp3",
+  "Outside the box, five big steps away?": "quiz.c10.b.mp3",
+  "Then be ready to run in if it bounces out.": "quiz.c10.right-2.mp3",
+  "By the goal, next to their keeper?": "quiz.c10.c.mp3",
+  "The rule says: wait outside the box, and five big steps from the ball, until it's kicked.": "quiz.c10.right.mp3",
+  "This is a centre kick. It starts the match. It starts the second half. And it starts the game again after a goal.": "lead.c1.what.mp3",
+  "Good try. The rule says: wait outside the box, and five big steps from the ball, like this one. Then be ready to run in if it bounces out. You can try for the sticker again next time you play level ten.": "quiz.c10.reveal.mp3",
+  "Who takes it? Before the match, the two captains play rock, paper, scissors. The winner picks which way to shoot. The other team takes the first centre kick. After half-time, it's the other team's turn. And after a goal, the team that let the goal in kicks off.": "lead.c1.who.mp3",
+  "The rule says: everyone starts in their own half. The other team stays five big steps from the ball. You can pass it any way, but you can't score straight from a centre kick.": "lead.c1.rule.mp3",
+  "In our team, the first pass is short, to a friend. Never a big boot. So we need friends close by to pass to, and someone back to guard our goal.": "lead.c1.team.mp3",
+  "We scored! So now it's their centre kick. The team that lets a goal in always kicks off.": "lead.c2.what.mp3",
+  "The rule says: we stay in our own half, five big steps from the ball, until it's kicked.": "lead.c2.rule.mp3",
+  "In our team, we're ready to win the ball back. Our front player is ready to chase. Friends stand near their players, so they can't make an easy pass. And someone stays back to guard our goal.": "lead.c2.team.mp3",
+  "It's the second half. We took the first centre kick, so now it's their turn.": "lead.c7.what.mp3",
+  "When the other team kicks the ball over our end line, and it isn't a goal, it's our goal kick. Our keeper takes it.": "lead.c3.what.mp3",
+  "The rule says: the ball sits still, and the other team goes back into their own half until it's kicked. At our club, we stay in our half too.": "lead.c3.rule.mp3",
+  "The rule says: we go back into our own half and wait until their keeper kicks it.": "lead.c4.rule.mp3",
+  "This time we kicked it over their end line, so it's their goal kick. Their keeper takes it.": "lead.c4.what.mp3",
+  "In our team, we say: spread wide, find a friend! We spread out, so our keeper always has a friend to pass to. A short pass, never a big boot.": "lead.c3.team.mp3",
+  "In our team, we say: back, wait, GO! We wait in our half, spread out and ready. When the ball is kicked, we GO and win it back.": "lead.c4.team.mp3",
+  "When the ball goes off the side of the pitch, it's a kick-in. The team that didn't touch it last takes it. Grown-ups throw it in. At our age, we kick it!": "lead.c5.what.mp3",
+  "The rule says: put the ball still on the side line, where it went out. Pass it in or dribble it in. The other team stays five big steps away.": "lead.c5.rule.mp3",
+  "In our team, we give the kicker choices. One friend comes close for a short pass. One goes further away for a longer pass. And one friend stays back, just in case.": "lead.c5.team.mp3",
+  "We touched it last before it went off the side, so it's their kick-in.": "lead.c6.what.mp3",
+  "The rule says: we stay five big steps from the ball until it's kicked in.": "lead.c6.rule.mp3",
+  "In our team, we stand between their player and our goal. Then they can't run straight at our goal, and we're first to their pass.": "lead.c6.team.mp3",
+  "When the other team kicks the ball over their own end line, it's a corner to us. The ball goes in the corner of the pitch.": "lead.c8.what.mp3",
+  "The rule says: put the ball still in the corner. One of us kicks it. The other team stays five big steps away until it's kicked.": "lead.c8.rule.mp3",
+  "In our team, friends come in to help. One close for a short pass, one ready for a shot. And one friend stays back, in case they break away.": "lead.c8.team.mp3",
+  "The rule says: we stay five big steps from the ball until it's kicked.": "lead.c9.rule.mp3",
+  "We kicked it over our own end line, so it's a corner to them, right by our goal.": "lead.c9.what.mp3",
+  "In our team, we protect our goal. A friend helps our keeper. Friends stand between their players and our goal. And one waits up the pitch, ready to race away if we win it.": "lead.c9.team.mp3",
+  "In our team, friends wait on the edge of the box, ready in case the ball bounces back out.": "lead.c10.team.mp3",
+  "If a player is tripped or pushed in the penalty box, it's a penalty. One player shoots from the penalty spot, with just the keeper to beat.": "lead.c10.what.mp3",
+  "The rule says: everyone else waits outside the penalty box, five big steps from the ball, until it's kicked. The ball must go forward.": "lead.c10.rule.mp3",
+  "Looking great,": "setup.done-3.mp3",
+  "To hear it all again, tap the white button.": "lead.again.mp3",
+  "Now meet your team-mates in our team!": "team.meet-4.mp3",
+  "Hi": "menu.welcome-4.mp3",
+  "It's the semi-final of the cup.": "menu.welcome-5.mp3",
+  "Brilliant,": "story.ready-4.mp3",
+  "It's the final of the cup.": "menu.welcome-6.mp3",
+  "You're through to the semi-final.": "menu.nextRound-4.mp3",
+  "You've moved up the path,": "menu.moved-3.mp3",
+  "It's the final.": "menu.replay-4.mp3",
+  "You're through to the final.": "menu.nextRound-5.mp3",
+  "It's the semi-final.": "menu.replay-3.mp3",
+  "We're playing The Sparks.": "menu.replay-7.mp3",
+  "We're playing The Comets.": "menu.replay-5.mp3",
+  "We're playing The Rockets.": "menu.replay-6.mp3",
+  "We're playing The Hedgehogs.": "menu.replay-10.mp3",
+  "We're playing The Pebbles.": "menu.replay-9.mp3",
+  "We're playing The Badgers.": "menu.replay-8.mp3",
+  "We're playing the other team.": "menu.replay-13.mp3",
+  "We're playing The Rainbows.": "menu.replay-12.mp3",
+  "We're playing The Thunder.": "menu.replay-11.mp3",
+  "Here's who we play next.": "cup.vs.mp3",
+  "You won the match, so you're through to the final!": "cup.through-4.mp3",
+  "You won the match, so you're through to the semi-final!": "cup.through-3.mp3",
+  "our team have won the cup!": "cup.won-3.mp3",
+  "They're winning two-nil.": "ht.whistle-4.mp3",
+  "They're winning one-nil.": "ht.whistle-3.mp3",
+  "It's one each.": "ht.whistle-6.mp3",
+  "We're winning one-nil.": "ht.whistle-5.mp3",
+  "They're winning two-one.": "ht.whistle-7.mp3",
+  "It's two each.": "ht.whistle-10.mp3",
+  "We're winning two-one.": "ht.whistle-9.mp3",
+  "We're winning two-nil.": "ht.whistle-8.mp3",
+  "We're winning three-two.": "ht.whistle-13.mp3",
+  "We're winning three-one.": "ht.whistle-12.mp3",
+  "We're winning three-nil.": "ht.whistle-11.mp3",
+  "They won two-nil.": "ft.whistle-5.mp3",
+  "We won one-nil.": "ft.whistle-6.mp3",
+  "They won one-nil.": "ft.whistle-4.mp3",
+  "We won two-nil.": "ft.whistle-9.mp3",
+  "It's a draw, one each.": "ft.whistle-7.mp3",
+  "They won two-one.": "ft.whistle-8.mp3",
+  "We won two-one.": "ft.whistle-10.mp3",
+  "It's a draw, two each.": "ft.whistle-11.mp3",
+  "We won three-nil.": "ft.whistle-12.mp3",
+  "We won three-one.": "ft.whistle-13.mp3",
+  "We won three-two.": "ft.whistle-14.mp3",
+  "It's match day! Here we come!": "c1.intro1-3.mp3",
+  "takes the ball forward.": "c1.move1-2.mp3",
+  "A pass across to": "c1.passShort-3.mp3",
+  "Well played,": "c1.end-3.mp3",
+  "Now The Comets take the centre kick.": "c2.intro1-2.mp3",
+  "Pass across to": "c1.move2-2.mp3",
+  "Now The Badgers take the centre kick.": "c2.intro1-5.mp3",
+  "Now The Rockets take the centre kick.": "c2.intro1-3.mp3",
+  "Now The Sparks take the centre kick.": "c2.intro1-4.mp3",
+  "Now The Hedgehogs take the centre kick.": "c2.intro1-7.mp3",
+  "Now The Thunder take the centre kick.": "c2.intro1-8.mp3",
+  "Now The Pebbles take the centre kick.": "c2.intro1-6.mp3",
+  "Here come The Comets.": "c2.intro2-3.mp3",
+  "Now The Rainbows take the centre kick.": "c2.intro1-9.mp3",
+  "Now the other team take the centre kick.": "c2.intro1-10.mp3",
+  "Here come The Sparks.": "c2.intro2-5.mp3",
+  "Here come The Rockets.": "c2.intro2-4.mp3",
+  "Here come The Badgers.": "c2.intro2-6.mp3",
+  "Here come The Thunder.": "c2.intro2-9.mp3",
+  "Here come The Pebbles.": "c2.intro2-7.mp3",
+  "Here come The Hedgehogs.": "c2.intro2-8.mp3",
+  "Here come The Rainbows.": "c2.intro2-10.mp3",
+  "Brilliant defending,": "c2.end-3.mp3",
+  "Here come the other team.": "c2.intro2-11.mp3",
+  "The Comets walk back into their own half.": "c3.intro2-2.mp3",
+  "The Rockets walk back into their own half.": "c3.intro2-3.mp3",
+  "Well done,": "quiz.c1.right-4.mp3",
+  "The Badgers walk back into their own half.": "c3.intro2-5.mp3",
+  "The Sparks walk back into their own half.": "c3.intro2-4.mp3",
+  "The Pebbles walk back into their own half.": "c3.intro2-6.mp3",
+  "The Thunder walk back into their own half.": "c3.intro2-8.mp3",
+  "The Hedgehogs walk back into their own half.": "c3.intro2-7.mp3",
+  "The Rainbows walk back into their own half.": "c3.intro2-9.mp3",
+  "A short pass out wide to": "c3.passWide-3.mp3",
+  "takes it up the side of the pitch.": "c3.move1-2.mp3",
+  "the other team walk back into their own half.": "c3.intro2-10.mp3",
+  "shoots...": "c3.shot-2.mp3",
+  "The Comets have to stand five big steps away from the ball.": "c5.intro3-2.mp3",
+  "She passes inside to": "c3.move2-3.mp3",
+  "The Sparks have to stand five big steps away from the ball.": "c5.intro3-4.mp3",
+  "The Badgers have to stand five big steps away from the ball.": "c5.intro3-5.mp3",
+  "The Pebbles have to stand five big steps away from the ball.": "c5.intro3-6.mp3",
+  "The Rockets have to stand five big steps away from the ball.": "c5.intro3-3.mp3",
+  "The Hedgehogs have to stand five big steps away from the ball.": "c5.intro3-7.mp3",
+  "The Thunder have to stand five big steps away from the ball.": "c5.intro3-8.mp3",
+  "The Rainbows have to stand five big steps away from the ball.": "c5.intro3-9.mp3",
+  "the other team have to stand five big steps away from the ball.": "c5.intro3-10.mp3",
+  "A pass to": "c5.passGood-2.mp3",
+  "takes it towards their goal.": "c5.move1-2.mp3",
+  "A short pass to": "c5.passTogether-2.mp3",
+  "The Comets kick off.": "c7.intro3-3.mp3",
+  "The Rockets kick off.": "c7.intro3-4.mp3",
+  "gets across and makes a great tackle!": "c5.tackle-2.mp3",
+  "The Pebbles kick off.": "c7.intro3-7.mp3",
+  "The Badgers kick off.": "c7.intro3-6.mp3",
+  "The Sparks kick off.": "c7.intro3-5.mp3",
+  "The Thunder kick off.": "c7.intro3-9.mp3",
+  "The Rainbows kick off.": "c7.intro3-10.mp3",
+  "The Hedgehogs kick off.": "c7.intro3-8.mp3",
+  "who has a clear shot...": "c8.move1-3.mp3",
+  "She passes it to": "c8.move1-2.mp3",
+  "the other team kick off.": "c7.intro3-11.mp3",
+  "So": "c9.cover-3.mp3",
+  "catches it!": "c9.catch-3.mp3",
+  "stayed back, so she was ready.": "c8.block-3.mp3",
+  "Then she passes up to": "c9.up-2.mp3",
+  "drops back, just in case.": "c9.cover-4.mp3",
+  "who was waiting near halfway.": "c9.up-3.mp3",
+  "is ready.": "c10.shootAsk-4.mp3",
+  "scores on the break!": "c9.goal-3.mp3",
+  "races away towards their goal, and our keeper runs back to hers!": "c9.race-2.mp3",
+  "scores!": "c10.goal-2.mp3"
+ },
+ "names": {
+  "ace": {
+   "start": [
+    0,
+    2298
+   ],
+   "end": [
+    2298,
+    5851
+   ]
+  },
+  "dash": {
+   "start": [
+    8149,
+    3134
+   ],
+   "end": [
+    11283,
+    6687
+   ]
+  },
+  "sunny": {
+   "end": [
+    17970,
+    7732
+   ],
+   "start": [
+    25702,
+    3552
+   ]
+  },
+  "sky": {
+   "start": [
+    29254,
+    3552
+   ],
+   "end": [
+    32806,
+    6687
+   ]
+  },
+  "olivia": {
+   "start": [
+    39493,
+    3761
+   ],
+   "end": [
+    43254,
+    8568
+   ]
+  },
+  "ava": {
+   "start": [
+    51822,
+    3134
+   ],
+   "end": [
+    77942,
+    7523
+   ]
+  },
+  "amelia": {
+   "end": [
+    54956,
+    8150
+   ],
+   "start": [
+    63106,
+    3761
+   ]
+  },
+  "isla": {
+   "start": [
+    66867,
+    3343
+   ],
+   "end": [
+    70210,
+    7732
+   ]
+  },
+  "emily": {
+   "end": [
+    85465,
+    6687
+   ],
+   "start": [
+    92152,
+    3343
+   ]
+  },
+  "mia": {
+   "start": [
+    95495,
+    2716
+   ],
+   "end": [
+    105943,
+    6269
+   ]
+  },
+  "isabella": {
+   "end": [
+    98211,
+    7732
+   ],
+   "start": [
+    112212,
+    5015
+   ]
+  },
+  "ella": {
+   "start": [
+    117227,
+    2298
+   ],
+   "end": [
+    144391,
+    6060
+   ]
+  },
+  "sophia": {
+   "start": [
+    119525,
+    4597
+   ],
+   "end": [
+    124122,
+    7732
+   ]
+  },
+  "grace": {
+   "start": [
+    131854,
+    3134
+   ],
+   "end": [
+    134988,
+    6269
+   ]
+  },
+  "poppy": {
+   "start": [
+    141257,
+    3134
+   ],
+   "end": [
+    150451,
+    7105
+   ]
+  },
+  "charlotte": {
+   "end": [
+    157556,
+    6896
+   ],
+   "start": [
+    164452,
+    4179
+   ]
+  },
+  "ivy": {
+   "start": [
+    168631,
+    3343
+   ],
+   "end": [
+    188900,
+    6269
+   ]
+  },
+  "lily": {
+   "end": [
+    171974,
+    7105
+   ],
+   "start": [
+    179079,
+    2925
+   ]
+  },
+  "florence": {
+   "end": [
+    182004,
+    6896
+   ],
+   "start": [
+    195169,
+    4179
+   ]
+  },
+  "evie": {
+   "start": [
+    199348,
+    3134
+   ],
+   "end": [
+    202482,
+    8150
+   ]
+  },
+  "sophie": {
+   "start": [
+    210632,
+    4179
+   ],
+   "end": [
+    214811,
+    7523
+   ]
+  },
+  "freya": {
+   "start": [
+    222334,
+    2925
+   ],
+   "end": [
+    225259,
+    7732
+   ]
+  },
+  "willow": {
+   "start": [
+    232991,
+    3134
+   ],
+   "end": [
+    253469,
+    6060
+   ]
+  },
+  "evelyn": {
+   "end": [
+    236125,
+    6269
+   ],
+   "start": [
+    242394,
+    3761
+   ]
+  },
+  "phoebe": {
+   "end": [
+    246155,
+    7314
+   ],
+   "start": [
+    259529,
+    3134
+   ]
+  },
+  "elsie": {
+   "start": [
+    262663,
+    3134
+   ],
+   "end": [
+    265797,
+    7105
+   ]
+  },
+  "sienna": {
+   "start": [
+    272902,
+    3343
+   ],
+   "end": [
+    276245,
+    8568
+   ]
+  },
+  "alice": {
+   "start": [
+    284813,
+    3134
+   ],
+   "end": [
+    287947,
+    6478
+   ]
+  },
+  "jessica": {
+   "start": [
+    294425,
+    3761
+   ],
+   "end": [
+    301529,
+    7523
+   ]
+  },
+  "rosie": {
+   "start": [
+    298186,
+    3343
+   ],
+   "end": [
+    315530,
+    6687
+   ]
+  },
+  "harper": {
+   "end": [
+    309052,
+    6478
+   ],
+   "start": [
+    322217,
+    3343
+   ]
+  },
+  "sofia": {
+   "start": [
+    325560,
+    3970
+   ],
+   "end": [
+    351680,
+    7732
+   ]
+  },
+  "daisy": {
+   "start": [
+    329530,
+    3343
+   ],
+   "end": [
+    332873,
+    7314
+   ]
+  },
+  "isabelle": {
+   "end": [
+    340187,
+    7314
+   ],
+   "start": [
+    347501,
+    4179
+   ]
+  },
+  "ruby": {
+   "start": [
+    359412,
+    3134
+   ],
+   "end": [
+    374666,
+    6687
+   ]
+  },
+  "matilda": {
+   "start": [
+    362546,
+    4179
+   ],
+   "end": [
+    366725,
+    7941
+   ]
+  },
+  "eva": {
+   "start": [
+    381353,
+    3134
+   ],
+   "end": [
+    384487,
+    6687
+   ]
+  },
+  "emilia": {
+   "end": [
+    391174,
+    8150
+   ],
+   "start": [
+    399324,
+    4179
+   ]
+  },
+  "scarlett": {
+   "start": [
+    403503,
+    4388
+   ],
+   "end": [
+    407891,
+    7105
+   ]
+  },
+  "chloe": {
+   "start": [
+    414996,
+    2925
+   ],
+   "end": [
+    424817,
+    6687
+   ]
+  },
+  "maya": {
+   "end": [
+    417921,
+    6896
+   ],
+   "start": [
+    431504,
+    2716
+   ]
+  },
+  "esme": {
+   "start": [
+    434220,
+    3134
+   ],
+   "end": [
+    437354,
+    7314
+   ]
+  },
+  "eliza": {
+   "start": [
+    444668,
+    3761
+   ],
+   "end": [
+    454698,
+    7732
+   ]
+  },
+  "millie": {
+   "end": [
+    448429,
+    6269
+   ],
+   "start": [
+    462430,
+    3343
+   ]
+  },
+  "imogen": {
+   "end": [
+    465773,
+    7105
+   ],
+   "start": [
+    472878,
+    3970
+   ]
+  },
+  "aria": {
+   "start": [
+    476848,
+    3552
+   ],
+   "end": [
+    487923,
+    6896
+   ]
+  },
+  "luna": {
+   "end": [
+    480400,
+    7523
+   ],
+   "start": [
+    494819,
+    3761
+   ]
+  },
+  "layla": {
+   "start": [
+    498580,
+    3134
+   ],
+   "end": [
+    501714,
+    6687
+   ]
+  },
+  "harriet": {
+   "start": [
+    508401,
+    4388
+   ],
+   "end": [
+    525118,
+    6060
+   ]
+  },
+  "maisie": {
+   "end": [
+    512789,
+    8986
+   ],
+   "start": [
+    521775,
+    3343
+   ]
+  },
+  "elizabeth": {
+   "end": [
+    531178,
+    8568
+   ],
+   "start": [
+    539746,
+    5015
+   ]
+  },
+  "penelope": {
+   "start": [
+    544761,
+    4806
+   ],
+   "end": [
+    552701,
+    8150
+   ]
+  },
+  "mila": {
+   "start": [
+    549567,
+    3134
+   ],
+   "end": [
+    567120,
+    6896
+   ]
+  },
+  "erin": {
+   "end": [
+    560851,
+    6269
+   ],
+   "start": [
+    574016,
+    2716
+   ]
+  },
+  "lola": {
+   "start": [
+    576732,
+    3552
+   ],
+   "end": [
+    600762,
+    7941
+   ]
+  },
+  "eleanor": {
+   "end": [
+    580284,
+    6269
+   ],
+   "start": [
+    586553,
+    3761
+   ]
+  },
+  "violet": {
+   "end": [
+    590314,
+    6896
+   ],
+   "start": [
+    597210,
+    3552
+   ]
+  },
+  "rose": {
+   "start": [
+    608703,
+    2925
+   ],
+   "end": [
+    628553,
+    6478
+   ]
+  },
+  "bella": {
+   "end": [
+    611628,
+    6060
+   ],
+   "start": [
+    617688,
+    2507
+   ]
+  },
+  "emma": {
+   "end": [
+    620195,
+    6060
+   ],
+   "start": [
+    626255,
+    2298
+   ]
+  },
+  "holly": {
+   "start": [
+    635031,
+    3134
+   ],
+   "end": [
+    638165,
+    6060
+   ]
+  },
+  "molly": {
+   "start": [
+    644225,
+    3134
+   ],
+   "end": [
+    649866,
+    7523
+   ]
+  },
+  "thea": {
+   "start": [
+    647359,
+    2507
+   ],
+   "end": [
+    663240,
+    7732
+   ]
+  },
+  "ellie": {
+   "end": [
+    657389,
+    5851
+   ],
+   "start": [
+    670972,
+    2716
+   ]
+  },
+  "lucy": {
+   "end": [
+    673688,
+    6896
+   ],
+   "start": [
+    680584,
+    3343
+   ]
+  },
+  "hannah": {
+   "start": [
+    683927,
+    3343
+   ],
+   "end": [
+    697927,
+    6478
+   ]
+  },
+  "lottie": {
+   "end": [
+    687270,
+    7523
+   ],
+   "start": [
+    694793,
+    3134
+   ]
+  },
+  "nancy": {
+   "end": [
+    704405,
+    7523
+   ],
+   "start": [
+    715062,
+    3552
+   ]
+  },
+  "ada": {
+   "start": [
+    711928,
+    3134
+   ],
+   "end": [
+    721957,
+    6269
+   ]
+  },
+  "maria": {
+   "start": [
+    718614,
+    3343
+   ],
+   "end": [
+    728226,
+    6896
+   ]
+  },
+  "lilly": {
+   "end": [
+    735122,
+    7732
+   ],
+   "start": [
+    742854,
+    3343
+   ]
+  },
+  "zara": {
+   "start": [
+    746197,
+    3552
+   ],
+   "end": [
+    749749,
+    7105
+   ]
+  },
+  "aurora": {
+   "start": [
+    756854,
+    4179
+   ],
+   "end": [
+    761033,
+    7523
+   ]
+  },
+  "amber": {
+   "start": [
+    768556,
+    2925
+   ],
+   "end": [
+    771481,
+    6896
+   ]
+  },
+  "georgia": {
+   "start": [
+    778377,
+    3761
+   ],
+   "end": [
+    788407,
+    7105
+   ]
+  },
+  "robyn": {
+   "end": [
+    782138,
+    6269
+   ],
+   "start": [
+    795512,
+    3134
+   ]
+  },
+  "summer": {
+   "start": [
+    798646,
+    3343
+   ],
+   "end": [
+    814527,
+    6687
+   ]
+  },
+  "gracie": {
+   "start": [
+    801989,
+    3343
+   ],
+   "end": [
+    805332,
+    9195
+   ]
+  },
+  "jasmine": {
+   "end": [
+    821214,
+    7523
+   ],
+   "start": [
+    828737,
+    4179
+   ]
+  },
+  "abigail": {
+   "start": [
+    832916,
+    5015
+   ],
+   "end": [
+    856320,
+    7314
+   ]
+  },
+  "annabelle": {
+   "end": [
+    837931,
+    7523
+   ],
+   "start": [
+    845454,
+    3970
+   ]
+  },
+  "darcie": {
+   "end": [
+    849424,
+    6896
+   ],
+   "start": [
+    863634,
+    3761
+   ]
+  },
+  "hallie": {
+   "end": [
+    867395,
+    5642
+   ],
+   "start": [
+    873037,
+    3134
+   ]
+  },
+  "amelie": {
+   "start": [
+    876171,
+    3552
+   ],
+   "end": [
+    888081,
+    6687
+   ]
+  },
+  "bonnie": {
+   "start": [
+    879723,
+    2507
+   ],
+   "end": [
+    882230,
+    5851
+   ]
+  },
+  "iris": {
+   "end": [
+    894768,
+    8777
+   ],
+   "start": [
+    903545,
+    3343
+   ]
+  },
+  "maryam": {
+   "start": [
+    906888,
+    3761
+   ],
+   "end": [
+    924023,
+    8359
+   ]
+  },
+  "beatrice": {
+   "end": [
+    910649,
+    8986
+   ],
+   "start": [
+    919635,
+    4388
+   ]
+  },
+  "anna": {
+   "start": [
+    932382,
+    2716
+   ],
+   "end": [
+    935098,
+    7523
+   ]
+  },
+  "heidi": {
+   "end": [
+    942621,
+    7105
+   ],
+   "start": [
+    949726,
+    3134
+   ]
+  },
+  "orla": {
+   "start": [
+    952860,
+    2925
+   ],
+   "end": [
+    967069,
+    6687
+   ]
+  },
+  "arabella": {
+   "start": [
+    955785,
+    4179
+   ],
+   "end": [
+    959964,
+    7105
+   ]
+  },
+  "clara": {
+   "end": [
+    973756,
+    7314
+   ],
+   "start": [
+    981070,
+    3343
+   ]
+  },
+  "delilah": {
+   "start": [
+    984413,
+    3970
+   ],
+   "end": [
+    999667,
+    7314
+   ]
+  },
+  "edith": {
+   "end": [
+    988383,
+    7523
+   ],
+   "start": [
+    995906,
+    3761
+   ]
+  },
+  "aisha": {
+   "end": [
+    1006981,
+    6896
+   ],
+   "start": [
+    1013877,
+    3343
+   ]
+  },
+  "francesca": {
+   "start": [
+    1017220,
+    5224
+   ],
+   "end": [
+    1022444,
+    10448
+   ]
+  },
+  "martha": {
+   "start": [
+    1032892,
+    3343
+   ],
+   "end": [
+    1036235,
+    7105
+   ]
+  },
+  "zoe": {
+   "start": [
+    1043340,
+    3343
+   ],
+   "end": [
+    1066534,
+    6896
+   ]
+  },
+  "ayla": {
+   "end": [
+    1046683,
+    6060
+   ],
+   "start": [
+    1052743,
+    3134
+   ]
+  },
+  "lyla": {
+   "start": [
+    1055877,
+    3761
+   ],
+   "end": [
+    1059638,
+    6896
+   ]
+  },
+  "margot": {
+   "start": [
+    1073430,
+    3970
+   ],
+   "end": [
+    1095162,
+    6687
+   ]
+  },
+  "sara": {
+   "start": [
+    1077400,
+    3552
+   ],
+   "end": [
+    1080952,
+    6478
+   ]
+  },
+  "felicity": {
+   "end": [
+    1087430,
+    7732
+   ],
+   "start": [
+    1101849,
+    5015
+   ]
+  },
+  "victoria": {
+   "end": [
+    1106864,
+    7732
+   ],
+   "start": [
+    1118148,
+    5224
+   ]
+  },
+  "nevaeh": {
+   "start": [
+    1114596,
+    3552
+   ],
+   "end": [
+    1134656,
+    6896
+   ]
+  },
+  "sarah": {
+   "end": [
+    1123372,
+    7314
+   ],
+   "start": [
+    1130686,
+    3970
+   ]
+  },
+  "savannah": {
+   "start": [
+    1141552,
+    3761
+   ],
+   "end": [
+    1158686,
+    6896
+   ]
+  },
+  "darcy": {
+   "end": [
+    1145313,
+    7105
+   ],
+   "start": [
+    1152418,
+    3134
+   ]
+  },
+  "mabel": {
+   "start": [
+    1155552,
+    3134
+   ],
+   "end": [
+    1165582,
+    7105
+   ]
+  },
+  "eloise": {
+   "start": [
+    1172687,
+    4179
+   ],
+   "end": [
+    1180000,
+    8150
+   ]
+  },
+  "edie": {
+   "start": [
+    1176866,
+    3134
+   ],
+   "end": [
+    1188150,
+    8150
+   ]
+  },
+  "esmae": {
+   "end": [
+    1196300,
+    7314
+   ],
+   "start": [
+    1203614,
+    3134
+   ]
+  },
+  "lara": {
+   "start": [
+    1206748,
+    3343
+   ],
+   "end": [
+    1213434,
+    7105
+   ]
+  },
+  "julia": {
+   "start": [
+    1210091,
+    3343
+   ],
+   "end": [
+    1227435,
+    8568
+   ]
+  },
+  "pippa": {
+   "end": [
+    1220539,
+    6896
+   ],
+   "start": [
+    1236003,
+    3134
+   ]
+  },
+  "myla": {
+   "start": [
+    1239137,
+    3343
+   ],
+   "end": [
+    1242480,
+    7732
+   ]
+  },
+  "lexi": {
+   "start": [
+    1250212,
+    3761
+   ],
+   "end": [
+    1253973,
+    6896
+   ]
+  },
+  "eden": {
+   "end": [
+    1260869,
+    7523
+   ],
+   "start": [
+    1268392,
+    3134
+   ]
+  },
+  "darcey": {
+   "start": [
+    1271526,
+    3343
+   ],
+   "end": [
+    1280093,
+    6896
+   ]
+  },
+  "alexandra": {
+   "start": [
+    1274869,
+    5224
+   ],
+   "end": [
+    1286989,
+    8359
+   ]
+  },
+  "maddison": {
+   "end": [
+    1295348,
+    8777
+   ],
+   "start": [
+    1304125,
+    4179
+   ]
+  },
+  "ariana": {
+   "end": [
+    1308304,
+    7732
+   ],
+   "start": [
+    1316036,
+    3970
+   ]
+  },
+  "olive": {
+   "start": [
+    1320006,
+    3343
+   ],
+   "end": [
+    1323349,
+    5642
+   ]
+  },
+  "fatima": {
+   "start": [
+    1328991,
+    3970
+   ],
+   "end": [
+    1332961,
+    8777
+   ]
+  },
+  "annie": {
+   "end": [
+    1341738,
+    5851
+   ],
+   "start": [
+    1351141,
+    2716
+   ]
+  },
+  "amaya": {
+   "start": [
+    1347589,
+    3552
+   ],
+   "end": [
+    1353857,
+    7732
+   ]
+  },
+  "mollie": {
+   "start": [
+    1361589,
+    3343
+   ],
+   "end": [
+    1364932,
+    7523
+   ]
+  },
+  "autumn": {
+   "start": [
+    1372455,
+    3552
+   ],
+   "end": [
+    1376007,
+    7314
+   ]
+  },
+  "megan": {
+   "start": [
+    1383321,
+    3552
+   ],
+   "end": [
+    1397948,
+    8150
+   ]
+  },
+  "mya": {
+   "end": [
+    1386873,
+    7732
+   ],
+   "start": [
+    1394605,
+    3343
+   ]
+  },
+  "aaliyah": {
+   "end": [
+    1406098,
+    6478
+   ],
+   "start": [
+    1412576,
+    3343
+   ]
+  },
+  "niamh": {
+   "start": [
+    1415919,
+    3761
+   ],
+   "end": [
+    1419680,
+    5851
+   ]
+  },
+  "lydia": {
+   "start": [
+    1425531,
+    3343
+   ],
+   "end": [
+    1428874,
+    7105
+   ]
+  },
+  "elena": {
+   "start": [
+    1435979,
+    3343
+   ],
+   "end": [
+    1451024,
+    8986
+   ]
+  },
+  "madison": {
+   "end": [
+    1439322,
+    7523
+   ],
+   "start": [
+    1446845,
+    4179
+   ]
+  },
+  "frankie": {
+   "start": [
+    1460010,
+    3343
+   ],
+   "end": [
+    1463353,
+    8150
+   ]
+  },
+  "skye": {
+   "end": [
+    1471503,
+    8150
+   ],
+   "start": [
+    1479653,
+    3761
+   ]
+  },
+  "faith": {
+   "start": [
+    1483414,
+    3134
+   ],
+   "end": [
+    1497414,
+    5851
+   ]
+  },
+  "leah": {
+   "end": [
+    1486548,
+    7732
+   ],
+   "start": [
+    1494280,
+    3134
+   ]
+  },
+  "gabriella": {
+   "end": [
+    1503265,
+    7523
+   ],
+   "start": [
+    1510788,
+    4597
+   ]
+  },
+  "isabel": {
+   "start": [
+    1515385,
+    3761
+   ],
+   "end": [
+    1519146,
+    8568
+   ]
+  },
+  "hope": {
+   "end": [
+    1527714,
+    8150
+   ],
+   "start": [
+    1535864,
+    2716
+   ]
+  },
+  "bethany": {
+   "end": [
+    1538580,
+    7314
+   ],
+   "start": [
+    1545894,
+    3552
+   ]
+  },
+  "brooke": {
+   "start": [
+    1549446,
+    2507
+   ],
+   "end": [
+    1563028,
+    5851
+   ]
+  },
+  "lyra": {
+   "end": [
+    1551953,
+    7523
+   ],
+   "start": [
+    1559476,
+    3552
+   ]
+  },
+  "elodie": {
+   "start": [
+    1568879,
+    3343
+   ],
+   "end": [
+    1576192,
+    6478
+   ]
+  },
+  "zainab": {
+   "start": [
+    1572222,
+    3970
+   ],
+   "end": [
+    1589566,
+    7523
+   ]
+  },
+  "betsy": {
+   "end": [
+    1582670,
+    6896
+   ],
+   "start": [
+    1597089,
+    3134
+   ]
+  },
+  "isobel": {
+   "end": [
+    1600223,
+    6896
+   ],
+   "start": [
+    1610462,
+    3761
+   ]
+  },
+  "anaya": {
+   "start": [
+    1607119,
+    3343
+   ],
+   "end": [
+    1614223,
+    7732
+   ]
+  },
+  "arya": {
+   "start": [
+    1621955,
+    3134
+   ],
+   "end": [
+    1625089,
+    7105
+   ]
+  },
+  "marnie": {
+   "start": [
+    1632194,
+    3552
+   ],
+   "end": [
+    1635746,
+    7941
+   ]
+  },
+  "sadie": {
+   "start": [
+    1643687,
+    3552
+   ],
+   "end": [
+    1647239,
+    7523
+   ]
+  },
+  "nina": {
+   "start": [
+    1654762,
+    3552
+   ],
+   "end": [
+    1658314,
+    7523
+   ]
+  },
+  "skylar": {
+   "start": [
+    1665837,
+    4597
+   ],
+   "end": [
+    1670434,
+    7732
+   ]
+  },
+  "beatrix": {
+   "end": [
+    1678166,
+    9822
+   ],
+   "start": [
+    1687988,
+    3970
+   ]
+  },
+  "lena": {
+   "start": [
+    1691958,
+    3134
+   ],
+   "end": [
+    1706376,
+    7732
+   ]
+  },
+  "lacey": {
+   "start": [
+    1695092,
+    3343
+   ],
+   "end": [
+    1698435,
+    7941
+   ]
+  },
+  "anastasia": {
+   "end": [
+    1714108,
+    9195
+   ],
+   "start": [
+    1723303,
+    5433
+   ]
+  },
+  "rosa": {
+   "start": [
+    1728736,
+    3343
+   ],
+   "end": [
+    1732079,
+    6896
+   ]
+  },
+  "cora": {
+   "start": [
+    1738975,
+    3343
+   ],
+   "end": [
+    1742318,
+    8568
+   ]
+  },
+  "hanna": {
+   "end": [
+    1750886,
+    7314
+   ],
+   "start": [
+    1758200,
+    2716
+   ]
+  },
+  "ophelia": {
+   "start": [
+    1760916,
+    4179
+   ],
+   "end": [
+    1786827,
+    7732
+   ]
+  },
+  "hollie": {
+   "end": [
+    1765095,
+    6687
+   ],
+   "start": [
+    1771782,
+    3343
+   ]
+  },
+  "zahra": {
+   "start": [
+    1775125,
+    3552
+   ],
+   "end": [
+    1778677,
+    8150
+   ]
+  },
+  "natalia": {
+   "start": [
+    1794559,
+    4597
+   ],
+   "end": [
+    1816082,
+    9613
+   ]
+  },
+  "tilly": {
+   "end": [
+    1799156,
+    6269
+   ],
+   "start": [
+    1805425,
+    3134
+   ]
+  },
+  "ottilie": {
+   "end": [
+    1808559,
+    7523
+   ],
+   "start": [
+    1825695,
+    3970
+   ]
+  },
+  "piper": {
+   "start": [
+    1829665,
+    3761
+   ],
+   "end": [
+    1833426,
+    7105
+   ]
+  },
+  "khadija": {
+   "start": [
+    1840531,
+    4806
+   ],
+   "end": [
+    1857248,
+    7732
+   ]
+  },
+  "paige": {
+   "end": [
+    1845337,
+    8150
+   ],
+   "start": [
+    1853487,
+    3761
+   ]
+  },
+  "laura": {
+   "start": [
+    1864980,
+    3134
+   ],
+   "end": [
+    1868114,
+    7105
+   ]
+  },
+  "inaaya": {
+   "start": [
+    1875219,
+    5015
+   ],
+   "end": [
+    1890891,
+    8150
+   ]
+  },
+  "maggie": {
+   "end": [
+    1880234,
+    7523
+   ],
+   "start": [
+    1887757,
+    3134
+   ]
+  },
+  "esther": {
+   "start": [
+    1899041,
+    3134
+   ],
+   "end": [
+    1924116,
+    7523
+   ]
+  },
+  "paisley": {
+   "end": [
+    1902175,
+    8150
+   ],
+   "start": [
+    1910325,
+    3761
+   ]
+  },
+  "connie": {
+   "end": [
+    1914086,
+    6687
+   ],
+   "start": [
+    1920773,
+    3343
+   ]
+  },
+  "georgie": {
+   "end": [
+    1931639,
+    8359
+   ],
+   "start": [
+    1943132,
+    3343
+   ]
+  },
+  "maia": {
+   "start": [
+    1939998,
+    3134
+   ],
+   "end": [
+    1946475,
+    8150
+   ]
+  },
+  "liliana": {
+   "end": [
+    1954625,
+    7732
+   ],
+   "start": [
+    1962357,
+    4388
+   ]
+  },
+  "naomi": {
+   "end": [
+    1966745,
+    9195
+   ],
+   "start": [
+    1979283,
+    4179
+   ]
+  },
+  "hazel": {
+   "start": [
+    1975940,
+    3343
+   ],
+   "end": [
+    1993701,
+    8568
+   ]
+  },
+  "nellie": {
+   "end": [
+    1983462,
+    7105
+   ],
+   "start": [
+    1990567,
+    3134
+   ]
+  },
+  "seren": {
+   "end": [
+    2002269,
+    6478
+   ],
+   "start": [
+    2012299,
+    3552
+   ]
+  },
+  "aoife": {
+   "start": [
+    2008747,
+    3552
+   ],
+   "end": [
+    2015851,
+    5642
+   ]
+  },
+  "eve": {
+   "start": [
+    2021493,
+    2298
+   ],
+   "end": [
+    2023791,
+    7523
+   ]
+  },
+  "polly": {
+   "end": [
+    2031314,
+    6687
+   ],
+   "start": [
+    2041553,
+    3134
+   ]
+  },
+  "amara": {
+   "start": [
+    2038001,
+    3552
+   ],
+   "end": [
+    2055762,
+    8359
+   ]
+  },
+  "rebecca": {
+   "start": [
+    2044687,
+    4179
+   ],
+   "end": [
+    2048866,
+    6896
+   ]
+  },
+  "river": {
+   "start": [
+    2064121,
+    2925
+   ],
+   "end": [
+    2080420,
+    7732
+   ]
+  },
+  "katie": {
+   "start": [
+    2067046,
+    4179
+   ],
+   "end": [
+    2071225,
+    9195
+   ]
+  },
+  "amy": {
+   "end": [
+    2088152,
+    7523
+   ],
+   "start": [
+    2095675,
+    3134
+   ]
+  },
+  "lillie": {
+   "end": [
+    2098809,
+    7732
+   ],
+   "start": [
+    2110720,
+    3134
+   ]
+  },
+  "skyla": {
+   "start": [
+    2106541,
+    4179
+   ],
+   "end": [
+    2120750,
+    9195
+   ]
+  },
+  "cleo": {
+   "end": [
+    2113854,
+    6896
+   ],
+   "start": [
+    2129945,
+    3134
+   ]
+  },
+  "india": {
+   "start": [
+    2133079,
+    3343
+   ],
+   "end": [
+    2147706,
+    6896
+   ]
+  },
+  "maja": {
+   "end": [
+    2136422,
+    7941
+   ],
+   "start": [
+    2144363,
+    3343
+   ]
+  },
+  "alicia": {
+   "start": [
+    2154602,
+    3761
+   ],
+   "end": [
+    2158363,
+    7523
+   ]
+  },
+  "alba": {
+   "end": [
+    2165886,
+    6478
+   ],
+   "start": [
+    2175498,
+    2925
+   ]
+  },
+  "nora": {
+   "start": [
+    2172364,
+    3134
+   ],
+   "end": [
+    2178423,
+    6478
+   ]
+  },
+  "penny": {
+   "end": [
+    2184901,
+    5851
+   ],
+   "start": [
+    2190752,
+    3134
+   ]
+  },
+  "aizah": {
+   "start": [
+    2193886,
+    3552
+   ],
+   "end": [
+    2200781,
+    6269
+   ]
+  },
+  "amira": {
+   "start": [
+    2197438,
+    3343
+   ],
+   "end": [
+    2214782,
+    7105
+   ]
+  },
+  "zoya": {
+   "end": [
+    2207050,
+    7732
+   ],
+   "start": [
+    2221887,
+    3761
+   ]
+  },
+  "zuzanna": {
+   "end": [
+    2225648,
+    8986
+   ],
+   "start": [
+    2238813,
+    4806
+   ]
+  },
+  "eliana": {
+   "start": [
+    2234634,
+    4179
+   ],
+   "end": [
+    2252187,
+    8150
+   ]
+  },
+  "alayna": {
+   "end": [
+    2243619,
+    8568
+   ],
+   "start": [
+    2260337,
+    3552
+   ]
+  },
+  "lucia": {
+   "start": [
+    2263889,
+    3761
+   ],
+   "end": [
+    2278725,
+    8777
+   ]
+  },
+  "tabitha": {
+   "end": [
+    2267650,
+    7523
+   ],
+   "start": [
+    2275173,
+    3552
+   ]
+  },
+  "keira": {
+   "start": [
+    2287502,
+    3134
+   ],
+   "end": [
+    2290636,
+    6478
+   ]
+  },
+  "nova": {
+   "end": [
+    2297114,
+    6478
+   ],
+   "start": [
+    2308189,
+    2716
+   ]
+  },
+  "khadijah": {
+   "start": [
+    2303592,
+    4597
+   ],
+   "end": [
+    2310905,
+    9404
+   ]
+  },
+  "safa": {
+   "end": [
+    2320309,
+    6687
+   ],
+   "start": [
+    2326996,
+    3552
+   ]
+  },
+  "aliza": {
+   "end": [
+    2330548,
+    7314
+   ],
+   "start": [
+    2341832,
+    3761
+   ]
+  },
+  "aurelia": {
+   "start": [
+    2337862,
+    3970
+   ],
+   "end": [
+    2345593,
+    7314
+   ]
+  },
+  "primrose": {
+   "end": [
+    2352907,
+    7732
+   ],
+   "start": [
+    2360639,
+    4806
+   ]
+  },
+  "callie": {
+   "start": [
+    2365445,
+    3134
+   ],
+   "end": [
+    2379027,
+    6060
+   ]
+  },
+  "lois": {
+   "start": [
+    2368579,
+    3343
+   ],
+   "end": [
+    2371922,
+    7105
+   ]
+  },
+  "elise": {
+   "start": [
+    2385087,
+    3343
+   ],
+   "end": [
+    2407655,
+    8359
+   ]
+  },
+  "alana": {
+   "end": [
+    2388430,
+    8568
+   ],
+   "start": [
+    2396998,
+    4179
+   ]
+  },
+  "hattie": {
+   "end": [
+    2401177,
+    6478
+   ],
+   "start": [
+    2416014,
+    3134
+   ]
+  },
+  "april": {
+   "end": [
+    2419148,
+    7105
+   ],
+   "start": [
+    2426253,
+    3343
+   ]
+  },
+  "georgina": {
+   "start": [
+    2429596,
+    4597
+   ],
+   "end": [
+    2444850,
+    7732
+   ]
+  },
+  "leila": {
+   "start": [
+    2434193,
+    3134
+   ],
+   "end": [
+    2437327,
+    7523
+   ]
+  },
+  "kiara": {
+   "start": [
+    2452582,
+    4179
+   ],
+   "end": [
+    2480374,
+    7105
+   ]
+  },
+  "melissa": {
+   "end": [
+    2456761,
+    7314
+   ],
+   "start": [
+    2464075,
+    3761
+   ]
+  },
+  "antonia": {
+   "end": [
+    2467836,
+    8359
+   ],
+   "start": [
+    2476195,
+    4179
+   ]
+  },
+  "nicole": {
+   "end": [
+    2487479,
+    7314
+   ],
+   "start": [
+    2498136,
+    4179
+   ]
+  },
+  "anya": {
+   "start": [
+    2494793,
+    3343
+   ],
+   "end": [
+    2514853,
+    6478
+   ]
+  },
+  "annabel": {
+   "end": [
+    2502315,
+    8777
+   ],
+   "start": [
+    2511092,
+    3761
+   ]
+  },
+  "halle": {
+   "end": [
+    2521331,
+    6269
+   ],
+   "start": [
+    2527600,
+    3134
+   ]
+  },
+  "alyssa": {
+   "start": [
+    2530734,
+    3343
+   ],
+   "end": [
+    2543480,
+    6687
+   ]
+  },
+  "belle": {
+   "end": [
+    2534077,
+    6896
+   ],
+   "start": [
+    2540973,
+    2507
+   ]
+  },
+  "indie": {
+   "end": [
+    2550167,
+    6896
+   ],
+   "start": [
+    2559779,
+    2925
+   ]
+  },
+  "neve": {
+   "start": [
+    2557063,
+    2716
+   ],
+   "end": [
+    2569182,
+    6060
+   ]
+  },
+  "wren": {
+   "end": [
+    2562704,
+    6478
+   ],
+   "start": [
+    2575242,
+    2716
+   ]
+  },
+  "haniya": {
+   "start": [
+    2577958,
+    3761
+   ],
+   "end": [
+    2585480,
+    6687
+   ]
+  },
+  "harlow": {
+   "start": [
+    2581719,
+    3761
+   ],
+   "end": [
+    2592167,
+    6896
+   ]
+  },
+  "effie": {
+   "end": [
+    2599063,
+    6687
+   ],
+   "start": [
+    2605750,
+    3134
+   ]
+  },
+  "harley": {
+   "start": [
+    2608884,
+    3343
+   ],
+   "end": [
+    2624556,
+    7941
+   ]
+  },
+  "zofia": {
+   "end": [
+    2612227,
+    8150
+   ],
+   "start": [
+    2620377,
+    4179
+   ]
+  },
+  "athena": {
+   "end": [
+    2632497,
+    8777
+   ],
+   "start": [
+    2641274,
+    3761
+   ]
+  },
+  "ayda": {
+   "end": [
+    2645035,
+    7523
+   ],
+   "start": [
+    2652558,
+    2507
+   ]
+  },
+  "valentina": {
+   "start": [
+    2655065,
+    5224
+   ],
+   "end": [
+    2660289,
+    7732
+   ]
+  },
+  "hana": {
+   "end": [
+    2668021,
+    7941
+   ],
+   "start": [
+    2675962,
+    3134
+   ]
+  },
+  "emmie": {
+   "start": [
+    2679096,
+    2716
+   ],
+   "end": [
+    2681812,
+    6478
+   ]
+  },
+  "talia": {
+   "start": [
+    2688290,
+    3761
+   ],
+   "end": [
+    2692051,
+    7314
+   ]
+  },
+  "mariam": {
+   "start": [
+    2699365,
+    3970
+   ],
+   "end": [
+    2703335,
+    6896
+   ]
+  },
+  "dorothy": {
+   "start": [
+    2710231,
+    3970
+   ],
+   "end": [
+    2721306,
+    7732
+   ]
+  },
+  "pearl": {
+   "end": [
+    2714201,
+    7105
+   ],
+   "start": [
+    2729038,
+    3134
+   ]
+  },
+  "libby": {
+   "start": [
+    2732172,
+    2716
+   ],
+   "end": [
+    2734888,
+    8150
+   ]
+  },
+  "lilah": {
+   "start": [
+    2743038,
+    3343
+   ],
+   "end": [
+    2758501,
+    6269
+   ]
+  },
+  "madeleine": {
+   "start": [
+    2746381,
+    4806
+   ],
+   "end": [
+    2751187,
+    7314
+   ]
+  },
+  "ayesha": {
+   "start": [
+    2764770,
+    3552
+   ],
+   "end": [
+    2778352,
+    6896
+   ]
+  },
+  "amina": {
+   "start": [
+    2768322,
+    3343
+   ],
+   "end": [
+    2771665,
+    6687
+   ]
+  },
+  "josephine": {
+   "end": [
+    2785248,
+    8568
+   ],
+   "start": [
+    2793816,
+    5015
+   ]
+  },
+  "ariella": {
+   "start": [
+    2798831,
+    3761
+   ],
+   "end": [
+    2818056,
+    6896
+   ]
+  },
+  "amelia-rose": {
+   "end": [
+    2802592,
+    8986
+   ],
+   "start": [
+    2811578,
+    6478
+   ]
+  },
+  "ava-rose": {
+   "start": [
+    2824952,
+    5015
+   ],
+   "end": [
+    2829967,
+    8150
+   ]
+  },
+  "emelia": {
+   "end": [
+    2838117,
+    8777
+   ],
+   "start": [
+    2850237,
+    3343
+   ]
+  },
+  "laila": {
+   "start": [
+    2846894,
+    3343
+   ],
+   "end": [
+    2853580,
+    6687
+   ]
+  },
+  "mary": {
+   "end": [
+    2860267,
+    6269
+   ],
+   "start": [
+    2866536,
+    3134
+   ]
+  },
+  "lana": {
+   "start": [
+    2869670,
+    3134
+   ],
+   "end": [
+    2872804,
+    6687
+   ]
+  },
+  "tallulah": {
+   "start": [
+    2879491,
+    3552
+   ],
+   "end": [
+    2883043,
+    8568
+   ]
+  },
+  "emmeline": {
+   "start": [
+    2891611,
+    4179
+   ],
+   "end": [
+    2895790,
+    6896
+   ]
+  },
+  "macie": {
+   "start": [
+    2902686,
+    3343
+   ],
+   "end": [
+    2906029,
+    7523
+   ]
+  },
+  "nyla": {
+   "end": [
+    2913552,
+    6478
+   ],
+   "start": [
+    2920030,
+    3343
+   ]
+  },
+  "gabriela": {
+   "start": [
+    2923373,
+    5224
+   ],
+   "end": [
+    2938209,
+    8777
+   ]
+  },
+  "faye": {
+   "end": [
+    2928597,
+    6478
+   ],
+   "start": [
+    2935075,
+    3134
+   ]
+  },
+  "alessia": {
+   "start": [
+    2946986,
+    4597
+   ],
+   "end": [
+    2963076,
+    8777
+   ]
+  },
+  "syeda": {
+   "start": [
+    2951583,
+    3343
+   ],
+   "end": [
+    2954926,
+    8150
+   ]
+  },
+  "ella-rose": {
+   "start": [
+    2971853,
+    5015
+   ],
+   "end": [
+    2976868,
+    8150
+   ]
+  },
+  "aleena": {
+   "start": [
+    2985018,
+    3343
+   ],
+   "end": [
+    3006958,
+    6478
+   ]
+  },
+  "riley": {
+   "start": [
+    2988361,
+    3343
+   ],
+   "end": [
+    2991704,
+    6478
+   ]
+  },
+  "ida": {
+   "end": [
+    2998182,
+    5851
+   ],
+   "start": [
+    3004033,
+    2925
+   ]
+  },
+  "zaynab": {
+   "end": [
+    3013436,
+    6687
+   ],
+   "start": [
+    3024302,
+    4179
+   ]
+  },
+  "alisha": {
+   "start": [
+    3020123,
+    4179
+   ],
+   "end": [
+    3028481,
+    7105
+   ]
+  },
+  "constance": {
+   "end": [
+    3035586,
+    10031
+   ],
+   "start": [
+    3045617,
+    4597
+   ]
+  },
+  "diana": {
+   "end": [
+    3050214,
+    8150
+   ],
+   "start": [
+    3061498,
+    3343
+   ]
+  },
+  "quinn": {
+   "start": [
+    3058364,
+    3134
+   ],
+   "end": [
+    3072991,
+    7732
+   ]
+  },
+  "everly": {
+   "end": [
+    3064841,
+    8150
+   ],
+   "start": [
+    3080723,
+    3343
+   ]
+  },
+  "helena": {
+   "start": [
+    3084066,
+    3761
+   ],
+   "end": [
+    3097021,
+    7314
+   ]
+  },
+  "aubrey": {
+   "start": [
+    3087827,
+    2925
+   ],
+   "end": [
+    3090752,
+    6269
+   ]
+  },
+  "noor": {
+   "end": [
+    3104335,
+    6060
+   ],
+   "start": [
+    3110395,
+    3134
+   ]
+  },
+  "josie": {
+   "start": [
+    3113529,
+    3343
+   ],
+   "end": [
+    3130455,
+    7941
+   ]
+  },
+  "isla-rose": {
+   "end": [
+    3116872,
+    7732
+   ],
+   "start": [
+    3124604,
+    5851
+   ]
+  },
+  "norah": {
+   "end": [
+    3138396,
+    6269
+   ],
+   "start": [
+    3155113,
+    3761
+   ]
+  },
+  "jessie": {
+   "start": [
+    3144665,
+    3343
+   ],
+   "end": [
+    3148008,
+    7105
+   ]
+  },
+  "minnie": {
+   "end": [
+    3158874,
+    7105
+   ],
+   "start": [
+    3165979,
+    3134
+   ]
+  },
+  "vienna": {
+   "end": [
+    3169113,
+    8568
+   ],
+   "start": [
+    3180606,
+    3343
+   ]
+  },
+  "ana": {
+   "start": [
+    3177681,
+    2925
+   ],
+   "end": [
+    3195233,
+    7732
+   ]
+  },
+  "arianna": {
+   "end": [
+    3183949,
+    7105
+   ],
+   "start": [
+    3191054,
+    4179
+   ]
+  },
+  "nadia": {
+   "end": [
+    3202965,
+    6896
+   ],
+   "start": [
+    3212995,
+    4597
+   ]
+  },
+  "aliyah": {
+   "start": [
+    3209861,
+    3134
+   ],
+   "end": [
+    3224070,
+    7732
+   ]
+  },
+  "lila": {
+   "end": [
+    3217592,
+    6478
+   ],
+   "start": [
+    3231802,
+    3343
+   ]
+  },
+  "peyton": {
+   "start": [
+    3235145,
+    3343
+   ],
+   "end": [
+    3238488,
+    7732
+   ]
+  },
+  "rosalie": {
+   "start": [
+    3246220,
+    3761
+   ],
+   "end": [
+    3249981,
+    8359
+   ]
+  },
+  "cara": {
+   "start": [
+    3258340,
+    3343
+   ],
+   "end": [
+    3261683,
+    7314
+   ]
+  },
+  "jemima": {
+   "start": [
+    3268997,
+    3761
+   ],
+   "end": [
+    3298252,
+    8777
+   ]
+  },
+  "clementine": {
+   "start": [
+    3272758,
+    5015
+   ],
+   "end": [
+    3277773,
+    9613
+   ]
+  },
+  "audrey": {
+   "start": [
+    3287386,
+    3343
+   ],
+   "end": [
+    3290729,
+    7523
+   ]
+  },
+  "etta": {
+   "start": [
+    3307029,
+    2925
+   ],
+   "end": [
+    3313715,
+    6060
+   ]
+  },
+  "hafsa": {
+   "start": [
+    3309954,
+    3761
+   ],
+   "end": [
+    3319775,
+    6687
+   ]
+  },
+  "liyana": {
+   "start": [
+    3326462,
+    3970
+   ],
+   "end": [
+    3330432,
+    8150
+   ]
+  },
+  "winter": {
+   "end": [
+    3338582,
+    6687
+   ],
+   "start": [
+    3345269,
+    3134
+   ]
+  }
+ },
+ "known": {
+  "team": [
+   "The Stripes"
+  ],
+  "them": [
+   "The Rovers",
+   "The Comets",
+   "The Rockets",
+   "The Sparks",
+   "The Badgers",
+   "The Pebbles",
+   "The Hedgehogs",
+   "The Thunder",
+   "The Rainbows"
+  ],
+  "colours": [
+   "blue and yellow"
+  ]
+ }
+}

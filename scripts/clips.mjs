@@ -49,7 +49,8 @@ export function allClips(known = knownValues()) {
     throw new Error(`Line ${id} has a new kind of slot, {${key}}. Tell scripts/clips.mjs what it can say.`);
   };
 
-  const perLine = read('script.json').lines.map((line) => {
+  // Game sounds (sfx) are made in code, not spoken.
+  const perLine = read('script.json').lines.filter((line) => !line.id.startsWith('sfx.')).map((line) => {
     let sets2 = [{}];
     for (const key of new Set(slotsIn(line.text))) {
       sets2 = valuesFor(key, line.id).flatMap((v) => sets2.map((s) => ({ ...s, [key]: v })));

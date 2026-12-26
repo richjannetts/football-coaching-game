@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync, statSync } from 'node:fs';
 import { readJson } from './helpers.js';
 import { voiceParts } from '../src/lib/voice.js';
 import { allClips, knownValues, asSets } from '../scripts/clips.mjs';
@@ -31,7 +32,7 @@ test('voice: every line has clips, whatever is in its slots', () => {
     { name: 'Olivia', mate: 'Ava', runner: 'Mia', shooter: 'Isla', defender: 'Ella', keeper: 'Sky', back: 'Ace', team: 'The Stripes', them: 'The Comets', colours: 'blue and yellow' },
     { name: 'Zzyzx', mate: 'Zzyzx', runner: 'Zzyzx', team: 'Zebras', them: 'Zebras', colours: 'red' },
   ];
-  for (const l of readJson('src/data/script.json').lines) {
+  for (const l of readJson('src/data/script.json').lines.filter((x) => !x.id.startsWith('sfx.'))) {
     const place = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'one', 6: 'two', 7: 'three', 8: 'three', 9: 'four', 10: 'five' }[l.id.match(/^c(\d+)\./)?.[1]];
     for (const v of values) {
       for (const score of [["It's one each", 'We won two-one'], ["They're winning two-one", "It's a draw, two each"]]) {
@@ -60,4 +61,19 @@ test('voice: joining clips drops the length label but keeps the sound', () => {
   const out = soundOnly(Buffer.concat([tag, label, frame(), frame()]));
   assert.equal(out.bytes.length, 416);
   assert.ok(Math.abs(out.seconds - 0.0522) < 0.001);
+});
+
+test('voice: the recordings match the script, and every file is there', () => {
+  const { active } = readJson('public/voices/packs.json');
+  if (!active) return;
+  const list = readJson(`public/voices/${active}/clips.json`);
+  const recorded = new Set(Object.keys(list.clips));
+  const missing = allClips().filter((c) => !recorded.has(c.words));
+  // A changed line still works: the phone's own voice says it. This only
+  // reports it, so a wording fix is never blocked by the recordings.
+  if (missing.length) console.log(`${missing.length} lines need recording: npm run voices -- make`);
+  const here = new URL(`../public/voices/${active}/`, import.meta.url);
+  for (const file of Object.values(list.clips)) assert.ok(existsSync(new URL(file, here)), file);
+  const size = Object.keys(list.names).length ? statSync(new URL('names.mp3', here)).size : 0;
+  for (const takes of Object.values(list.names)) for (const [from, length] of Object.values(takes)) assert.ok(from + length <= size);
 });

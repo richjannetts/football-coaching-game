@@ -1,4 +1,4 @@
 {
-  "active": null,
+  "active": "coach",
   "note": "The active pack is a folder here with a clips.json, made by 'npm run voices'. With no pack, or for a line with no clip, the game uses the phone's own voice."
 }
