@@ -37,8 +37,10 @@ export function installScreen({ platform, canInstall, onInstall, onSkip }) {
   let why;
   if (platform === 'ios-safari') {
     steps = [
-      step(shareIcon(), 'In Safari, tap the Share button.'),
-      step(plusSquareIcon(), 'Scroll down and tap ', h('strong', {}, 'Add to Home Screen'), ', then ', h('strong', {}, 'Add'), '.'),
+      // Newer iPhones and iPads tuck Share away behind three dots, and ask
+      // about "Open as Web App". It must stay on, or this is only a bookmark.
+      step(shareIcon(), 'In Safari, tap the Share button. If you can’t see it, tap the three dots by the web address first.'),
+      step(plusSquareIcon(), 'Scroll down and tap ', h('strong', {}, 'Add to Home Screen'), '. If you see ', h('strong', {}, 'Open as Web App'), ', leave it switched on. Then tap ', h('strong', {}, 'Add'), '.'),
       openStep('your Home Screen'),
     ];
   } else if (platform === 'ios-other') {
@@ -67,9 +69,9 @@ export function installScreen({ platform, canInstall, onInstall, onSkip }) {
     ];
   }
   if (platform.startsWith('ios')) {
-    why = 'Why: iPhone clears saved games from websites after 7 days without use. Games on the Home Screen are kept. Progress made in the browser will not carry over to the Home Screen game.';
+    why = 'Why: iPhones and iPads clear saved games from websites after 7 days without use. Games on the Home Screen are kept. Progress made in the browser will not carry over to the Home Screen game.';
   } else {
-    why = 'Why: installed, the game opens full screen, works without internet and keeps her progress on this phone.';
+    why = 'Why: installed, the game opens full screen, works without internet and keeps her progress on this device.';
   }
   return h(
     'section',
@@ -575,7 +577,9 @@ export function menuScreen({ profile, team, album, updateReady, clock, round, cu
   // Open with her own moment in view, a little below the middle.
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
-      scroller.scrollTop = Math.max(0, here.y - scroller.clientHeight * 0.6);
+      // As a share of the whole path, because the path is drawn bigger on
+      // an iPad and smaller on a small phone.
+      scroller.scrollTop = Math.max(0, (here.y / path.height) * scroller.scrollHeight - scroller.clientHeight * 0.6);
     })
   );
 
@@ -831,14 +835,14 @@ export function grownUpsScreen({ version, onBack, onDelete, onEditPlayer, showWo
       h('li', {}, 'The game keeps a first name or nickname and a look for each player, the two team names, the other team’s kit, which levels are finished, how far she is in the cup and the settings below. That is all.'),
       h('li', {}, 'It is stored on this device only. Nothing is sent anywhere. There are no accounts, adverts or tracking.'),
       h('li', {}, 'The game does not use the camera, microphone, location or notifications.'),
-      h('li', {}, 'Spoken lines are recordings kept inside the app, or the phone’s own voice. Nothing is sent anywhere.')
+      h('li', {}, 'Spoken lines are recordings kept inside the app, or the phone or iPad’s own voice. Nothing is sent anywhere.')
     ),
     h('h2', {}, 'Words on screen'),
     h(
       'label',
       { class: 'toggle' },
       h('input', { type: 'checkbox', checked: showWords, onchange: (e) => onToggleWords(e.target.checked) }),
-      h('span', {}, 'Show the spoken words during levels. They come on by themselves if the phone has no voice.')
+      h('span', {}, 'Show the spoken words during levels. They come on by themselves if the device has no voice.')
     ),
     h('h2', {}, 'Game sounds'),
     h(

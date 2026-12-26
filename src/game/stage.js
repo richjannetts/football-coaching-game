@@ -328,7 +328,9 @@ export function createStage({ profile, onHome, showWords = false, spots: extraSp
             best = t;
           }
         }
-        if (!best || bestD * px > 75) return;
+        // 75 px on a phone. On an iPad the players are bigger, so the reach
+        // grows with them (see PICK_YARDS in placement.js).
+        if (!best || bestD * px > Math.max(75, 7.5 * px)) return;
         pitch.svg.removeEventListener('pointerup', handler);
         pitch.svg.classList.remove('is-choosing');
         pitch.showTargets([]);
