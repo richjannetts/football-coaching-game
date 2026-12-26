@@ -29,6 +29,8 @@ Every spoken line is in `src/data/script.json`. `npm run voices` turns them into
 - `npm run voices -- sample "Voice name"` makes a short test, to compare voices.
 - `npm run voices -- make "Voice name"` makes the missing clips and switches the game to them.
 
+Making clips needs ffmpeg, a free sound tool, which evens out the volume and trims the gaps. The originals are kept in `.voice-raw/`, outside the repository, and `npm run voices -- tidy` uses them to redo the volume and gaps for free.
+
 It needs an ElevenLabs key. Never put the key in this repository. Save it as a network secret for `api.elevenlabs.io` in the Claude Code environment, or as `ELEVENLABS_API_KEY` on your own computer.
 
 The voice can say the names in `src/data/voice-names.json`, which come from a public list. Any other name still shows on screen, and the voice says "a friend". Lines without a recording use the phone's own voice.

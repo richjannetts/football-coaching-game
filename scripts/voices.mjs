@@ -6,21 +6,22 @@
 //   npm run voices -- make "Name"           make every missing clip
 //   npm run voices -- make "Name" --lines   ... but leave the players' names for later
 //   npm run voices -- make "Name" --all     start again, for a new voice or new settings
+//   npm run voices -- tidy                  redo the volume and gaps from the saved originals. Free.
 //
 // Only missing or changed lines are made, so it is safe to stop and run again.
 // The key never goes in the code. It is added to each request outside this
 // program (a "network secret"), or read from ELEVENLABS_API_KEY.
-import { existsSync, mkdirSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { allClips, knownValues } from './clips.mjs';
-import { soundOnly } from './mp3.mjs';
+import { tidy, pauseAfter } from './tidy.mjs';
 import { nameKey } from '../src/lib/voice.js';
 
 const PACK = 'coach';
 const API = 'https://api.elevenlabs.io/v1';
 const SETTINGS = {
   model: 'eleven_multilingual_v2',
-  format: 'mp3_44100_64',
+  format: 'mp3_44100_128',
   voice_settings: { stability: 0.5, similarity_boost: 0.75, style: 0, speed: 0.95 },
 };
 const SAMPLE = [
@@ -34,6 +35,10 @@ const voicesDir = fileURLToPath(new URL('../public/voices/', import.meta.url));
 const dir = `${voicesDir}${PACK}/`;
 const listFile = `${dir}clips.json`;
 const namesFile = `${dir}names.mp3`;
+// The originals as ElevenLabs sent them, so changing the volume or the gaps
+// never costs credits. Not in the repository.
+const rawDir = process.env.VOICE_RAW_DIR || fileURLToPath(new URL('../.voice-raw/', import.meta.url));
+const AT_ONCE = 3; // requests at the same time
 
 const load = () => (existsSync(listFile) ? JSON.parse(readFileSync(listFile, 'utf8')) : { voice: null, settings: null, clips: {}, names: {} });
 function save(list) {
@@ -55,12 +60,22 @@ async function call(path, body) {
   }
 }
 
-const speak = async (voiceId, text, around = {}) =>
-  soundOnly(
-    await (
-      await call(`/text-to-speech/${voiceId}?output_format=${SETTINGS.format}`, { text, model_id: SETTINGS.model, voice_settings: SETTINGS.voice_settings, ...around })
-    ).arrayBuffer(),
-  );
+async function speak(voiceId, text, around = {}) {
+  const res = await call(`/text-to-speech/${voiceId}?output_format=${SETTINGS.format}`, { text, model_id: SETTINGS.model, voice_settings: SETTINGS.voice_settings, ...around });
+  return Buffer.from(await res.arrayBuffer());
+}
+
+async function each(jobs, work) {
+  const queue = [...jobs];
+  let done = 0;
+  const worker = async () => {
+    while (queue.length) {
+      await work(queue.shift());
+      if (++done % 50 === 0) console.log(`${done} of ${jobs.length}`);
+    }
+  };
+  await Promise.all(Array.from({ length: AT_ONCE }, worker));
+}
 
 async function findVoice(wanted) {
   const { voices } = await (await call('/voices')).json();
@@ -93,34 +108,51 @@ async function make(voice, list, { linesOnly }) {
   Object.assign(list, { voice: { id: voice.voice_id, name: voice.name }, settings: SETTINGS, known: { team, them, colours } });
   save(list);
 
-  let made = 0;
-  for (const { id, words } of todo.clips) {
-    const used = new Set(Object.values(list.clips));
-    let file = `${id}.mp3`;
-    for (let n = 2; used.has(file); n++) file = `${id}-${n}.mp3`;
-    const { bytes } = await speak(voice.voice_id, words);
-    writeFileSync(dir + file, bytes);
+  mkdirSync(rawDir, { recursive: true });
+  const used = new Set(Object.values(list.clips));
+  for (const clip of todo.clips) {
+    clip.file = list.clips[clip.words] || `${clip.id}.mp3`;
+    if (!list.clips[clip.words]) for (let n = 2; used.has(clip.file); n++) clip.file = `${clip.id}-${n}.mp3`;
+    used.add(clip.file);
+  }
+  await each(todo.clips, async ({ words, file }) => {
+    const raw = await speak(voice.voice_id, words);
+    writeFileSync(rawDir + file, raw);
+    writeFileSync(dir + file, tidy(raw, pauseAfter(words)).bytes);
     list.clips[words] = file;
     save(list); // after every clip, so nothing paid for is lost
-    if (++made % 25 === 0) console.log(`${made} of ${todo.clips.length} clips made`);
-  }
+  });
   if (linesOnly) return;
 
-  // Names all go in one file, with a note of where each one starts.
-  let all = existsSync(namesFile) ? readFileSync(namesFile) : Buffer.alloc(0);
-  made = 0;
-  for (const { name, take } of todo.names) {
-    const { bytes } =
+  await each(todo.names, async ({ name, take }) => {
+    const raw =
       take === 'start'
         ? await speak(voice.voice_id, name, { next_text: ' takes the ball forward.' })
         : await speak(voice.voice_id, `${name}!`, { previous_text: 'Well played, ' });
-    const at = all.length;
-    all = Buffer.concat([all, bytes]);
-    writeFileSync(namesFile, all);
-    (list.names[nameKey(name)] ||= {})[take] = [at, bytes.length];
-    save(list);
-    if (++made % 50 === 0) console.log(`${made} of ${todo.names.length} name takes made`);
-  }
+    writeFileSync(rawName(nameKey(name), take), raw);
+    addName(list, nameKey(name), take, raw);
+  });
+}
+
+// Names all go in one file, with a note of where each one starts.
+const rawName = (key, take) => `${rawDir}name-${key}-${take}.mp3`;
+function addName(list, key, take, raw) {
+  const { bytes } = tidy(raw, take === 'end' ? pauseAfter('!') : 0);
+  const at = existsSync(namesFile) ? statSync(namesFile).size : 0;
+  appendFileSync(namesFile, bytes);
+  (list.names[key] ||= {})[take] = [at, bytes.length];
+  save(list);
+}
+
+function tidyAgain(list) {
+  const takes = Object.entries(list.names).flatMap(([key, t]) => Object.keys(t).map((take) => [key, take]));
+  const needed = [...Object.values(list.clips).map((f) => rawDir + f), ...takes.map(([key, take]) => rawName(key, take))];
+  const missing = needed.filter((f) => !existsSync(f));
+  if (missing.length) throw new Error(`${missing.length} originals are not in ${rawDir}.`);
+  for (const [words, file] of Object.entries(list.clips)) writeFileSync(dir + file, tidy(readFileSync(rawDir + file), pauseAfter(words)).bytes);
+  rmSync(namesFile, { force: true });
+  list.names = {};
+  for (const [key, take] of takes) addName(list, key, take, readFileSync(rawName(key, take)));
 }
 
 async function main() {
@@ -145,9 +177,12 @@ async function main() {
     for (const name of wanted) {
       const voice = await findVoice(name);
       const file = `${out}/${voice.name.replace(/[^\w]+/g, '-').toLowerCase()}.mp3`;
-      writeFileSync(file, (await speak(voice.voice_id, SAMPLE)).bytes);
+      writeFileSync(file, tidy(await speak(voice.voice_id, SAMPLE), 0.3).bytes);
       console.log(file);
     }
+  } else if (command === 'tidy') {
+    tidyAgain(list);
+    console.log('Done.');
   } else if (command === 'make') {
     if (!wanted[0] && !list.voice) throw new Error('Which voice? npm run voices -- make "Name"');
     const voice = await findVoice(wanted[0] || list.voice.id);
