@@ -1,6 +1,7 @@
 // Speaks every line and shows it as a caption.
 // Order of choice for each line:
-//   1. a recorded MP3 from the active voice pack (played from a Blob URL),
+//   1. recorded MP3 clips from the active voice pack (played from a Blob URL).
+//      A line with a name in it is a few clips joined into one sound,
 //   2. the phone's own voice in en-GB,
 //   3. the caption on its own, which is always shown anyway.
 // iPhone rule: sound must start inside a tap. say() calls play() or speak()
@@ -8,9 +9,14 @@
 
 import script from '../data/script.json';
 import * as sfx from './sfx.js';
+import { voiceParts } from './voice.js';
 
 const lines = new Map(script.lines.map((l) => [l.id, l]));
-const recorded = new Map(); // id -> Blob URL
+const clips = new Map(); // the words of a clip -> its sound (a Blob)
+let namesSound = null; // one sound holding every recorded name
+let names = {}; // name -> { start: [from, length], end: [from, length] }
+let known = null; // which names and teams have been recorded
+let lineUrl = null; // the Blob URL of the line playing now
 let audioEl = null;
 let unlocked = false;
 let vars = { name: '' };
@@ -89,26 +95,57 @@ function fill(text) {
   return out.replace(/\{name\}/g, name);
 }
 
-// Load the voice pack list and turn each recorded file into a Blob URL now,
-// so a tap can play it at once and Safari never asks for a byte range.
+// Load the recorded clips into memory now, so a tap can play one at once and
+// Safari never asks for a byte range. The opening lines load first.
 export async function prepare(baseUrl) {
   try {
-    const res = await fetch(`${baseUrl}voices/packs.json`);
-    const packs = await res.json();
-    const pack = packs.packs?.[packs.active];
+    const { active: pack } = await (await fetch(`${baseUrl}voices/packs.json`)).json();
     if (!pack) return;
-    for (const id of pack.recorded || []) {
-      try {
-        const file = await fetch(`${baseUrl}voices/${packs.active}/${id}.mp3`);
-        if (!file.ok) continue;
-        recorded.set(id, URL.createObjectURL(await file.blob()));
-      } catch {
-        /* this line falls back to the phone's voice */
+    const folder = `${baseUrl}voices/${pack}/`;
+    const list = await (await fetch(`${folder}clips.json`)).json();
+    const sets = Object.fromEntries(['team', 'them', 'colours'].map((key) => [key, new Set(list.known[key])]));
+    known = { ...sets, names: new Set() };
+
+    const queue = Object.entries(list.clips);
+    const worker = async () => {
+      while (queue.length) {
+        const [words, file] = queue.shift();
+        try {
+          const res = await fetch(folder + file);
+          if (res.ok) clips.set(words, await res.blob());
+        } catch {
+          /* this line falls back to the phone's voice */
+        }
       }
-    }
+    };
+    const loadNames = async () => {
+      if (!Object.keys(list.names).length) return;
+      const res = await fetch(`${folder}names.mp3`);
+      if (!res.ok) return;
+      namesSound = await res.blob();
+      names = list.names;
+      known.names = new Set(Object.keys(names).filter((n) => names[n].start && names[n].end));
+    };
+    await Promise.all([worker(), worker(), worker(), worker(), loadNames().catch(() => {})]);
   } catch {
-    /* no pack list: every line uses the phone's voice */
+    /* no recordings: every line uses the phone's voice */
   }
+}
+
+// The recorded sound for a line, as a Blob URL, or null if any part of it is
+// missing. Joining the clips into one sound means one play() for the whole
+// line, with no gaps while the phone loads the next clip.
+function recordedUrl(id) {
+  if (!known || !lines.has(id)) return null;
+  const sounds = voiceParts(lines.get(id), vars, known).map((part) => {
+    if (part.words) return clips.get(part.words);
+    const [from, length] = names[part.name][part.take];
+    return namesSound.slice(from, from + length);
+  });
+  if (!sounds.length || sounds.some((sound) => !sound)) return null;
+  if (lineUrl) URL.revokeObjectURL(lineUrl);
+  lineUrl = URL.createObjectURL(new Blob(sounds, { type: 'audio/mpeg' }));
+  return lineUrl;
 }
 
 // Call on the very first tap. Plays a silent sound on our one audio element
@@ -231,7 +268,7 @@ function playOne(id, mine) {
   const text = lineText(id);
   if (!lines.has(id)) console.warn('Missing script line', id);
   captionHandler(text, id);
-  const url = recorded.get(id);
+  const url = recordedUrl(id);
   if (url) {
     return playUrl(url, mine, readingTime(text) * 2 + 4000).then((ok) => (ok ? true : speak(text, mine)));
   }

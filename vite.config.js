@@ -18,7 +18,7 @@ export default defineConfig({
       registerType: 'prompt', // a new version waits until we offer it between chapters
       injectRegister: false, // registered in src/main.js
       filename: 'sw.js', // fixed name, as the iPhone rules ask
-      includeAssets: ['icons/*.png', 'icons/*.svg', 'voices/**/*'],
+      includeAssets: ['icons/*.png', 'icons/*.svg'], // the recorded voice is stored by globPatterns below
       manifest: {
         name: 'Spots! Football puzzles',
         short_name: 'Spots!',

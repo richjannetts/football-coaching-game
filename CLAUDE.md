@@ -20,7 +20,7 @@ Background research is in `docs/research/`. The coaching content is in `docs/coa
 - Pitch: one inline SVG with a fixed viewBox. Convert pointer positions to viewBox units.
 - Input: Pointer Events. Tap a player then tap a spot is the main input. Drag is an extra. No drag library. No HTML5 drag and drop API.
 - Animation: CSS and the Web Animations API. No Lottie, Rive or video. Respect prefers-reduced-motion.
-- Audio: HTMLAudioElement, one MP3 per script line. Device speech as fallback. On iPhone, never call `speechSynthesis.cancel()` and then `speak()` straight away: `src/lib/narrator.js` waits a moment after a cancel, lets a button tick finish first, and picks a line up again from its last word if it goes quiet.
+- Audio: HTMLAudioElement, recorded MP3 clips. A line with a player's name or the score is a few clips joined into one Blob (`src/lib/voice.js` picks them, by their words). Device speech as fallback. On iPhone, never call `speechSynthesis.cancel()` and then `speak()` straight away: `src/lib/narrator.js` waits a moment after a cancel, lets a button tick finish first, and picks a line up again from its last word if it goes quiet.
 - Game sounds (taps, cheers, goal fanfare): made in code as tiny WAV files (`src/lib/tones.js`), no sound files. Small taps play on their own audio element (`src/lib/sfx.js`) and stay quiet while the voice speaks. Big moments are `sfx.*` lines in the narrator's chain, between spoken lines. A grown-ups switch turns them off; the whistle always plays.
 - Confetti: plain squares moved with the Web Animations API (`src/lib/confetti.js`). None when the phone asks for reduced motion.
 - Storage: localStorage behind one small wrapper module.
@@ -48,9 +48,10 @@ The "Saturday morning" look (Rich's choice, 26th November 2026). Colours and fon
 - `npm run dev`
 - `npm run build`
 - `npm test` (Node's own test runner, no extra library)
+- `npm run voices`: make the recorded voice with ElevenLabs (see README). On its own it only reports what is missing
 - `npm run preview`: serve the built game locally, to try it offline
 
-Keep these four working. Add a line here if a new command is introduced.
+Keep these working. Add a line here if a new command is introduced.
 
 ## iPhone rules
 
@@ -138,7 +139,8 @@ Keep content out of the code so it can be swapped later.
 - `src/data/leadins.json`: the lead-in pages before each level: each page's spoken line and its picture, and which page is the short one.
 - `src/data/script.json`: every spoken line as `{ id, text, cue }`.
 - `src/data/quiz.json`: the bonus question for each level: words on screen, the three pictures, which one is right, and the script lines it speaks.
-- `public/voices/<pack>/<id>.mp3`: one file per line. `public/voices/packs.json` names the active pack.
+- `public/voices/<pack>/`: made by `npm run voices`, never by hand. `clips.json` lists each clip by its words, with every recorded name in one `names.mp3`. `public/voices/packs.json` names the active pack.
+- `src/data/voice-names.json`: the girls' names the voice can say, from the ONS public list. Others show on screen and are spoken as "a friend". Only ever add whole batches from the public list, never one name, so no name points to a real child (Rich, 28th November 2026).
 - Speech fallback order: recorded file, then device speech in en-GB, then caption and visual cue, which are always shown.
 - Avatar parts are layered SVG with fixed layer names and colours set by CSS variables.
 
@@ -195,4 +197,4 @@ On 7th December 2026 Rich chose to strip the game back to the cup run alone. Tra
 
 ## Not in scope yet
 
-A coach editor, sharing a team code, recorded voice, polished artwork.
+A coach editor, sharing a team code, polished artwork.

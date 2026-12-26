@@ -1,10 +1,4 @@
 {
-  "active": "rich",
-  "packs": {
-    "rich": {
-      "label": "Rich's voice",
-      "recorded": []
-    }
-  },
-  "note": "List a line id under 'recorded' once public/voices/rich/<id>.mp3 exists. Lines not listed use the phone's own voice."
+  "active": "coach",
+  "note": "The active pack is a folder here with a clips.json, made by 'npm run voices'. With no pack, or for a line with no clip, the game uses the phone's own voice."
 }
