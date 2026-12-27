@@ -31,6 +31,8 @@ Every spoken line is in `src/data/script.json`. `npm run voices` turns them into
 
 Making clips needs ffmpeg, a free sound tool, which evens out the volume and trims the gaps. The originals are kept in `.voice-raw/`, outside the repository, and `npm run voices -- tidy` uses them to redo the volume and gaps for free.
 
+A name recorded on its own sounds forced when it is dropped into a line. So each name is recorded inside a real sentence, three ways: said to her ("Well done, Olivia!"), starting a sentence ("Olivia takes it.") and ending one ("A pass to Olivia."). The script then cuts out just the name, right at the edge of the word. The words that go next to a name are made the same way. Where each one is cut is kept in `cuts.json`, beside the originals.
+
 It needs an ElevenLabs key. Never put the key in this repository. Save it as a network secret for `api.elevenlabs.io` in the Claude Code environment, or as `ELEVENLABS_API_KEY` on your own computer.
 
 The voice can say the names in `src/data/voice-names.json`, which come from a public list. Any other name still shows on screen, and the voice says "a friend". Lines without a recording use the phone's own voice.

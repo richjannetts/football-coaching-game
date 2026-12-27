@@ -27,8 +27,17 @@ export const asSets = (k) => ({
   colours: new Set(k.colours),
 });
 
-// Returns [{ id, words }]: each different clip once, with the first line that
-// needs it. Every line's usual wording comes first, so if credits run out
+// A name the voice says next to a piece of a sentence, so the piece sounds
+// natural. It is cut off again afterwards. Poppy, because lips close for the
+// P, which leaves a clean place to cut.
+const STAND_IN = 'Poppy';
+// A short silence, in words ElevenLabs understands. It marks a clean place to
+// cut before sounds that would otherwise run together. Never heard in the game.
+export const GAP = '<break time="0.25s" /> ';
+
+// Returns [{ id, words, before, after, beforeName }]: each different clip once,
+// with the first line that needs it. before and after are what to say around
+// a piece of a sentence. beforeName: a name comes straight after the clip. Every line's usual wording comes first, so if credits run out
 // part way the most useful clips already exist.
 export function allClips(known = knownValues()) {
   const sets = asSets(known);
@@ -55,12 +64,28 @@ export function allClips(known = knownValues()) {
     for (const key of new Set(slotsIn(line.text))) {
       sets2 = valuesFor(key, line.id).flatMap((v) => sets2.map((s) => ({ ...s, [key]: v })));
     }
-    return sets2.map((vars) => voiceParts(line, vars, sets).filter((p) => p.words).map((p) => ({ id: line.id, words: p.words })));
+    return sets2.map((vars) => {
+      const parts = voiceParts(line, vars, sets);
+      return parts.flatMap((p, i) => (p.words ? [{ id: line.id, words: p.words, ...around(p.words, parts[i - 1], parts[i + 1]) }] : []));
+    });
   });
 
   const seen = new Map();
-  const add = (clips) => clips.forEach((c) => seen.has(c.words) || seen.set(c.words, c));
+  const add = (clips) =>
+    clips.forEach((c) => {
+      if (!seen.has(c.words)) seen.set(c.words, c);
+      else if (c.beforeName) seen.get(c.words).beforeName = true;
+    });
   perLine.forEach((versions) => add(versions[0]));
   perLine.forEach((versions) => versions.forEach(add));
   return [...seen.values()];
+}
+
+function around(words, last, next) {
+  const after = { call: `${STAND_IN}!`, end: `${STAND_IN}.`, start: `${STAND_IN} is ready.` };
+  return {
+    before: last?.name && /^[a-z]/.test(words) ? `${STAND_IN}${last.take === 'end' ? ',' : ''} ${GAP}` : '',
+    after: next?.name && !/[.!?]$/.test(words) ? ` ${after[next.take]}` : '',
+    beforeName: !!next?.name,
+  };
 }

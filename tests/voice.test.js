@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, statSync } from 'node:fs';
 import { readJson } from './helpers.js';
-import { voiceParts } from '../src/lib/voice.js';
+import { voiceParts, NAME_TAKES } from '../src/lib/voice.js';
 import { allClips, knownValues, asSets } from '../scripts/clips.mjs';
 import { soundOnly } from '../scripts/mp3.mjs';
 
@@ -13,7 +13,7 @@ const said = (id, vars) => voiceParts(line(id), vars, known).map((p) => p.words 
 test('voice: a recorded name is its own clip, with the right take', () => {
   assert.deepEqual(said('c1.passShort', { mate: 'Olivia' }), ['A pass across to', '[olivia end]', 'Good thinking!']);
   assert.deepEqual(said('c1.move1', { runner: 'Olivia' }), ['[olivia start]', 'takes the ball forward.']);
-  assert.deepEqual(said('c1.end', { levelNo: 'one', name: 'olivia' }), ['Level one done!', 'Well played,', '[olivia end]']);
+  assert.deepEqual(said('c1.end', { levelNo: 'one', name: 'olivia' }), ['Level one done!', 'Well played,', '[olivia call]']);
 });
 
 test('voice: a name that is not recorded falls back to plain words', () => {
@@ -42,6 +42,15 @@ test('voice: every line has clips, whatever is in its slots', () => {
       }
     }
   }
+});
+
+test('voice: a piece of a sentence is recorded with a name beside it', () => {
+  const clip = (words) => allClips().find((c) => c.words === words);
+  assert.equal(clip('Well done,').after, ' Poppy!');
+  assert.equal(clip('A pass to').after, ' Poppy.');
+  assert.match(clip('takes the ball forward.').before, /^Poppy /);
+  assert.match(clip('who has a clear shot...').before, /^Poppy, /);
+  assert.equal(clip('Good thinking!').before + clip('Good thinking!').after, '');
 });
 
 test('voice: no curly brackets are ever spoken', () => {
@@ -75,5 +84,6 @@ test('voice: the recordings match the script, and every file is there', () => {
   const here = new URL(`../public/voices/${active}/`, import.meta.url);
   for (const file of Object.values(list.clips)) assert.ok(existsSync(new URL(file, here)), file);
   const size = Object.keys(list.names).length ? statSync(new URL('names.mp3', here)).size : 0;
+  for (const takes of Object.values(list.names)) assert.deepEqual(Object.keys(takes).sort(), [...NAME_TAKES].sort());
   for (const takes of Object.values(list.names)) for (const [from, length] of Object.values(takes)) assert.ok(from + length <= size);
 });
