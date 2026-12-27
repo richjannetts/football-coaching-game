@@ -35,7 +35,7 @@ test('path: a new player stands at the first moment, and later rounds are locked
   assert.equal(p.doneTrail, '');
 });
 
-test('path: in the semi-final, Round 1 is done and she stands on the next moment', () => {
+test('path: in the second match, Round 1 is done and she stands on the next moment', () => {
   const order = ROUNDS[1].halves.flat();
   const p = pathFor(1, { [`ch${order[0]}`]: true });
   const r1 = p.nodes.filter((n) => n.round === 0);
@@ -55,4 +55,8 @@ test('path: the cup turns gold once a cup is won', () => {
 test('path: smooth line through points', () => {
   assert.equal(smooth([]), '');
   assert.match(smooth([[0, 0], [10, 10], [20, 0]]), /^M0 0 C/);
+});
+
+test('path: a round starts at one side, so its flag has room on the other', () => {
+  for (const n of pathFor(0).nodes.filter((x) => x.flag)) assert.ok(n.x < 90 || n.x > 250, `${n.flag} starts at ${n.x}`);
 });

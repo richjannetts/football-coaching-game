@@ -3,7 +3,8 @@
 // team-mate), then they kick off. Who kicks off the second half is told,
 // never tested (not confirmed for 5v5). The puzzle repeats level 2's
 // defending shape as a reminder. We win it back, and their defender
-// blocks our shot behind: a corner for us, for level 8.
+// blocks our shot behind: a corner for us, for level 8. Where their goal
+// kick comes next instead (level 4), our shot goes just wide.
 
 import { team } from './content.js';
 import { runLineup } from './lineup.js';
@@ -18,7 +19,7 @@ export async function chapter7(stage) {
   stage.startScore();
 
   stage.setBusy(true);
-  await stage.play(['sfx.whistle', 'c7.intro1', 'c7.intro2', 'c7.intro3'], {
+  await stage.play(stage.mode.repeat ? ['sfx.whistle', 'c7.intro3'] : ['sfx.whistle', 'c7.intro1', 'c7.intro2', 'c7.intro3'], {
     'c7.intro1': () => stage.jump(stage.players.map((p) => p.el)),
     'c7.intro2': async () => {
       stage.jump(stage.players.map((p) => p.el));
@@ -46,7 +47,9 @@ export async function chapter7(stage) {
   const [midL, midR] = role('middle').sort((a, b) => a.x - b.x).map((r) => r.el);
   const back = role('back')[0].el;
 
-  await stage.play(['sfx.whistle', 'sfx.kick', 'c7.kick', 'c7.win', 'c7.attack', 'sfx.kick', 'c7.block', ...stage.linked(8, 'c7.corner')], {
+  const wide = stage.mode.next === 4;
+  const ending = wide ? ['c3.wide', 'c3.theirKick'] : ['c7.block', ...stage.linked(8, 'c7.corner')];
+  await stage.play(['sfx.whistle', 'sfx.kick', 'c7.kick', 'c7.win', 'c7.attack', 'sfx.kick', ...ending], {
     'c7.kick': async () => {
       await pitch.moveBall({ x: 20.4, y: 22 }, 800);
       await Promise.all([pitch.moveTo(theirR, { x: 21.5, y: 19 }, 1200), pitch.moveBall({ x: 21.6, y: 18.4 }, 1200), pitch.moveTo(up, { x: 18.5, y: 17 }, 1100)]);
@@ -70,6 +73,11 @@ export async function chapter7(stage) {
       await wait(motion(200));
     },
     'sfx.kick': () => pitch.moveBall({ x: 16.2, y: 31.4 }, 300, 'ease-in'),
+    'c3.wide': async () => {
+      await Promise.all([pitch.moveBall({ x: 20.5, y: 41.4 }, 900, 'ease-out'), pitch.moveTo(gk, { x: 17.5, y: 38.6 }, 700)]);
+      await wait(hold(800));
+    },
+    'c3.theirKick': () => wait(hold(600)),
     'c7.block': async () => {
       stage.jump([theirBack]);
       await Promise.all([pitch.moveBall({ x: 24, y: 41.4 }, 1000, 'ease-out'), pitch.moveTo(gk, { x: 17, y: 38.6 }, 700)]);

@@ -900,6 +900,18 @@ h2 {
     justify-content: center;
     gap: 18px;
   }
+  /* With a fourth button, Home and the explain button share a row. */
+  .chapter .chapter-bottom.has-explain {
+    display: grid;
+    grid-template-columns: auto auto;
+    align-content: center;
+    justify-items: center;
+  }
+  .chapter-bottom.has-explain .ready-btn,
+  .chapter-bottom.has-explain .again,
+  .chapter-bottom.has-explain .home-btn:has(+ .explain-btn.is-hidden) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* The pitch drawing */
@@ -2892,18 +2904,6 @@ button.chip:active {
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.match-chip-balls {
-  display: flex;
-  gap: 1px;
-  flex: none;
-}
-.mini-ball .ball-pic {
-  width: 16px;
-  height: 16px;
-}
-.mini-ball.is-off {
-  opacity: 0.3;
-}
 
 /* The other team: its shirt and name (the cup screen). */
 .versus {
@@ -3151,7 +3151,7 @@ button.chip:active {
   stroke-linecap: round;
 }
 
-/* The cup run: Round 1, the semi-final, the final, then the cup. Green
+/* The cup run: each of the four rounds, then the cup. Green
    with a tick is won, blue is the round she is in, white is still to come.
    Not yellow: the ladder is not something to tap. */
 .cup-ladder {
@@ -3191,17 +3191,12 @@ button.chip:active {
   background: var(--panel);
   border: 3px solid #fff;
   box-shadow: 0 4px 0 var(--lip);
+  color: var(--navy);
+  font: 400 24px/1 var(--font-display);
 }
 .cup-step-dot .icon {
   width: 30px;
   height: 30px;
-}
-.cup-step-balls {
-  display: flex;
-}
-.cup-step-balls .mini-ball .ball-pic {
-  width: 12px;
-  height: 12px;
 }
 .cup-step-label {
   font: 400 12px/1.1 var(--font-display);
@@ -3209,7 +3204,6 @@ button.chip:active {
   text-transform: uppercase;
   color: var(--navy);
   text-align: center;
-  white-space: nowrap;
 }
 .cup-step.is-won .cup-step-dot {
   background: var(--green);
@@ -3218,12 +3212,10 @@ button.chip:active {
 }
 .cup-step.is-now .cup-step-dot {
   background: var(--blue);
+  color: #fff;
   box-shadow: 0 4px 0 var(--blue-lip);
   outline: 3px solid #fff;
   outline-offset: 2px;
-}
-.cup-step.is-now .mini-ball.is-off {
-  opacity: 0.45;
 }
 .cup-step.is-now .cup-step-label {
   background: var(--blue);
@@ -3296,7 +3288,7 @@ button.chip:active {
   opacity: 1;
 }
 
-/* The cup screen: the next round, who we play, and how hard. */
+/* The cup screen: the next round, and who we play. */
 .cup-screen {
   align-items: stretch;
 }
@@ -3308,8 +3300,11 @@ button.chip:active {
   letter-spacing: 1px;
   text-transform: uppercase;
 }
+.cup-ladder.is-big {
+  gap: 0;
+}
 .cup-ladder.is-big .cup-step {
-  width: 92px;
+  width: 78px;
 }
 .cup-ladder.is-big .cup-step-dot {
   width: 58px;
@@ -3317,15 +3312,15 @@ button.chip:active {
 }
 .cup-ladder.is-big .cup-step + .cup-step::before {
   top: 27px;
-  right: calc(50% + 30px);
-  width: 40px;
+  right: calc(50% + 32px);
+  width: 14px;
 }
 .cup-ladder.is-big .cup-step-trophy .trophy {
   width: 58px;
   height: 58px;
 }
 .cup-ladder.is-big .cup-step-label {
-  font-size: 14px;
+  font-size: 12px;
 }
 .cup-next {
   flex: 1;
@@ -3346,14 +3341,6 @@ button.chip:active {
   border-radius: 14px;
   rotate: -3deg;
   box-shadow: 0 5px 0 var(--blue-lip);
-}
-.cup-balls {
-  display: flex;
-  gap: 4px;
-}
-.cup-balls .mini-ball .ball-pic {
-  width: 42px;
-  height: 42px;
 }
 
 /* Cup winners! */
@@ -3500,17 +3487,17 @@ button.chip:active {
   .cup-screen .setup-top {
     grid-column: 1 / -1;
   }
+  /* The tick sits under the cup run, so it is never cut off. */
   .cup-screen .setup-bottom {
-    grid-column: 1 / -1;
+    grid-area: 3 / 1;
+  }
+  .cup-screen .cup-next {
+    grid-area: 2 / 2 / span 2;
   }
   .cup-screen .versus-shirt .shirt-icon {
     width: 72px;
     height: 72px;
   }
-}
-.cup-step-balls .mini-ball .ball-pic {
-  width: 13px;
-  height: 13px;
 }
 /* The scoreboard never makes the level wider than the screen: long team
    names are cut short instead. */
@@ -3735,6 +3722,17 @@ button.chip:active {
 .lead-more .icon {
   width: 36px;
   height: 36px;
+}
+.explain-btn {
+  position: relative;
+}
+.explain-btn .lead-more-dots {
+  position: absolute;
+  bottom: 7px;
+}
+.explain-btn .lead-more-dots i {
+  width: 6px;
+  height: 6px;
 }
 .lead-more-dots {
   display: flex;

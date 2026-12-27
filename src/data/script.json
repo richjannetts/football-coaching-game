@@ -94,7 +94,7 @@
     {
       "id": "menu.welcome",
       "text": "Hi {name}! It's {round|round one} of the cup. Tap the glowing number on the path to play.",
-      "cue": "The cup path, with the next moment to play glowing yellow. Further up are the semi-final, the final and the cup."
+      "cue": "The cup path, with the next moment to play glowing yellow. Further up are the quarter-final, the semi-final, the final and the cup."
     },
     {
       "id": "menu.moved",
@@ -122,6 +122,11 @@
       "cue": "The gold cup sits at the end of the cup run. The yellow New cup button glows."
     },
     {
+      "id": "menu.fourCup",
+      "text": "There's a new cup to win, with four matches! Tap the yellow button to play.",
+      "cue": "The yellow New cup button glows."
+    },
+    {
       "id": "menu.replay",
       "text": "Hi {name}! It's {round|the semi-final}. We're playing {them}. Tap the glowing number on the path to play.",
       "cue": "The cup path, with the next moment glowing. The other team's shirt and name are under the top buttons."
@@ -138,23 +143,28 @@
     },
     {
       "id": "cup.round1",
-      "text": "It's round one of the cup: kick-offs and goal kicks. Lots of help in this one.",
-      "cue": "Round 1 is marked, with one ball."
+      "text": "It's round one of the cup. Look out for centre kicks and goal kicks in this one!",
+      "cue": "The cup run, with Round 1 next."
+    },
+    {
+      "id": "cup.quarter",
+      "text": "It's the quarter-final. Look out for kick-ins in this one! Keep trying, and you'll get there.",
+      "cue": "The cup run, with the quarter-final next."
     },
     {
       "id": "cup.semi",
-      "text": "It's the semi-final: kick-ins and corners. A bit less help this time. Keep trying, and you'll get there.",
-      "cue": "The semi-final is marked, with two balls."
+      "text": "It's the semi-final. Look out for corners in this one! Keep trying, and you'll get there.",
+      "cue": "The cup run, with the semi-final next."
     },
     {
       "id": "cup.final",
-      "text": "It's the final! A bit of everything, and the hardest match. No dots this time: you choose exactly where everyone stands. Win it, and we win the cup!",
-      "cue": "The final is marked, with three balls. The gold cup is next to it."
+      "text": "It's the final! A bit of everything, and a penalty at the end. Win it, and we win the cup!",
+      "cue": "The cup run, with the final next and the gold cup beside it."
     },
     {
-      "id": "cup.difficultLose",
+      "id": "cup.finalLose",
       "text": "Watch out: in the final, a mistake can give the other team the ball. You can still win!",
-      "cue": "The three balls glow."
+      "cue": "The cup run stays on screen."
     },
     {
       "id": "cup.vs",
@@ -262,6 +272,11 @@
       "id": "place.how",
       "text": "Tap a player, then tap where she should stand.",
       "cue": "A finger taps a player, then a spot."
+    },
+    {
+      "id": "place.noDots",
+      "text": "No dots this time, because you know this one. Tap a player, then tap where you think she should stand.",
+      "cue": "The pitch has no dots."
     },
     {
       "id": "place.ready",
@@ -542,6 +557,11 @@
       "id": "c1.goal",
       "text": "Goal! We were ready, so we could pass and score.",
       "cue": "The ball hits the net. Our players jump."
+    },
+    {
+      "id": "c1.close",
+      "text": "So close! We were ready, so we made a great chance.",
+      "cue": "Their keeper has the ball. Our players give a happy jump."
     },
     {
       "id": "c1.end",
@@ -1077,6 +1097,11 @@
       "id": "c5.save",
       "text": "Their keeper saves it!",
       "cue": "Their keeper catches the ball."
+    },
+    {
+      "id": "c5.goal",
+      "text": "Goal! We passed, then we moved. {score|We're winning two-one}!",
+      "cue": "GOAL! banner, the net shakes, confetti."
     },
     {
       "id": "c5.break",

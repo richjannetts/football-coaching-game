@@ -5,18 +5,17 @@
 //
 // What is saved (store key 'replays'):
 //   { played: 2,                     replays started so far
-//     finished: { easy: 1, ... },    whole matches finished on each difficulty
 //     current: null or {
-//       match: 'm1', number: 2, difficulty: 'medium',
+//       match: 'm1', number: 2,
 //       opponent: { name, kit },     the team she is playing this time
 //       mirror: [5, 9],              levels played on the other side
 //       ending: 1,                   which full-time ending
 //       done: [1, 2],                levels finished in this replay
-//       goals: { us: 0, them: 0 }    extra goals on Difficult (see difficulty.json)
+//       goals: { us: 0, them: 0 }    extra goals after a mistake (see difficulty.json)
 //     } }
 // No imports, so it is easy to test.
 
-export const emptyReplays = () => ({ played: 0, finished: {}, current: null });
+export const emptyReplays = () => ({ played: 0, current: null });
 
 // Tidy whatever was saved, so an old or broken record never stops the game.
 export function readReplays(saved) {
@@ -24,8 +23,7 @@ export function readReplays(saved) {
   const cur = r.current && typeof r.current === 'object' ? r.current : null;
   return {
     played: Number.isInteger(r.played) && r.played > 0 ? r.played : 0,
-    finished: r.finished && typeof r.finished === 'object' ? { ...r.finished } : {},
-    current: cur && cur.opponent && cur.difficulty
+    current: cur && cur.opponent
       ? {
           ...cur,
           mirror: Array.isArray(cur.mirror) ? cur.mirror : [],
@@ -52,17 +50,8 @@ export function pickOpponent(opponents, ourKit, played, lastName = null) {
   return opponents[played % opponents.length];
 }
 
-// Can she choose this difficulty yet? Difficult opens once she has
-// finished a whole match on Medium (or on Difficult itself).
-export function isUnlocked(state, difficulty, levels) {
-  const need = levels[difficulty]?.unlockAfter;
-  if (!need) return true;
-  const order = Object.keys(levels);
-  return order.slice(order.indexOf(need)).some((d) => (state.finished[d] || 0) > 0);
-}
-
 // Start a replay. rand: a function giving 0 to 1, so tests can fix it.
-export function startReplay(state, { match, difficulty, opponents, ourKit, mirrorable = [], endings = 1, rand = Math.random }) {
+export function startReplay(state, { match, opponents, ourKit, mirrorable = [], endings = 1, rand = Math.random }) {
   const number = state.played + 1;
   const lastName = state.current?.opponent?.name || null;
   const opponent = pickOpponent(opponents, ourKit, state.played, lastName);
@@ -75,7 +64,6 @@ export function startReplay(state, { match, difficulty, opponents, ourKit, mirro
     current: {
       match,
       number,
-      difficulty,
       opponent: { name: opponent.name, kit: { ...opponent.kit } },
       mirror,
       // The first time through uses ending 0, so replays go 1, 2, 0, 1...
@@ -96,11 +84,10 @@ export function finishReplayLevel(state, level, matchLevels) {
   const done = firstTime ? [...cur.done, level] : cur.done;
   const matchDone = matchLevels.every((n) => done.includes(n));
   if (!matchDone) return { state: { ...state, current: { ...cur, done } }, firstTime, matchDone };
-  const finished = { ...state.finished, [cur.difficulty]: (state.finished[cur.difficulty] || 0) + 1 };
-  return { state: { ...state, finished, current: null, last: { ...cur, done } }, firstTime, matchDone };
+  return { state: { ...state, current: null, last: { ...cur, done } }, firstTime, matchDone };
 }
 
-// An extra goal on Difficult. side: 'us' or 'them'.
+// An extra goal after a mistake. side: 'us' or 'them'.
 export function addGoal(state, side) {
   const cur = state.current;
   if (!cur) return state;

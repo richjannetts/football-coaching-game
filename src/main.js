@@ -28,6 +28,7 @@ import replayData from './data/replays.json';
 import { readReplays, startReplay, finishReplayLevel, addGoal, pathProgress } from './lib/replays.js';
 import { buildClock, orderOf, levelAfter, minuteOf } from './lib/clock.js';
 import { readCup, winRound, ladder, scoreBefore, roundLevels, goalLevelsFor } from './lib/cup.js';
+import { LAST_STEP, readHelp, restartOf, stepFor, recordHelp } from './lib/help.js';
 import { burst, burstFrom } from './lib/confetti.js';
 import { hasLeadIn, leadInPages, leadInPicture } from './lib/leadin.js';
 
@@ -287,8 +288,8 @@ function goAlbum() {
 }
 
 // ---- The cup and the match clock ----
-// The matches make a cup: Round 1, the semi-final and the final, each a bit
-// harder than the one before (Rich's choice, 27th November 2026). Round 1
+// The matches make a cup of four: Round 1, the quarter-final, the semi-final
+// and the final, each with something new (Rich, 27th December 2026). Round 1
 // of her first cup is her first time through the match, saved in
 // progress. Every other round is played like a replay (src/lib/replays.js),
 // so her own progress, stickers and team never change.
@@ -303,27 +304,33 @@ const CUP = levels.cup;
 const ROUNDS = CUP.rounds;
 // Round 1 of her first cup is saved in progress: is it finished?
 const firstRoundDone = () => roundLevels(ROUNDS[0]).every((n) => progress[`ch${n}`]);
-const levelCfg = (d) => difficulty.levels[d] || difficulty.levels.easy;
-let cup = readCup(store.load('cup'), ROUNDS, firstRoundDone());
+// Before the four matches, Round 1 was levels 1 to 4.
+const playedBefore = [1, 2, 3, 4].every((n) => progress[`ch${n}`]);
+const savedCup = store.load('cup');
+let cup = readCup(savedCup, ROUNDS, playedBefore);
 const saveCup = (next) => {
   cup = next;
   store.save('cup', cup);
 };
 
-// A round saved before the rounds got shorter (27th November 2026) may
-// already have every one of its new moments done. Count it as won, so she
-// is never stuck on a finished clock.
-{
-  const cur = replays.current;
-  const r = cur && ROUNDS[Number.isInteger(cur.round) ? cur.round : cup.round];
-  if (r && roundLevels(r).every((n) => cur.done.includes(n))) {
-    saveReplays({ ...replays, current: null });
-    saveCup(winRound(cup, ROUNDS).cup);
-  }
+// A player from before the four matches starts the new cup at Round 1. A
+// match she was part way through no longer fits, so it is put away. Her
+// stickers, levels and cups won all stay.
+if (cup.moved && savedCup?.v !== cup.v) {
+  if (replays.current) saveReplays({ ...replays, current: null });
+  saveCup(cup);
 }
 
+// How much help she gets at each restart (see src/lib/help.js).
+let help = readHelp(store.load('help'), progress, CUP.sameRestart);
+store.save('help', help);
+const helpId = (n) => restartOf(n, CUP.sameRestart);
+// Her first run counts as match 0. Every other match has its own number.
+const matchNo = () => replays.current?.number ?? 0;
+const helpStep = (n) => stepFor(help, helpId(n), matchNo());
+
 // Her very first time through the match: Round 1 of her first cup.
-const firstRun = () => !replays.current && cup.won === 0 && cup.round === 0 && !firstRoundDone();
+const firstRun = () => !replays.current && !cup.moved && cup.won === 0 && cup.round === 0 && !firstRoundDone();
 // Is a round going now, or is she between rounds?
 const playing = () => !!replays.current || firstRun();
 // The round being played, or next to play.
@@ -354,7 +361,7 @@ function goMenu(speak) {
   const clock = buildClock(round.halves, clockProgress(), round.minutes);
   // Between rounds every moment waits for the next round to start.
   if (!live) clock.markers.forEach((m) => (m.state = 'locked'));
-  const newCup = !live && cup.round === 0 && cup.won > 0;
+  const newCup = !live && cup.round === 0;
   show(
     menuScreen({
       profile,
@@ -365,7 +372,7 @@ function goMenu(speak) {
       round,
       cup: ladder(ROUNDS, { round: round.index }),
       cupsWon: cup.won,
-      opponent: cur ? { name: cur.opponent.name, kit: teams.previewKit(cur.opponent.kit), balls: levelCfg(cur.difficulty).balls, label: levelCfg(cur.difficulty).label } : null,
+      opponent: cur ? { name: cur.opponent.name, kit: teams.previewKit(cur.opponent.kit) } : null,
       movedFrom: live ? movedFrom : null,
       nextButton: live ? null : { kind: newCup ? 'cup' : 'round', onTap: () => goCup(false) },
       onAlbum: goAlbum,
@@ -387,21 +394,20 @@ function goMenu(speak) {
   if (!speak) return;
   // The first time she has a sticker, the voice shows her the book too.
   const book = albumNow().count > 0 && !hasPointed('album') ? ['menu.album'] : [];
-  if (!live) narrator.say([newCup ? 'menu.newCup' : 'menu.nextRound', ...book]);
+  if (!live) narrator.say([newCup ? (cup.won ? 'menu.newCup' : 'menu.fourCup') : 'menu.nextRound', ...book]);
   else if (movedFrom != null) narrator.say(['menu.moved', ...book]);
   else narrator.say([cur ? 'menu.replay' : 'menu.welcome', ...book]);
 }
 
-// The next round of the cup: who we play, and how hard it will be.
+// The next round of the cup: who we play, and what is new.
 // justWon: she has only now won the round before.
 function goCup(justWon) {
   const round = { ...ROUNDS[cup.round], index: cup.round };
   const ourKit = teams.myTeam(profile).ourKit;
-  const plan = startReplay(replays, { match: MATCH.id, difficulty: round.difficulty, opponents: replayData.opponents, ourKit, mirrorable: replayData.mirrorable, endings: replayData.endings });
+  const plan = startReplay(replays, { match: MATCH.id, opponents: replayData.opponents, ourKit, mirrorable: replayData.mirrorable, endings: replayData.endings });
   plan.current.round = round.index;
   const opponent = plan.current.opponent;
-  const cfg = levelCfg(round.difficulty);
-  const warn = cfg.consequences && !store.load('consequencesOff') ? ['cup.difficultLose'] : [];
+  const warn = round.consequences && !store.load('consequencesOff') ? ['cup.finalLose'] : [];
   const lines = [...(justWon ? ['sfx.cheer', 'cup.through'] : []), `cup.${round.id}`, ...warn, 'cup.vs', 'cup.go'];
   const el = cupScreen({
     cup: ladder(ROUNDS, cup),
@@ -457,7 +463,7 @@ function goGrownUps() {
       consequences: !store.load('consequencesOff'),
       onToggleConsequences: (on) => store.save('consequencesOff', !on),
       replay: replays.current
-        ? { name: replays.current.opponent.name, round: roundNow().label, label: levelCfg(replays.current.difficulty).label, done: replays.current.done.filter((n) => roundLevels(roundNow()).includes(n)).length, total: roundLevels(roundNow()).length }
+        ? { name: replays.current.opponent.name, round: roundNow().label, done: replays.current.done.filter((n) => roundLevels(roundNow()).includes(n)).length, total: roundLevels(roundNow()).length }
         : null,
       onStopReplay: () => {
         saveReplays({ ...replays, current: null });
@@ -475,9 +481,8 @@ function goGrownUps() {
   );
 }
 
-// How a level is played. Round 1 of her first cup is Easy. Every other
-// round brings its own difficulty, side of the pitch, extra goals and
-// ending. Each round has its own order, so the score as a level starts,
+// How a level is played. The help follows the restart, not the match.
+// Every round after her first brings its own side of the pitch and ending. Each round has its own order, so the score as a level starts,
 // the minute on the clock and the level after it all come from the round.
 function modeFor(n) {
   const cur = replays.current;
@@ -485,8 +490,14 @@ function modeFor(n) {
   const order = orderOf(round.halves);
   const goals = round.goals || {};
   const [firstHalf] = round.halves;
+  const step = helpStep(n);
   const story = {
     level: n,
+    difficulty: difficulty.order[step],
+    // Her first time with no dots at this restart, so the voice says so.
+    dotsGone: !difficulty.levels[difficulty.order[step]].dots && help[helpId(n)]?.step !== step,
+    // She has played this level before, so the explaining is shorter.
+    repeat: !!progress[`ch${n}`],
     next: levelAfter(order, n),
     before: scoreBefore(goals, order, n),
     minute: minuteOf(round.halves, n, round.minutes),
@@ -495,13 +506,12 @@ function modeFor(n) {
     fullTimeAfter: order.at(-1) === n,
     goalLevels: goalLevelsFor(round, difficulty.consequences.goalLevels, CUP.comeback),
   };
-  if (!cur) return { ...story, difficulty: 'easy' };
+  if (!cur) return story;
   return {
     ...story,
-    difficulty: cur.difficulty,
     mirror: cur.mirror.includes(n),
     goals: { ...cur.goals },
-    consequences: !store.load('consequencesOff'),
+    consequences: !!round.consequences && !store.load('consequencesOff'),
     ending: cur.ending,
     onGoal: (side) => saveReplays(addGoal(replays, side)),
   };
@@ -509,13 +519,17 @@ function modeFor(n) {
 
 // Before each level, a few picture pages: what the restart is, what the
 // rule says and how we play it in our team (Rich asked, 8th December 2026).
-// The first time she plays a level she hears it all. After that she sees
-// only the rule page, with a white button to hear it all again. Every
-// page turn is a tap, so the level's first line can start inside it.
+// The first time she meets a restart she hears it all. After that she sees
+// only the rule page, with a white button to hear it all again. Once she is
+// on the least help she goes straight to the pitch, where the same white
+// button waits. Every page turn is a tap, so the level's first line can
+// start inside it.
 function goLevel(n, { full = null } = {}) {
   if (!hasLeadIn(n)) return goChapter(n);
   const seen = store.load('leadIns', {});
-  const all = full ?? !seen[n];
+  const step = helpStep(n);
+  if (full == null && step >= LAST_STEP) return goChapter(n);
+  const all = full ?? (step === 0 && !seen[helpId(n)]);
   const team = teams.myTeam(profile);
   const mates = team.squad.filter((p) => !p.you && !p.keeper);
   const pages = leadInPages(n, { full: all }).map((p) => ({ line: p.line, draw: () => leadInPicture(p.pic, { profile, mates }) }));
@@ -528,7 +542,7 @@ function goLevel(n, { full = null } = {}) {
     onBack: () => goMenu(false),
     more: all ? null : { line: 'lead.again', onTap: () => goLevel(n, { full: true }) },
     onDone: () => {
-      if (all) store.save('leadIns', { ...store.load('leadIns', {}), [n]: true });
+      if (all) store.save('leadIns', { ...store.load('leadIns', {}), [helpId(n)]: true });
       goChapter(n);
     },
   });
@@ -541,7 +555,7 @@ function goChapter(n) {
   teams.setMatch(cur ? cur.opponent : null);
   if (cur) narrator.setVars({ them: cur.opponent.name });
   liveStage?.leave();
-  const stage = createStage({ profile, onHome: () => goMenu(true), showWords: !!store.load('showWords'), spots: chapters[n].spots || [], mode: modeFor(n) });
+  const stage = createStage({ profile, onHome: () => goMenu(true), showWords: !!store.load('showWords'), spots: chapters[n].spots || [], mode: modeFor(n), onExplain: helpStep(n) >= LAST_STEP && hasLeadIn(n) ? () => goLevel(n, { full: true }) : null });
   liveStage = stage;
   show(stage.el);
   stage.el.dataset.chapter = n;
@@ -578,6 +592,8 @@ async function finishChapter(n, stage) {
   const round = roundNow();
   const order = orderOf(round.halves);
   const wasFirstRun = firstRun();
+  help = recordHelp(help, helpId(n), matchNo(), stage.usedGlow);
+  store.save('help', help);
   // In a replay, "first time" means the first time in this round: that is
   // when the clock moves on.
   let movesUp = firstTime;
@@ -614,7 +630,8 @@ async function finishChapter(n, stage) {
     prize: progress[`bonus${n}`] ? null : after.next,
     prizePage: progress[`bonus${n}`] || !after.next ? null : pageOf(after, after.next),
     shiny,
-    question: quizFor(quiz, n),
+    // Once she has won its sticker, the question has done its job.
+    question: progress[`bonus${n}`] ? null : quizFor(quiz, n),
     firstTime,
     onBonus: () => {
       progress = { ...progress, [`bonus${n}`]: true };

@@ -5,8 +5,7 @@ import { readJson } from './helpers.js';
 
 const cup = readJson('src/data/levels.json').cup;
 const round1 = cup.rounds[0].halves;
-const semi = cup.rounds[1].halves;
-const finalRound = cup.rounds[2];
+const semi = cup.rounds[2].halves;
 
 test('clock: a 40-minute match, kick-off at 0 and the last moment in the last minute', () => {
   const m = momentsFor(round1);
@@ -52,7 +51,7 @@ test('clock: the next moment follows the round order', () => {
   assert.equal(levelAfter(order, order.at(-1)), null);
   assert.equal(minuteOf(semi, order[0]), 0);
   // A moment can be placed by hand.
-  assert.equal(minuteOf(finalRound.halves, 9, finalRound.minutes), 32);
+  assert.equal(minuteOf(semi, order[4], { [order[4]]: 32 }), 32);
 });
 
 test('clock: with every moment finished the hand points at full time', () => {

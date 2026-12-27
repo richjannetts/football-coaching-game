@@ -22,7 +22,7 @@ export async function chapter5(stage) {
   stage.startScore();
 
   stage.setBusy(true);
-  await stage.play(['c5.intro1', 'c5.intro2', 'c5.intro3'], {
+  await stage.play(stage.mode.repeat ? ['c5.intro1'] : ['c5.intro1', 'c5.intro2', 'c5.intro3'], {
     'c5.intro1': () => pitch.moveBall(BALL, 900, 'ease-out'),
     'c5.intro2': async () => {
       stage.jump([pitch.ball]);
@@ -34,6 +34,7 @@ export async function chapter5(stage) {
       pitch.setRing(true, false);
     },
   });
+  pitch.setRing(true);
   stage.setBusy(false);
 
   const solved = await runLineup(stage, {
@@ -106,7 +107,10 @@ export async function chapter5(stage) {
   async function playOut(first) {
     const other = first === close ? inside : close;
     stage.callNames({ runner: other.el, defender: back.el });
-    await stage.play(['c5.move1', 'c5.shot', 'sfx.kick', 'c5.save', 'c5.break', 'c5.tackle', ...stage.linked(6, 'c5.theirKick')], {
+    // In a round where this moment scores (the quarter-final), it goes in.
+    const scores = stage.mode.goal === 'us';
+    const ending = scores ? ['sfx.goal', 'c5.goal'] : ['c5.save', 'c5.break', 'c5.tackle', ...stage.linked(6, 'c5.theirKick')];
+    await stage.play(['c5.move1', 'c5.shot', 'sfx.kick', ...ending], {
       'c5.move1': async () => {
         await Promise.all([pitch.moveTo(taker.el, { x: 5, y: 26 }, 900), pitch.moveTo(other.el, { x: 14, y: 29 }, 900)]);
         await pitch.moveBall({ x: 14.4, y: 29.6 }, 700);
@@ -118,7 +122,21 @@ export async function chapter5(stage) {
         ]);
       },
       'c5.shot': () => wait(motion(300)),
-      'sfx.kick': () => Promise.all([pitch.moveBall({ x: 16.4, y: 38.2 }, 600, 'ease-in'), pitch.moveTo(gk, { x: 16.4, y: 38.8 }, 500)]),
+      'sfx.kick': () =>
+        scores
+          ? Promise.all([pitch.moveBall({ x: 13.4, y: 40.9 }, 600, 'ease-in'), pitch.moveTo(gk, { x: 16.4, y: 38.8 }, 500)])
+          : Promise.all([pitch.moveBall({ x: 16.4, y: 38.2 }, 600, 'ease-in'), pitch.moveTo(gk, { x: 16.4, y: 38.8 }, 500)]),
+      'sfx.goal': () => {
+        stage.storyGoal('us');
+        stage.goalBanner(true);
+        stage.netShake();
+        stage.confetti(null, 70);
+        stage.jump(stage.players.map((p) => p.el));
+      },
+      'c5.goal': async () => {
+        await wait(hold(2000));
+        stage.goalBanner(false);
+      },
       'c5.save': () => stage.jump([gk]),
       // Their keeper kicks it long and their player races down our right.
       'c5.break': async () => {

@@ -28,7 +28,7 @@ export async function chapter3(stage) {
 
   // Intro explainer. Touch is off while it plays.
   stage.setBusy(true);
-  await stage.play(['c3.intro1', 'c3.intro2'], {
+  await stage.play(stage.mode.repeat ? ['c3.intro2'] : ['c3.intro1', 'c3.intro2'], {
     'c3.intro1': async () => {
       pitch.svg.classList.add('flash-goal-line');
       await wait(hold(1800));

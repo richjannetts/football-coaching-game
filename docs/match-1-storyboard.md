@@ -17,16 +17,15 @@ Agreed with Rich on 27th November 2026. The visual version is a published page f
 | 10 | Our penalty in the last minute (spot 7 yards out, from FA guidance for officials). She picks a corner and scores | 2-1 | Built |
 | - | Full time: handshakes and Coach praises the effort, told at the end of level 10. Match shiny | 2-1 | Built |
 
-Replays and difficulty levels were added on 27th November 2026: see "Replays and difficulty" in CLAUDE.md. They score before half-time in every mode. On Difficult, if a mistake gives them an extra goal, our corner at level 8 goes in off the post, so the match ends 3-2 to us.
+## The cup (27th December 2026)
 
-## The cup (27th November 2026)
+The levels are played as a cup of four matches. Every match starts with our centre kick, brings back restarts she knows and adds one new kind. Help fades for each restart as she meets it in new matches. See "The cup, repeats and help" in CLAUDE.md. The rounds are kept in `src/data/levels.json`:
 
-The match is played as a cup run of three short matches, each with its own skills, after Rich's daughter found ten levels in one match too many. The rounds are kept in `src/data/levels.json`:
-
-| Round | Skills | First half | Second half | Score |
+| Match | New | First half | Second half | Score |
 | --- | --- | --- | --- | --- |
-| Round 1 (Easy) | Kick-offs and goal kicks | 1, 2 | 3, 4 | 1-0 |
-| Semi-final (Medium) | Kick-ins and corners | 5, 6 | 8, 9 | 2-1 (our corner, then a goal on the break at 9) |
-| Final (Difficult) | A mix, ending with the penalty | 1, 6 | 7, 9 (32'), 10 | 2-1 |
+| Round 1 | Centre kicks and goal kicks | 1, 2, 3 | 7, 4 | 1-0 |
+| Quarter-final | Kick-ins | 1, 3, 6 | 7, 4, 5 (we score) | 2-1 |
+| Semi-final | Corners | 1 (saved), 4, 5 | 7, 8 (we score), 9 (we score on the break) | 2-0 |
+| Final | The penalty | 1, 3, 6 | 7, 8, 9, 10 | 2-1 |
 
-Fixed in every round that has them: 2 straight after 1, their goal (6) just before half-time, the second-half kick-off (7), and the trip at their corner (9) leading to the last-minute penalty (10). The tests check this for every round. On the match clock, the first half's moments run from kick-off to 16 minutes and the second half's from 20 minutes to the last minute.
+In the final, if a mistake gives them an extra goal, our corner at level 8 goes in off the post, so it ends 3-2 to us. The tests check every match's story.

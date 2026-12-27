@@ -17,7 +17,7 @@ export async function chapter4(stage) {
   stage.startScore();
 
   stage.setBusy(true);
-  await stage.play(['c4.intro1', 'c4.intro2', 'c4.intro3'], {
+  await stage.play(stage.mode.repeat ? ['c4.intro1'] : ['c4.intro1', 'c4.intro2', 'c4.intro3'], {
     'c4.intro1': async () => {
       gk.classList.add('is-glow');
       await wait(hold(2200));
@@ -29,6 +29,7 @@ export async function chapter4(stage) {
     },
     'c4.intro3': () => stage.jump(stage.players.map((p) => p.el)),
   });
+  pitch.setRetreat(true);
   stage.setBusy(false);
 
   // The puzzle. The glowing halfway line stays on as a helper.
