@@ -139,7 +139,7 @@ Keep content out of the code so it can be swapped later.
 - `src/data/leadins.json`: the lead-in pages before each level: each page's spoken line and its picture, and which page is the short one.
 - `src/data/script.json`: every spoken line as `{ id, text, cue }`.
 - `src/data/quiz.json`: the bonus question for each level: words on screen, the three pictures, which one is right, and the script lines it speaks.
-- `public/voices/<pack>/`: made by `npm run voices`, never by hand. `clips.json` lists each clip by its words, with every recorded name in one `names.mp3`. `public/voices/packs.json` names the active pack.
+- `public/voices/<pack>/`: made by `npm run voices`, never by hand. `clips.json` lists each clip by its words, with every recorded name in one `names.mp3`. Each name has three takes (`call`, `start`, `end`), cut out of a whole sentence so it joins on with no gap (Rich found the pauses around names forced, 27th December 2026). `public/voices/packs.json` names the active pack.
 - `src/data/voice-names.json`: the girls' names the voice can say, from the ONS public list. Others show on screen and are spoken as "a friend". Only ever add whole batches from the public list, never one name, so no name points to a real child (Rich, 28th November 2026).
 - Speech fallback order: recorded file, then device speech in en-GB, then caption and visual cue, which are always shown.
 - Avatar parts are layered SVG with fixed layer names and colours set by CSS variables.

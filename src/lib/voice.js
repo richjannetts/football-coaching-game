@@ -15,6 +15,8 @@ const PHRASE_SLOTS = ['score', 'final'];
 // Slots she can change to anything. Only the game's own values are recorded.
 const FREE_SLOTS = { team: 'our team', them: 'the other team', colours: null };
 
+export const NAME_TAKES = ['call', 'start', 'end'];
+
 const SLOT = /(,?\s*)\{(\w+)(?:\|([^}]*))?\}/g;
 
 // The words of a clip, tidied: no stray punctuation or spaces at the start.
@@ -25,8 +27,10 @@ export const nameKey = (name) => String(name || '').trim().toLowerCase();
 // line: { text, plain? } from script.json.
 // vars: the values for its slots.
 // known: { names: Set of nameKey, team: Set, them: Set, colours: Set }: what has been recorded.
-// Returns clips in order: { words } or { name, take }. A name has two takes:
-// 'start' runs on into the next word, 'end' comes before a pause.
+// Returns clips in order: { words } or { name, take }. A name sounds different
+// in different places, so it has three takes: 'call' is said to her ("Well
+// done, Olivia!"), 'start' runs on into the next word ("Olivia takes..."), and
+// 'end' comes before a pause ("A pass to Olivia.").
 export function voiceParts(line, vars, known) {
   const value = (key) => String(vars[key] || '').trim();
   const unknown = Object.keys(FREE_SLOTS).some((key) => line.text.includes(`{${key}`) && value(key) && !known[key].has(value(key)));
@@ -55,7 +59,7 @@ export function voiceParts(line, vars, known) {
         words += before;
         flush();
         const pause = at >= text.length || /[.,!?]/.test(text[at]);
-        parts.push({ name: nameKey(v), take: pause ? 'end' : 'start' });
+        parts.push({ name: nameKey(v), take: key === 'name' ? 'call' : pause ? 'end' : 'start' });
       } else if (key !== 'name') {
         words += before + fallback;
       } // her own name is simply left out, with the comma before it

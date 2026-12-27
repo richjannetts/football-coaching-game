@@ -18,8 +18,15 @@ function frameAt(b, i) {
   return { size, seconds: samples / rate };
 }
 
-// Returns { bytes, seconds } with only the sound frames kept.
-export function soundOnly(input) {
+// Every MP3 starts with a short silence that the format itself adds. A clip
+// made to join on with no gap has that first frame dropped, and stops at the
+// frame where its sound stops. These are the numbers of sound samples.
+export const FRAME = 1152;
+export const LEAD_IN = 1105;
+
+// Returns { bytes, seconds } with only the sound frames kept. frames: [from,
+// to] keeps only those frames.
+export function soundOnly(input, keep = null) {
   const b = Buffer.from(input);
   let i = 0;
   if (b.toString('latin1', 0, 3) === 'ID3') {
@@ -43,5 +50,9 @@ export function soundOnly(input) {
     i += f.size;
   }
   if (!frames.length) throw new Error('That is not an MP3 file.');
+  if (keep) {
+    const kept = frames.slice(...keep);
+    return { bytes: Buffer.concat(kept), seconds: (seconds / frames.length) * kept.length };
+  }
   return { bytes: Buffer.concat(frames), seconds };
 }
