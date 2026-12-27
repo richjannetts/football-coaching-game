@@ -61,7 +61,10 @@ export function runLineup(stage, { kind, shapeKey, promptIds, ball, area, coachI
       if (hintsOn) pitch.showHints(checkFit(placement.positions()).emptySpots);
     };
     start();
-    stage.play(promptIds, opening).catch(() => {});
+    // She knows how to place players by now, so a repeat leaves that out.
+    // The first time a restart has no dots, the voice says so.
+    const prompts = promptIds.flatMap((id) => (id === 'place.how' ? (mode.dotsGone ? ['place.noDots'] : mode.repeat ? [] : [id]) : [id]));
+    stage.play(prompts, opening).catch(() => {});
 
     stage.onReady = () => {
       const now = performance.now();
@@ -134,6 +137,7 @@ export function runLineup(stage, { kind, shapeKey, promptIds, ball, area, coachI
       const lines = ['sfx.whistle', problem.line];
       if (help.show || hintsOn) {
         hintsOn = true;
+        stage.usedGlow = true;
         pitch.showHints(fit.emptySpots);
         if (help.showNow) lines.push('hint.show');
       }

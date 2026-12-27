@@ -1,6 +1,6 @@
 // Chapter 1: our centre kick.
 // Line up in our shape, choose the first pass, then watch a passing move
-// that ends in our goal. The message is "we were ready", not "stand here and score".
+// that ends in our goal, or a save, whichever this round's story says. The message is "we were ready", not "stand here and score".
 
 import { team } from './content.js';
 import { runLineup } from './lineup.js';
@@ -16,7 +16,7 @@ export async function chapter1(stage) {
 
   // Intro explainer. Touch is off while it plays.
   stage.setBusy(true);
-  await stage.play(['c1.intro1', 'c1.intro2', 'c1.intro3', 'ring.helper'], {
+  await stage.play(stage.mode.repeat ? ['c1.intro3'] : ['c1.intro1', 'c1.intro2', 'c1.intro3', 'ring.helper'], {
     'c1.intro1': () => stage.jump(stage.players.map((p) => p.el)),
     'c1.intro2': async () => {
       pitch.showArrow({ x: 15, y: 6 }, { x: 15, y: 34 });
@@ -138,7 +138,11 @@ export async function chapter1(stage) {
     stage.callNames({ runner: friend.el, mate: other.el });
     // The shot, a kick sound, then the goal fanfare and confetti before the
     // voice says "Goal!", so the celebration never talks over the words.
-    await stage.play(['c1.move1', 'c1.move2', 'sfx.kick', 'sfx.goal', 'c1.goal'], {
+    // In a round where this moment does not score (the semi-final), their
+    // keeper saves it.
+    const scores = stage.mode.goal === 'us';
+    const ending = scores ? ['sfx.kick', 'sfx.goal', 'c1.goal'] : ['c5.shot', 'sfx.kick', 'c5.save', 'c1.close'];
+    await stage.play(['c1.move1', 'c1.move2', ...ending], {
       'c1.move1': () =>
         Promise.all([
           pitch.moveTo(friend.el, { x: flip(9), y: 28.5 }, 1800),
@@ -151,7 +155,12 @@ export async function chapter1(stage) {
         ]),
       'c1.move2': () =>
         Promise.all([pitch.moveBall({ x: flip(19), y: 33.2 }, 700), pitch.moveTo(gk, { x: flip(16.5), y: 38.6 }, 800)]),
-      'sfx.kick': () => pitch.moveBall({ x: flip(13.6), y: 40.9 }, 500, 'ease-in'),
+      'sfx.kick': () =>
+        scores
+          ? pitch.moveBall({ x: flip(13.6), y: 40.9 }, 500, 'ease-in')
+          : Promise.all([pitch.moveBall({ x: flip(16.2), y: 38 }, 500, 'ease-in'), pitch.moveTo(gk, { x: flip(16.2), y: 38.7 }, 400)]),
+      'c5.save': () => stage.jump([gk]),
+      'c1.close': () => stage.jump(stage.players.map((p) => p.el)),
       'sfx.goal': () => {
         stage.storyGoal('us');
         stage.goalBanner(true);

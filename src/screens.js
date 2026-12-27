@@ -492,8 +492,8 @@ export function teamScreen({ team, kits, mode = 'both', onBack, onNext, onPlayer
 
 // ---------- Menu: the cup path ----------
 // One winding trail up the screen through the whole cup (Rich's choice,
-// 27th November 2026): Round 1's moments, the semi-final's, the final's,
-// and the cup at the top. A flag starts each round. Finished moments are
+// 27th November 2026): each round's moments in turn, and the cup at the
+// top. A flag starts each round. Finished moments are
 // green, the one to play next is yellow and glows, the rest are white and
 // locked. Her player stands beside the moment to play next, and hops on
 // when she passes one. The trail scrolls under the top buttons.
@@ -601,14 +601,13 @@ export function menuScreen({ profile, team, album, updateReady, clock, round, cu
     againButton()
   );
 
-  // Who we are playing, and how hard (one to three balls).
+  // Who we are playing.
   const versus = opponent
     ? h(
         'div',
-        { class: 'match-chip', 'aria-label': `Playing ${opponent.name}, ${opponent.label}` },
+        { class: 'match-chip', 'aria-label': `Playing ${opponent.name}` },
         shirtIcon(opponent.kit.pattern, opponent.kit.shirt, opponent.kit.stripe),
-        h('span', { class: 'match-chip-name' }, `v ${opponent.name}`),
-        h('span', { class: 'match-chip-balls' }, ballRow(opponent.balls, 3))
+        h('span', { class: 'match-chip-name' }, `v ${opponent.name}`)
       )
     : null;
 
@@ -636,27 +635,22 @@ function hop(el) {
   el.animate([{ translate: '0 0' }, { translate: '0 -14px' }, { translate: '0 0' }], { duration: motion(380), easing: 'ease-out' });
 }
 
-// The cup run: Round 1, then the semi-final, then the final, then the cup.
+// The cup run: each round in turn, then the cup.
 // Won rounds are green with a tick, the round she is in is blue, and the
 // rounds to come are white. The cup is gold once won.
 function cupLadder(rounds, cupsWon = 0, current = null, big = false) {
-  const steps = rounds.map((r) =>
+  const steps = rounds.map((r, i) =>
     h(
       'li',
       { class: `cup-step is-${r.state}${current && r.id === current.id ? ' is-current' : ''}` },
-      h('span', { class: 'cup-step-dot' }, r.state === 'won' ? tickIcon() : h('span', { class: 'cup-step-balls' }, ballRow(levelBalls(r), 3))),
+      h('span', { class: 'cup-step-dot' }, r.state === 'won' ? tickIcon() : String(i + 1)),
       h('span', { class: 'cup-step-label' }, r.label)
     )
   );
   const cup = h('li', { class: `cup-step cup-step-trophy${cupsWon ? ' is-won' : ''}` }, h('span', { class: 'cup-step-dot' }, trophyIcon(cupsWon > 0)), cupsWon > 1 ? h('span', { class: 'cup-count' }, `×${cupsWon}`) : null);
   return h('ol', { class: `cup-ladder${big ? ' is-big' : ''}`, 'aria-label': `The cup: ${rounds.map((r) => `${r.label} ${r.state === 'won' ? 'won' : r.state === 'now' ? 'now' : 'to come'}`).join(', ')}` }, steps, cup);
 }
-const levelBalls = (r) => ({ easy: 1, medium: 2, difficult: 3 })[r.difficulty] || 1;
 
-// A row of little footballs: how hard a match is. Empty ones are faded.
-function ballRow(n, of) {
-  return Array.from({ length: of }, (_, i) => h('span', { class: `mini-ball${i < n ? '' : ' is-off'}` }, footballIcon(14)));
-}
 function footballIcon(size = 30) {
   return s('svg', { viewBox: `${-size / 2 - 1} ${-size / 2 - 1} ${size + 2} ${size + 2}`, class: 'ball-pic', 'aria-hidden': 'true' }, footballSvg(size / 2));
 }
@@ -669,9 +663,8 @@ function newMatchButton({ kind, onTap }) {
 
 // ---------- The cup: the next round ----------
 // Between matches she sees the cup run: the rounds she has won, the round
-// that is next, and the team she will play. Each round is a bit harder
-// (one, two or three balls), and the voice says so (Rich asked, 27th
-// November 2026). One yellow tick starts the round.
+// that is next, and the team she will play. The voice says what to
+// look out for in it (Rich asked, 27th November 2026). One yellow tick starts the round.
 // lines: what the voice says, chosen in main.js.
 export function cupScreen({ cup, cupsWon, round, opponent, kit, lines, onPlay, onBack }) {
   const playBtn = h('button', { class: 'ready-btn is-glow', type: 'button', 'aria-label': `Play the ${round.label}`, onclick: onPlay }, tickIcon());
@@ -685,8 +678,7 @@ export function cupScreen({ cup, cupsWon, round, opponent, kit, lines, onPlay, o
       'div',
       { class: 'cup-next' },
       h('p', { class: 'cup-round' }, round.label),
-      h('div', { class: 'versus' }, h('span', { class: 'versus-v' }, 'v'), h('div', { class: 'versus-shirt' }, shirtIcon(kit.pattern, kit.shirt, kit.stripe)), h('h2', { class: 'versus-name' }, opponent.name)),
-      h('div', { class: 'cup-balls', 'aria-label': `${levelBalls(round)} of 3 balls: how hard` }, Array.from({ length: 3 }, (_, i) => h('span', { class: `mini-ball${i < levelBalls(round) ? '' : ' is-off'}` }, footballIcon(40))))
+      h('div', { class: 'versus' }, h('span', { class: 'versus-v' }, 'v'), h('div', { class: 'versus-shirt' }, shirtIcon(kit.pattern, kit.shirt, kit.stripe)), h('h2', { class: 'versus-name' }, opponent.name))
     ),
     h('div', { class: 'setup-bottom' }, playBtn)
   );
@@ -851,18 +843,18 @@ export function grownUpsScreen({ version, onBack, onDelete, onEditPlayer, showWo
       h('input', { type: 'checkbox', checked: sounds, onchange: (e) => onToggleSounds?.(e.target.checked) }),
       h('span', {}, 'Little sounds for taps, cheers and stickers, and a tiny buzz on Android phones. The referee’s whistle and the voice always stay on.')
     ),
-    h('h2', {}, 'Difficult matches'),
+    h('h2', {}, 'The final'),
     h(
       'label',
       { class: 'toggle' },
       h('input', { type: 'checkbox', checked: consequences, onchange: (e) => onToggleConsequences?.(e.target.checked) }),
-      h('span', {}, 'On Difficult only (the final), a first mistake at a line-up can let the other team win the ball or have a shot. It is told kindly, and she can still win. Switch off to keep Difficult without it. Easy and Medium never do this.')
+      h('span', {}, 'In the final, at a restart she already knows well, a first mistake at a line-up can let the other team win the ball or have a shot. It is told kindly, and she can still win. Switch off to play the final without it. The other matches never do this.')
     ),
     replay
       ? h(
           'div',
           { class: 'replay-box' },
-          h('p', {}, `In the cup: ${replay.round} against ${replay.name}, on ${replay.label}, ${replay.done} of ${replay.total} levels done.`),
+          h('p', {}, `In the cup: ${replay.round} against ${replay.name}, ${replay.done} of ${replay.total} levels done.`),
           h('button', { class: 'big-btn secondary', type: 'button', onclick: onStopReplay }, 'Stop this match'),
           h('p', { class: 'small' }, 'Her stickers and finished levels stay. She can start this round again from the path.')
         )

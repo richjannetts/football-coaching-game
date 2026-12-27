@@ -26,7 +26,7 @@ export async function chapter8(stage) {
   stage.startScore();
 
   stage.setBusy(true);
-  await stage.play(['c8.intro1', 'c8.intro2', 'c8.intro3'], {
+  await stage.play(stage.mode.repeat ? ['c8.intro1'] : ['c8.intro1', 'c8.intro2', 'c8.intro3'], {
     'c8.intro1': () => pitch.moveBall(BALL, 900, 'ease-out'),
     'c8.intro2': async () => {
       stage.jump([pitch.ball]);
@@ -38,6 +38,7 @@ export async function chapter8(stage) {
       pitch.setRing(true, false);
     },
   });
+  pitch.setRing(true);
   stage.setBusy(false);
 
   const solved = await runLineup(stage, {

@@ -40,8 +40,8 @@ const THEIR_LOOKS = [
 // goal: who scores at this moment in this round's story ('us', 'them' or
 // null). halfTimeAfter / fullTimeAfter: this moment ends a half or the
 // match. goalLevels: where a Difficult mistake may give a goal this round.
-export const defaultMode = () => ({ level: 0, difficulty: 'easy', mirror: false, goals: { us: 0, them: 0 }, consequences: false, ending: 0, before: { us: 0, them: 0 }, next: undefined, minute: null, goal: null, halfTimeAfter: false, fullTimeAfter: false, goalLevels: null, onGoal: () => {} });
-export function createStage({ profile, onHome, showWords = false, spots: extraSpots = [], mode: given = {} }) {
+export const defaultMode = () => ({ level: 0, difficulty: 'easy', mirror: false, repeat: false, dotsGone: false, goals: { us: 0, them: 0 }, consequences: false, ending: 0, before: { us: 0, them: 0 }, next: undefined, minute: null, goal: null, halfTimeAfter: false, fullTimeAfter: false, goalLevels: null, onGoal: () => {} });
+export function createStage({ profile, onHome, onExplain = null, showWords = false, spots: extraSpots = [], mode: given = {} }) {
   const mode = { ...defaultMode(), ...given, goals: { ...defaultMode().goals, ...(given.goals || {}) }, before: { ...defaultMode().before, ...(given.before || {}) } };
   mode.cfg = difficulty.levels[mode.difficulty] || difficulty.levels.easy;
   // No dots on Difficult: players can go anywhere (an unseen one-yard grid).
@@ -50,6 +50,9 @@ export function createStage({ profile, onHome, showWords = false, spots: extraSp
   const homeBtn = h('button', { class: 'icon-btn home-btn', type: 'button', 'aria-label': 'Home' }, homeIcon());
   const againBtn = h('button', { class: 'icon-btn again', type: 'button', 'aria-label': 'Hear it again' }, speakerIcon());
   const readyBtn = h('button', { class: 'ready-btn is-hidden', type: 'button', 'aria-label': 'Ready' }, tickIcon());
+  // With the least help there is no lead-in page, so its white "hear it all
+  // again" button waits here while she lines up.
+  const explainBtn = onExplain ? h('button', { class: 'icon-btn explain-btn is-hidden', type: 'button', 'aria-label': 'Hear it all explained again' }, speakerIcon(), h('span', { class: 'lead-more-dots', 'aria-hidden': 'true' }, h('i'), h('i'), h('i'))) : null;
   const pitchWrap = h('div', { class: 'pitch-wrap' });
   const endCard = h('div', { class: 'end-card is-hidden', role: 'dialog', 'aria-label': 'Level finished' });
   const goalBanner = h('div', { class: 'goal-banner is-hidden', 'aria-hidden': 'true' }, 'GOAL!');
@@ -75,7 +78,7 @@ export function createStage({ profile, onHome, showWords = false, spots: extraSp
     { class: 'screen chapter' },
     h('header', { class: 'chapter-top' }, scoreboard, caption),
     pitchWrap,
-    h('footer', { class: 'chapter-bottom' }, homeBtn, readyBtn, againBtn),
+    h('footer', { class: 'chapter-bottom' }, homeBtn, explainBtn, readyBtn, againBtn),
     goalBanner,
     endCard
   );
@@ -101,6 +104,7 @@ export function createStage({ profile, onHome, showWords = false, spots: extraSp
     spots: gridSpots,
     placement: null,
     onReady: null,
+    usedGlow: false, // did the glowing spots come on?
   };
 
   // Captions and visual cues follow whatever line is being spoken.
@@ -122,6 +126,11 @@ export function createStage({ profile, onHome, showWords = false, spots: extraSp
   againBtn.addEventListener('click', () => {
     if (el.classList.contains('is-busy')) return;
     stage.say(narrator.lastLines(), {}, { remember: false });
+  });
+  explainBtn?.addEventListener('click', () => {
+    if (el.classList.contains('is-busy')) return;
+    stage.leave();
+    onExplain();
   });
   readyBtn.addEventListener('click', () => {
     if (el.classList.contains('is-busy')) return;
@@ -204,6 +213,7 @@ export function createStage({ profile, onHome, showWords = false, spots: extraSp
 
   stage.showReady = (show) => {
     readyBtn.classList.toggle('is-hidden', !show);
+    explainBtn?.classList.toggle('is-hidden', !show);
     if (show) pointOnce(readyBtn, 'ready');
   };
   stage.glowReady = (on) => readyBtn.classList.toggle('is-glow', on);

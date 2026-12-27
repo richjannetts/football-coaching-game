@@ -1,10 +1,15 @@
 {
-  "note": "The levels, grouped into matches. 'matches' lists every level a match has, for the sticker album and the Match shiny. A match still being built has 'complete' set to false, so its shiny sticker waits for full time. 'cup' is the cup run on the match clock (Rich's choice, 27th November 2026): the rounds in order, each with its difficulty and its own order of moments, half by half. To add a level, add its number to the match and to every round, and add the level itself in src/main.js.",
+  "note": "The levels, grouped into matches. 'matches' lists every level a match has, for the sticker album and the Match shiny. A match still being built has 'complete' set to false, so its shiny sticker waits for full time. 'cup' is the cup run on the match clock (Rich's choice, 27th November 2026, now four matches, 27th December 2026): the rounds in order, each with its own order of moments, half by half. To add a level, add its number to the match and to every round, and add the level itself in src/main.js.",
   "matches": [
-    {"id": "m1", "label": "Match 1", "levels": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "complete": true}
+    {
+      "id": "m1",
+      "label": "Match 1",
+      "levels": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+      "complete": true
+    }
   ],
   "cup": {
-    "note": "Rich's daughter found ten moments in one match too many (Rich, 27th November 2026), so each cup match has a few moments and the skills are spread across the rounds: Round 1 is kick-offs and goal kicks, the semi-final kick-ins and corners, and the final a mix of everything, ending with the penalty to win the cup. Every level is in at least one round. 'goals' is each round's story: who scores at which moment, so the score follows the round and we always win. Levels 1, 6 and 10 always score; levels 8 and 9 score only where 'goals' says so (otherwise our corner hits the post, and their corner leads to the penalty). 'minutes' moves a moment on the match clock (otherwise they are spread out evenly). 'comeback' is the moment that goes in if a Difficult mistake let them score; their goal levels only count before it, and without one a Difficult mistake never costs a goal. 'story' lists the rules every round must keep (checked by tests/cup.test.js).",
+    "note": "The cup is four matches (Rich, 27th December 2026). Every match starts with our centre kick and the second half starts with theirs. Each match brings back restarts she knows and adds one new kind: Round 1 centre kicks and goal kicks, the quarter-final kick-ins, the semi-final corners, and the final the penalty to win the cup. How much help she gets belongs to each restart, not the match (src/lib/help.js); 'sameRestart' says which levels count as one restart. 'goals' is each round's story: who scores at which moment, so the score follows the round and we always win. Levels 6 and 10 always score; levels 1, 5, 8 and 9 score only where 'goals' says so (otherwise their keeper saves it, our corner hits the post, or their corner leads to the penalty). 'consequences' marks the round where a first mistake can cost the ball or a goal. 'minutes' can move a moment on the match clock (otherwise they are spread out evenly). 'comeback' is the moment that goes in if such a mistake let them score; their goal levels only count before it, and without one a mistake never costs a goal. 'story' lists the rules every round must keep (checked by tests/cup.test.js).",
     "name": "The Cup",
     "match": "m1",
     "story": {
@@ -12,29 +17,42 @@
       "endFirstHalf": [6],
       "startSecondHalf": [7],
       "lastOnly": [10],
-      "alwaysScores": {"1": "us", "6": "them", "10": "us"},
-      "canScore": {"8": "us", "9": "us"}
+      "alwaysScores": {"6": "them", "10": "us"},
+      "canScore": {"1": "us", "5": "us", "8": "us", "9": "us"},
+      "mustStart": 1
     },
     "comeback": 8,
     "rounds": [
-      {"id": "round1", "label": "Round 1", "spoken": "round one", "difficulty": "easy", "halves": [[1, 2], [3, 4]], "goals": {"1": "us"}},
+      {
+        "id": "round1",
+        "label": "Round 1",
+        "spoken": "round one",
+        "halves": [[1, 2, 3], [7, 4]],
+        "goals": {"1": "us"}
+      },
+      {
+        "id": "quarter",
+        "label": "Quarter-final",
+        "spoken": "the quarter-final",
+        "halves": [[1, 3, 6], [7, 4, 5]],
+        "goals": {"1": "us", "6": "them", "5": "us"}
+      },
       {
         "id": "semi",
         "label": "Semi-final",
         "spoken": "the semi-final",
-        "difficulty": "medium",
-        "halves": [[5, 6], [8, 9]],
-        "goals": {"6": "them", "8": "us", "9": "us"}
+        "halves": [[1, 4, 5], [7, 8, 9]],
+        "goals": {"8": "us", "9": "us"}
       },
       {
         "id": "final",
         "label": "Final",
         "spoken": "the final",
-        "difficulty": "difficult",
-        "halves": [[1, 6], [7, 9, 10]],
-        "goals": {"1": "us", "6": "them", "10": "us"},
-        "minutes": {"9": 32}
+        "consequences": true,
+        "halves": [[1, 3, 6], [7, 8, 9, 10]],
+        "goals": {"1": "us", "6": "them", "10": "us"}
       }
-    ]
+    ],
+    "sameRestart": {"7": 2}
   }
 }

@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { readJson } from './helpers.js';
-import { emptyReplays, readReplays, pickOpponent, startReplay, finishReplayLevel, addGoal, isUnlocked, pathProgress } from '../src/lib/replays.js';
+import { emptyReplays, readReplays, pickOpponent, startReplay, finishReplayLevel, addGoal, pathProgress } from '../src/lib/replays.js';
 import { helpFor, consequenceFor, scoreWords, finalWords, isOurs } from '../src/lib/difficulty.js';
 import { freeSpots, buildSpots } from '../src/lib/geometry.js';
 import { checkShape } from '../src/lib/checks.js';
@@ -34,7 +34,7 @@ test('replays: each replay is against someone new, never our own colours', () =>
   let state = emptyReplays();
   const seen = [];
   for (let i = 0; i < 4; i++) {
-    state = startReplay(state, { match: 'm1', difficulty: 'easy', opponents: replayData.opponents, ourKit, mirrorable: replayData.mirrorable, endings: 3, rand: fixed(0.9) });
+    state = startReplay(state, { match: 'm1', opponents: replayData.opponents, ourKit, mirrorable: replayData.mirrorable, endings: 3, rand: fixed(0.9) });
     const o = state.current.opponent;
     const shows = o.kit.pattern === 'plain' ? [o.kit.shirt] : [o.kit.shirt, o.kit.stripe];
     assert.ok(!shows.some((c) => [ourKit.shirt, ourKit.stripe].includes(c)), `${o.name} clashes with our kit`);
@@ -47,9 +47,9 @@ test('replays: each replay is against someone new, never our own colours', () =>
 });
 
 test('replays: some levels switch sides, at least one, and only levels that can', () => {
-  const none = startReplay(emptyReplays(), { match: 'm1', difficulty: 'easy', opponents: replayData.opponents, ourKit, mirrorable: replayData.mirrorable, endings: 3, rand: fixed(0.9) });
+  const none = startReplay(emptyReplays(), { match: 'm1', opponents: replayData.opponents, ourKit, mirrorable: replayData.mirrorable, endings: 3, rand: fixed(0.9) });
   assert.equal(none.current.mirror.length, 1, 'never zero');
-  const all = startReplay(emptyReplays(), { match: 'm1', difficulty: 'easy', opponents: replayData.opponents, ourKit, mirrorable: replayData.mirrorable, endings: 3, rand: fixed(0.1) });
+  const all = startReplay(emptyReplays(), { match: 'm1', opponents: replayData.opponents, ourKit, mirrorable: replayData.mirrorable, endings: 3, rand: fixed(0.1) });
   assert.deepEqual(all.current.mirror, replayData.mirrorable);
   for (const n of replayData.mirrorable) assert.ok(M1.includes(n));
   assert.ok(!replayData.mirrorable.includes(1) && !replayData.mirrorable.includes(10), 'centre kicks and the penalty look the same either way');
@@ -59,14 +59,14 @@ test('replays: endings take turns, and the first match keeps ending 0', () => {
   let state = emptyReplays();
   const endings = [];
   for (let i = 0; i < 3; i++) {
-    state = startReplay(state, { match: 'm1', difficulty: 'easy', opponents: replayData.opponents, ourKit, endings: 3, rand: fixed(0.5) });
+    state = startReplay(state, { match: 'm1', opponents: replayData.opponents, ourKit, endings: 3, rand: fixed(0.5) });
     endings.push(state.current.ending);
   }
   assert.deepEqual(endings, [1, 2, 0]);
 });
 
 test('replays: levels finish in order, the path shows this replay, and stickers stay', () => {
-  let state = startReplay(emptyReplays(), { match: 'm1', difficulty: 'medium', opponents: replayData.opponents, ourKit, endings: 3 });
+  let state = startReplay(emptyReplays(), { match: 'm1', opponents: replayData.opponents, ourKit, endings: 3 });
   const progress = Object.fromEntries(M1.flatMap((n) => [[`ch${n}`, true], [`bonus${n}`, true]]));
   let path = pathProgress(state, progress);
   assert.equal(path.ch1, undefined, 'the replay starts at level 1');
@@ -82,21 +82,11 @@ test('replays: levels finish in order, the path shows this replay, and stickers 
   for (const n of M1.slice(1)) r = finishReplayLevel(r.state, n, M1);
   assert.equal(r.matchDone, true);
   assert.equal(r.state.current, null, 'the replay is over');
-  assert.equal(r.state.finished.medium, 1);
   assert.deepEqual(pathProgress(r.state, progress), progress, 'back to her own progress');
 });
 
-test('replays: Difficult opens after a whole match on Medium', () => {
-  const lv = difficulty.levels;
-  assert.equal(isUnlocked(emptyReplays(), 'easy', lv), true);
-  assert.equal(isUnlocked(emptyReplays(), 'medium', lv), true);
-  assert.equal(isUnlocked(emptyReplays(), 'difficult', lv), false);
-  assert.equal(isUnlocked({ ...emptyReplays(), finished: { easy: 3 } }, 'difficult', lv), false);
-  assert.equal(isUnlocked({ ...emptyReplays(), finished: { medium: 1 } }, 'difficult', lv), true);
-});
-
 test('replays: extra goals are counted, and a broken saved record is tidied', () => {
-  let state = startReplay(emptyReplays(), { match: 'm1', difficulty: 'difficult', opponents: replayData.opponents, ourKit, endings: 3 });
+  let state = startReplay(emptyReplays(), { match: 'm1', opponents: replayData.opponents, ourKit, endings: 3 });
   state = addGoal(state, 'them');
   assert.deepEqual(state.current.goals, { us: 0, them: 1 });
   assert.deepEqual(readReplays(null), emptyReplays());
@@ -126,7 +116,7 @@ test('difficulty: Easy helps soonest, Medium less, and only Difficult hides the 
   assert.equal(easy.dots, true);
   assert.equal(medium.dots, true);
   assert.equal(difficult.dots, false);
-  assert.deepEqual(difficulty.order.map((d) => difficulty.levels[d].balls), [1, 2, 3]);
+  assert.deepEqual(difficulty.order, ['easy', 'medium', 'difficult']);
 });
 
 test('difficulty: consequences only on Difficult, only on the first wrong try, and kind to the score', () => {
@@ -188,7 +178,7 @@ test('every new spoken line the game asks for is in the script', () => {
   for (const f of files) {
     for (const m of readFileSync(f, 'utf8').matchAll(/'((?:hint|lose|cup|menu|c4|c8|c10)\.[A-Za-z0-9]+)'/g)) used.add(m[1]);
   }
-  for (const id of ['hint.lookAgain', 'lose.possession', 'lose.wide', 'lose.goal', 'lose.again', 'menu.nextRound', 'menu.newCup', 'menu.replay', 'cup.through', 'cup.difficultLose', 'c4.kickIn', 'c8.postIn', 'c8.kickOff']) used.add(id);
+  for (const id of ['hint.lookAgain', 'lose.possession', 'lose.wide', 'lose.goal', 'lose.again', 'menu.nextRound', 'menu.newCup', 'menu.fourCup', 'menu.replay', 'place.noDots', 'cup.through', 'cup.finalLose', 'c4.kickIn', 'c8.postIn', 'c8.kickOff']) used.add(id);
   for (const e of ['', '2', '3']) used.add(`c10.handshake${e}`).add(`c10.coach${e}`);
   for (const id of used) assert.ok(ids.has(id), `missing line ${id}`);
 });

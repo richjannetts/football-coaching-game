@@ -22,7 +22,7 @@ export async function chapter6(stage) {
   stage.startScore();
 
   stage.setBusy(true);
-  await stage.play(['c6.intro1', 'c6.intro2'], {
+  await stage.play(stage.mode.repeat ? ['c6.intro1'] : ['c6.intro1', 'c6.intro2'], {
     'c6.intro1': async () => {
       taker.classList.add('is-glow');
       await wait(hold(2200));

@@ -18,7 +18,7 @@ export async function chapter2(stage) {
   stage.setBusy(true);
   // The dotted ring was explained in level 1, so it is not repeated here
   // (Rich's choice after the first test, 26th November 2026).
-  await stage.play(['c2.intro1', 'c2.intro2'], {
+  await stage.play(stage.mode.repeat ? ['c2.intro1'] : ['c2.intro1', 'c2.intro2'], {
     'c2.intro1': () => stage.jump(them),
     'c2.intro2': async () => {
       kicker.classList.add('is-glow');
