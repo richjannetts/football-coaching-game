@@ -56,3 +56,7 @@ test('path: smooth line through points', () => {
   assert.equal(smooth([]), '');
   assert.match(smooth([[0, 0], [10, 10], [20, 0]]), /^M0 0 C/);
 });
+
+test('path: a round starts at one side, so its flag has room on the other', () => {
+  for (const n of pathFor(0).nodes.filter((x) => x.flag)) assert.ok(n.x < 90 || n.x > 250, `${n.flag} starts at ${n.x}`);
+});

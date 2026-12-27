@@ -1,7 +1,7 @@
 // The cup path on the menu (Rich's choice, 27th November 2026, after the
 // match clock did not work for him). One winding trail up the screen:
-// Round 1's moments, then the semi-final's, then the final's, and the cup
-// at the top. A flag marks the start of each round. Moments in rounds she
+// each round's moments in turn, from Round 1 to the final, and the cup at
+// the top. A flag marks the start of each round. Moments in rounds she
 // has won are green, the round she is in shows what she has done and what
 // is next, and later rounds are white and locked.
 // No imports: easy to test.
@@ -57,9 +57,13 @@ export function buildCupPath(rounds, clock, cupsWon = 0) {
   const total = rises.reduce((a, b) => a + b, 0);
   const height = TOP + BOTTOM + total;
   let y = height - BOTTOM;
+  // Each round starts out at one side, across from where the last one
+  // ended, so its flag has clear room on the other side.
+  let turn = 0;
   nodes.forEach((n, i) => {
     y -= rises[i];
-    n.x = i === nodes.length - 1 ? PATH_WIDTH / 2 : XS[i % XS.length];
+    if (n.flag && i) turn = nodes[i - 1].x < PATH_WIDTH / 2 ? 2 : 0;
+    n.x = i === nodes.length - 1 ? PATH_WIDTH / 2 : XS[turn++ % XS.length];
     n.y = y;
   });
 

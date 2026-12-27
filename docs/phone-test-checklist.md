@@ -236,3 +236,14 @@ These replace the "Replays and difficulty" checks above about the path and the n
 - [ ] Tap a player on her head, her body and her name. Each one picks her up.
 - [ ] Airplane Mode: open it from the icon and play a level.
 - [ ] The voice is clear and starts on the first tap.
+
+## The four-match cup (27th December 2026)
+
+These replace the older checks above about three rounds, Easy, Medium and Difficult matches, and balls.
+
+- [ ] A phone that has played before shows a yellow New cup button. Stickers are still there. Round 1 starts with our centre kick.
+- [ ] Every match starts with our centre kick, and the second half with theirs.
+- [ ] The second match with a restart shows only the rule page. The third goes straight to a pitch with no dots, and the voice says so the first time.
+- [ ] The white button with three dots, beside the house, explains it all again.
+- [ ] If the glowing spots were needed, the next match gives the same help again.
+- [ ] The final does not feel too long.

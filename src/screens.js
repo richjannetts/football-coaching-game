@@ -541,8 +541,9 @@ export function menuScreen({ profile, team, album, updateReady, clock, round, cu
     });
     return b;
   };
-  // A flag sits above the first moment of each round, on the far side.
-  const flag = (n) => h('div', { class: `path-flag${n.state === 'locked' ? ' is-soon' : ''}`, style: { top: `${n.y - 18}px`, [n.x > path.width / 2 ? 'left' : 'right']: '6px' } }, n.flag);
+  // A flag sits beside the first moment of each round, on the far side,
+  // just below where her player stands.
+  const flag = (n) => h('div', { class: `path-flag${n.state === 'locked' ? ' is-soon' : ''}`, style: { top: `${n.y + 24}px`, [n.x > path.width / 2 ? 'left' : 'right']: '6px' } }, n.flag);
 
   // Her player stands beside the moment she is on.
   const beside = (n) => ({ x: n.x > path.width / 2 ? n.x - 108 : n.x + 48, y: n.y - 70 });

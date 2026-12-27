@@ -27,16 +27,20 @@ test('voice: made-up team names and new kit colours use the plain line', () => {
 });
 
 test('voice: every line has clips, whatever is in its slots', () => {
+  // Every place a level can have in a round: "Level two done".
+  const NUMBERS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven'];
+  const orders = readJson('src/data/levels.json').cup.rounds.map((r) => r.halves.flat());
+  const placesOf = (level) => orders.map((o) => o.indexOf(level) + 1).filter(Boolean).map((n) => NUMBERS[n]);
   const words = new Set(allClips().map((c) => c.words));
   const values = [
     { name: 'Olivia', mate: 'Ava', runner: 'Mia', shooter: 'Isla', defender: 'Ella', keeper: 'Sky', back: 'Ace', team: 'The Stripes', them: 'The Comets', colours: 'blue and yellow' },
     { name: 'Zzyzx', mate: 'Zzyzx', runner: 'Zzyzx', team: 'Zebras', them: 'Zebras', colours: 'red' },
   ];
   for (const l of readJson('src/data/script.json').lines.filter((x) => !x.id.startsWith('sfx.'))) {
-    const place = { 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'one', 6: 'two', 7: 'three', 8: 'three', 9: 'four', 10: 'five' }[l.id.match(/^c(\d+)\./)?.[1]];
-    for (const v of values) {
+    const level = Number(l.id.match(/^c(\d+)\./)?.[1]);
+    for (const v of values.flatMap((x) => (level ? placesOf(level) : [undefined]).map((levelNo) => ({ ...x, levelNo })))) {
       for (const score of [["It's one each", 'We won two-one'], ["They're winning two-one", "It's a draw, two each"]]) {
-        const parts = voiceParts(l, { ...v, levelNo: place, round: 'the final', score: score[0], final: score[1] }, known);
+        const parts = voiceParts(l, { ...v, round: 'the final', score: score[0], final: score[1] }, known);
         assert.ok(parts.length, l.id);
         for (const p of parts) assert.ok(p.name || words.has(p.words), `${l.id}: no clip for "${p.words}"`);
       }

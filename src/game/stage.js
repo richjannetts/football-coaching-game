@@ -78,7 +78,7 @@ export function createStage({ profile, onHome, onExplain = null, showWords = fal
     { class: 'screen chapter' },
     h('header', { class: 'chapter-top' }, scoreboard, caption),
     pitchWrap,
-    h('footer', { class: 'chapter-bottom' }, homeBtn, explainBtn, readyBtn, againBtn),
+    h('footer', { class: `chapter-bottom${onExplain ? ' has-explain' : ''}` }, homeBtn, explainBtn, readyBtn, againBtn),
     goalBanner,
     endCard
   );
