@@ -13,9 +13,9 @@
 // program (a "network secret"), or read from ELEVENLABS_API_KEY.
 import { appendFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { allClips, knownValues } from './clips.mjs';
-import { tidy, pauseAfter } from './tidy.mjs';
-import { nameKey } from '../src/lib/voice.js';
+import { allClips, knownValues, GAP } from './clips.mjs';
+import { tidy, snip, pauseAfter, NAME_PAUSE } from './tidy.mjs';
+import { nameKey, NAME_TAKES } from '../src/lib/voice.js';
 
 const PACK = 'coach';
 const API = 'https://api.elevenlabs.io/v1';
@@ -60,17 +60,49 @@ async function call(path, body) {
   }
 }
 
-async function speak(voiceId, text, around = {}) {
-  const res = await call(`/text-to-speech/${voiceId}?output_format=${SETTINGS.format}`, { text, model_id: SETTINGS.model, voice_settings: SETTINGS.voice_settings, ...around });
+async function speak(voiceId, text) {
+  const res = await call(`/text-to-speech/${voiceId}?output_format=${SETTINGS.format}`, { text, model_id: SETTINGS.model, voice_settings: SETTINGS.voice_settings });
   return Buffer.from(await res.arrayBuffer());
 }
 
-// A piece of a sentence sounds flat on its own, so we tell ElevenLabs what is
-// said on the other side of it. Those extra words are not spoken.
-const around = (words) => ({
-  ...(/^[a-z]/.test(words) && { previous_text: 'Olivia ' }),
-  ...(!/[.!?]$/.test(words) && { next_text: ' Olivia.' }),
-});
+// A name, or a piece of a sentence, sounds forced when it is recorded on its
+// own. So the voice says a whole sentence and we cut out the piece we need.
+// ElevenLabs tells us when each letter is said. Returns the recording and
+// where to cut it, in seconds.
+async function speakInside(voiceId, before, words, after) {
+  const text = before + words + after;
+  const res = await call(`/text-to-speech/${voiceId}/with-timestamps?output_format=${SETTINGS.format}`, { text, model_id: SETTINGS.model, voice_settings: SETTINGS.voice_settings });
+  const { audio_base64: sound, alignment } = await res.json();
+  const starts = alignment.character_start_times_seconds;
+  if (alignment.characters.join('') !== text) throw new Error(`The letter times do not match "${text}".`);
+  const next = before.length + words.length + after.search(/\S/);
+  return { raw: Buffer.from(sound, 'base64'), cut: [before ? starts[before.length] : null, after ? starts[next] : null] };
+}
+
+// The sentence each take of a name is cut from.
+const NAME_INSIDE = {
+  call: (name) => [`Well done, ${GAP}`, name, '!'],
+  start: (name) => ['', name, ' takes it.'],
+  end: (name) => [`A pass to ${GAP}`, name, '.'],
+};
+const inName = (take, name) => NAME_INSIDE[take](name).join('');
+
+// Where each saved original is cut, kept beside the originals.
+const cutsFile = `${rawDir}cuts.json`;
+const cuts = existsSync(cutsFile) ? JSON.parse(readFileSync(cutsFile, 'utf8')) : {};
+function keep(file, raw, cut) {
+  writeFileSync(rawDir + file, raw);
+  if (cut) cuts[file] = cut;
+  else delete cuts[file];
+  writeFileSync(cutsFile, JSON.stringify(cuts, null, 1));
+}
+
+// The finished clip, from its original.
+function finish(file, raw, { words, beforeName }) {
+  const pause = /[.!?]$/.test(words) ? (beforeName ? NAME_PAUSE : pauseAfter(words)) : 0;
+  if (cuts[file]) return snip(raw, cuts[file], pause).bytes;
+  return beforeName ? snip(raw, [null, null], pause).bytes : tidy(raw, pauseAfter(words)).bytes;
+}
 
 async function each(jobs, work) {
   const queue = [...jobs];
@@ -100,7 +132,7 @@ function plan(list) {
   return {
     clips: wanted.filter((c) => !list.clips[c.words] || !existsSync(dir + list.clips[c.words])),
     stale: Object.keys(list.clips).filter((w) => !words.has(w)),
-    names: knownValues().names.flatMap((name) => ['start', 'end'].filter((take) => !list.names[nameKey(name)]?.[take]).map((take) => ({ name, take }))),
+    names: knownValues().names.flatMap((name) => NAME_TAKES.filter((take) => !list.names[nameKey(name)]?.[take]).map((take) => ({ name, take }))),
   };
 }
 const letters = (texts) => texts.reduce((n, t) => n + t.length, 0);
@@ -122,29 +154,28 @@ async function make(voice, list, { linesOnly }) {
     if (!list.clips[clip.words]) for (let n = 2; used.has(clip.file); n++) clip.file = `${clip.id}-${n}.mp3`;
     used.add(clip.file);
   }
-  await each(todo.clips, async ({ words, file }) => {
-    const raw = await speak(voice.voice_id, words, around(words));
-    writeFileSync(rawDir + file, raw);
-    writeFileSync(dir + file, tidy(raw, pauseAfter(words)).bytes);
+  await each(todo.clips, async (clip) => {
+    const { words, file, before, after } = clip;
+    const { raw, cut } = before || after ? await speakInside(voice.voice_id, before, words, after) : { raw: await speak(voice.voice_id, words) };
+    keep(file, raw, cut);
+    writeFileSync(dir + file, finish(file, raw, clip));
     list.clips[words] = file;
     save(list); // after every clip, so nothing paid for is lost
   });
   if (linesOnly) return;
 
   await each(todo.names, async ({ name, take }) => {
-    const raw =
-      take === 'start'
-        ? await speak(voice.voice_id, name, { next_text: ' takes the ball forward.' })
-        : await speak(voice.voice_id, `${name}!`, { previous_text: 'Well played, ' });
-    writeFileSync(rawName(nameKey(name), take), raw);
+    const { raw, cut } = await speakInside(voice.voice_id, ...NAME_INSIDE[take](name));
+    keep(rawName(nameKey(name), take), raw, cut);
     addName(list, nameKey(name), take, raw);
   });
 }
 
 // Names all go in one file, with a note of where each one starts.
-const rawName = (key, take) => `${rawDir}name-${key}-${take}.mp3`;
+const rawName = (key, take) => `name-${key}-${take}.mp3`;
 function addName(list, key, take, raw) {
-  const { bytes } = tidy(raw, take === 'end' ? pauseAfter('!') : 0);
+  // 'start' runs straight on into the next word.
+  const { bytes } = snip(raw, cuts[rawName(key, take)] || [null, null], take === 'start' ? 0 : NAME_PAUSE);
   const at = existsSync(namesFile) ? statSync(namesFile).size : 0;
   appendFileSync(namesFile, bytes);
   (list.names[key] ||= {})[take] = [at, bytes.length];
@@ -153,13 +184,14 @@ function addName(list, key, take, raw) {
 
 function tidyAgain(list) {
   const takes = Object.entries(list.names).flatMap(([key, t]) => Object.keys(t).map((take) => [key, take]));
-  const needed = [...Object.values(list.clips).map((f) => rawDir + f), ...takes.map(([key, take]) => rawName(key, take))];
+  const needed = [...Object.values(list.clips).map((f) => rawDir + f), ...takes.map(([key, take]) => rawDir + rawName(key, take))];
   const missing = needed.filter((f) => !existsSync(f));
   if (missing.length) throw new Error(`${missing.length} originals are not in ${rawDir}.`);
-  for (const [words, file] of Object.entries(list.clips)) writeFileSync(dir + file, tidy(readFileSync(rawDir + file), pauseAfter(words)).bytes);
+  const clips = new Map(allClips().map((c) => [c.words, c]));
+  for (const [words, file] of Object.entries(list.clips)) writeFileSync(dir + file, finish(file, readFileSync(rawDir + file), clips.get(words) || { words }));
   rmSync(namesFile, { force: true });
   list.names = {};
-  for (const [key, take] of takes) addName(list, key, take, readFileSync(rawName(key, take)));
+  for (const [key, take] of takes) addName(list, key, take, readFileSync(rawDir + rawName(key, take)));
 }
 
 async function main() {
@@ -170,11 +202,12 @@ async function main() {
 
   if (command === 'plan') {
     const { clips, stale, names } = plan(list);
-    const c = letters(clips.map((x) => x.words));
-    const n = letters(names.map((x) => (x.take === 'end' ? `${x.name}!` : x.name)));
-    console.log(`${clips.length} line clips to make: about ${c} credits.`);
-    console.log(`${names.length} name takes to make: about ${n} credits.`);
-    console.log(`${stale.length} old clips to remove. Total: about ${c + n} credits.`);
+    const c = letters(clips.map((x) => x.before + x.words + x.after));
+    const n = letters(names.map((x) => inName(x.take, x.name)));
+    // This model charges about four credits for every ten letters.
+    console.log(`${clips.length} line clips to make: about ${Math.round(c * 0.4)} credits.`);
+    console.log(`${names.length} name takes to make: about ${Math.round(n * 0.4)} credits.`);
+    console.log(`${stale.length} old clips to remove. Total: about ${Math.round((c + n) * 0.4)} credits.`);
   } else if (command === 'list') {
     const { voices } = await (await call('/voices')).json();
     for (const v of voices) console.log(`${v.name}  (${v.labels?.gender || '?'}, ${v.labels?.accent || '?'})  ${v.voice_id}`);

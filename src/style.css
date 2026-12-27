@@ -3101,13 +3101,17 @@ button.chip:active {
   display: flex;
   justify-content: center;
 }
+/* These sit in the row in the normal way. "relative", not "static", so a
+   "Tap here!" pointer inside one is placed against its own button. */
 .cup-menu .grown-ups-btn,
 .cup-menu .album-btn,
 .cup-menu .match-chip {
-  position: static;
+  position: relative;
+  inset: auto;
 }
 .cup-menu .new-match-btn {
-  position: static;
+  position: relative;
+  inset: auto;
   translate: none;
 }
 .cup-menu .new-match-btn:active {

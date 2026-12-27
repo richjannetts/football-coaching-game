@@ -586,8 +586,9 @@ export function menuScreen({ profile, team, album, updateReady, clock, round, cu
 
   // Once she has a sticker, point at her sticker book the first time
   // (Rich asked for a bigger deal to be made of it, 27th November 2026).
+  // Not while a yellow button points the way on: one pointer at a time.
   const bookBtn = h('button', { class: 'icon-btn album-btn', type: 'button', 'aria-label': 'Sticker album', onclick: onAlbum }, bookIcon());
-  if (album.count > 0) pointOnce(bookBtn, 'album', { above: true });
+  if (album.count > 0 && !nextButton) pointOnce(bookBtn, 'album', { above: true });
 
   const top = h(
     'header',

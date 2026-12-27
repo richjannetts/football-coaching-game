@@ -9,12 +9,12 @@
 
 import script from '../data/script.json';
 import * as sfx from './sfx.js';
-import { voiceParts } from './voice.js';
+import { voiceParts, NAME_TAKES } from './voice.js';
 
 const lines = new Map(script.lines.map((l) => [l.id, l]));
 const clips = new Map(); // the words of a clip -> its sound (a Blob)
 let namesSound = null; // one sound holding every recorded name
-let names = {}; // name -> { start: [from, length], end: [from, length] }
+let names = {}; // name -> { call: [from, length], start: ..., end: ... }
 let known = null; // which names and teams have been recorded
 let lineUrl = null; // the Blob URL of the line playing now
 let audioEl = null;
@@ -124,7 +124,7 @@ export async function prepare(baseUrl) {
       if (!res.ok) return;
       namesSound = await res.blob();
       names = list.names;
-      known.names = new Set(Object.keys(names).filter((n) => names[n].start && names[n].end));
+      known.names = new Set(Object.keys(names).filter((n) => NAME_TAKES.every((take) => names[n][take])));
     };
     await Promise.all([worker(), worker(), worker(), worker(), loadNames().catch(() => {})]);
   } catch {
